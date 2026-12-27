@@ -17,5 +17,5 @@ setup:
 	lake update
 
 translate:
-	$(CHARON) cargo --preset=aeneas -- --lib
-	$(AENEAS) -backend lean -no-progress-bar -dest . -subdir Proofs/Generated agent_memory.llbc
+	$(CHARON) cargo --preset=aeneas -- --package agent-memory --lib
+	$(AENEAS) -backend lean -warnings-as-errors -no-progress-bar -dest . -subdir Proofs/Generated agent_memory.llbc

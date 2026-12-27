@@ -1,6 +1,67 @@
-import Proofs.Generated.AgentMemory
+import Proofs.Properties.Invariants
+import Proofs.Properties.Recall
+import Proofs.Properties.Search
 
-open Aeneas Aeneas.Std Result
+-- Review assumptions of the main verification claims on every proof build.
+#print axioms MemoryProperties.memory_key_eq_spec
+#print axioms MemoryProperties.find_index_spec
+#print axioms MemoryProperties.recall_spec
+#print axioms MemoryProperties.upsert_entry_spec
+#print axioms MemoryProperties.read_after_write
+#print axioms MemoryProperties.upsert_preserves_unique_keys
+#print axioms MemoryProperties.upsert_idempotent
+#print axioms MemoryProperties.validate_evidence_spec
+#print axioms MemoryProperties.source_eligible_spec
+#print axioms MemoryProperties.validate_sources_spec
+#print axioms MemoryProperties.validate_event_spec
+#print axioms MemoryProperties.validate_entry_spec
+#print axioms MemoryProperties.validate_snapshot_spec
+#print axioms MemoryProperties.upsert_spec
+#print axioms MemoryProperties.upsert_preserves_validity
+#print axioms MemoryProperties.upsert_preserves_authoritative_validity
+#print axioms MemoryProperties.profile_read_after_write
+#print axioms MemoryProperties.profile_upsert_idempotent
 
-theorem answer_correct : agent_memory.answer = ok 42#u32 := by
-  rfl
+#print axioms MemoryProperties.observation_eq_spec
+#print axioms MemoryProperties.observation_insert_index_spec
+#print axioms MemoryProperties.insert_observation_spec
+#print axioms MemoryProperties.insert_observation_preserves_validity
+#print axioms MemoryProperties.inserted_observations_retained
+#print axioms MemoryProperties.insert_observation_idempotent
+#print axioms MemoryProperties.current_observation_spec
+#print axioms MemoryProperties.current_status_spec
+#print axioms MemoryProperties.upsert_record_spec
+#print axioms MemoryProperties.observe_event_spec
+#print axioms MemoryProperties.forget_spec
+#print axioms MemoryProperties.forget_deletion
+#print axioms MemoryProperties.forget_isolation
+#print axioms MemoryProperties.forget_idempotent
+#print axioms MemoryProperties.apply_one_spec
+#print axioms MemoryProperties.apply_spec
+#print axioms MemoryProperties.action_preserves_validity
+#print axioms MemoryProperties.apply_preserves_validity
+#print axioms MemoryProperties.entry_matches_spec
+#print axioms MemoryProperties.recall_filtered_spec
+#print axioms MemoryProperties.record_read_after_write
+#print axioms MemoryProperties.event_read_after_write
+#print axioms MemoryProperties.record_upsert_idempotent
+#print axioms MemoryProperties.observe_event_idempotent
+#print axioms MemoryProperties.replace_or_append_isolation
+
+#print axioms MemoryProperties.fact_eq_spec
+#print axioms MemoryProperties.current_base_spec
+#print axioms MemoryProperties.rule_ids_unique_spec
+#print axioms MemoryProperties.premises_match_spec
+#print axioms MemoryProperties.check_step_spec
+#print axioms MemoryProperties.check_witness_spec
+#print axioms MemoryProperties.checked_steps_derivable
+#print axioms MemoryProperties.witness_valid_sound
+#print axioms MemoryProperties.check_witness_sound
+#print axioms MemoryProperties.seed_steps_spec
+#print axioms MemoryProperties.find_fact_index_spec
+#print axioms MemoryProperties.locate_premises_spec
+#print axioms MemoryProperties.next_rule_step_spec
+#print axioms MemoryProperties.closed_contains_derivations
+#print axioms MemoryProperties.search_spec
+#print axioms MemoryProperties.infer_spec
+#print axioms MemoryProperties.infer_sound

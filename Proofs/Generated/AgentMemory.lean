@@ -20,10 +20,4682 @@ set_option maxRecDepth 2048
 
 namespace agent_memory
 
-/-- [agent_memory::answer]:
-    Source: 'src/lib.rs', lines 1:0-3:1
+/-- [agent_memory::ProfileKey]
+    Source: 'src/lib.rs', lines 10:0-13:1
     Visibility: public -/
-def answer : Result Std.U32 := do
-  ok 42#u32
+structure ProfileKey where
+  subject : Std.U32
+  predicate : Std.U32
+
+/-- [agent_memory::inference::Fact]
+    Source: 'src/inference.rs', lines 7:0-10:1
+    Visibility: public -/
+structure inference.Fact where
+  key : ProfileKey
+  value : Std.U32
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::Fact}::clone]:
+    Source: 'src/inference.rs', lines 6:9-6:14
+    Visibility: public -/
+def inference.Fact.Insts.CoreCloneClone.clone
+  (self : inference.Fact) : Result inference.Fact := do
+  ok self
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::Fact}]
+    Source: 'src/inference.rs', lines 6:9-6:14 -/
+@[reducible]
+def inference.Fact.Insts.CoreCloneClone : core.clone.Clone inference.Fact := {
+  clone := inference.Fact.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::Copy for agent_memory::inference::Fact}]
+    Source: 'src/inference.rs', lines 6:16-6:20 -/
+@[reducible]
+def inference.Fact.Insts.CoreMarkerCopy : core.marker.Copy inference.Fact := {
+  cloneInst := inference.Fact.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::ProfileKey}::fmt]:
+    Source: 'src/lib.rs', lines 9:22-9:27
+    Visibility: public -/
+def ProfileKey.Insts.CoreFmtDebug.fmt
+  (self : ProfileKey) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.subject
+  let dyn1 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) self.predicate
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "ProfileKey subject predicate") dyn dyn1
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::ProfileKey}]
+    Source: 'src/lib.rs', lines 9:22-9:27 -/
+@[reducible]
+def ProfileKey.Insts.CoreFmtDebug : core.fmt.Debug ProfileKey := {
+  fmt := ProfileKey.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::Fact}::fmt]:
+    Source: 'src/inference.rs', lines 6:22-6:27
+    Visibility: public -/
+def inference.Fact.Insts.CoreFmtDebug.fmt
+  (self : inference.Fact) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ ProfileKey.Insts.CoreFmtDebug self.key
+  let dyn1 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) self.value
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr "Fact key value") dyn
+    dyn1
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::Fact}]
+    Source: 'src/inference.rs', lines 6:22-6:27 -/
+@[reducible]
+def inference.Fact.Insts.CoreFmtDebug : core.fmt.Debug inference.Fact := {
+  fmt := inference.Fact.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::ProfileKey> for agent_memory::ProfileKey}::eq]:
+    Source: 'src/lib.rs', lines 9:29-9:38
+    Visibility: public -/
+def ProfileKey.Insts.CoreCmpPartialEqProfileKey.eq
+  (self : ProfileKey) (other : ProfileKey) : Result Bool := do
+  if self.subject = other.subject
+  then ok (self.predicate = other.predicate)
+  else ok false
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::Fact> for agent_memory::inference::Fact}::eq]:
+    Source: 'src/inference.rs', lines 6:29-6:38
+    Visibility: public -/
+def inference.Fact.Insts.CoreCmpPartialEqFact.eq
+  (self : inference.Fact) (other : inference.Fact) : Result Bool := do
+  let b ← ProfileKey.Insts.CoreCmpPartialEqProfileKey.eq self.key other.key
+  if b
+  then ok (self.value = other.value)
+  else ok false
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::Fact> for agent_memory::inference::Fact}]
+    Source: 'src/inference.rs', lines 6:29-6:38 -/
+@[reducible]
+impl_def inference.Fact.Insts.CoreCmpPartialEqFact : core.cmp.PartialEq
+  inference.Fact inference.Fact := {
+  eq := inference.Fact.Insts.CoreCmpPartialEqFact.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.Fact.Insts.CoreCmpPartialEqFact
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::Fact}]
+    Source: 'src/inference.rs', lines 6:29-6:38 -/
+@[reducible]
+def inference.Fact.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.Fact := {
+}
+
+/-- [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::Fact}::assert_fields_are_eq]:
+    Source: 'src/inference.rs', lines 6:40-6:42
+    Visibility: public -/
+def inference.Fact.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : inference.Fact) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::Fact}]
+    Source: 'src/inference.rs', lines 6:40-6:42 -/
+@[reducible]
+def inference.Fact.Insts.CoreCmpEq : core.cmp.Eq inference.Fact := {
+  partialEqInst := inference.Fact.Insts.CoreCmpPartialEqFact
+  assert_fields_are_eq := inference.Fact.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::inference::GroundRule]
+    Source: 'src/inference.rs', lines 14:0-18:1
+    Visibility: public -/
+structure inference.GroundRule where
+  id : Std.U32
+  premises : alloc.vec.Vec inference.Fact
+  conclusion : inference.Fact
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::GroundRule}::clone]:
+    Source: 'src/inference.rs', lines 13:9-13:14
+    Visibility: public -/
+def inference.GroundRule.Insts.CoreCloneClone.clone
+  (self : inference.GroundRule) : Result inference.GroundRule := do
+  let i ← lift (core.clone.impls.CloneU32.clone self.id)
+  let v ←
+    alloc.vec.CloneVec.clone inference.Fact.Insts.CoreCloneClone self.premises
+  let f ← inference.Fact.Insts.CoreCloneClone.clone self.conclusion
+  ok { id := i, premises := v, conclusion := f }
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::GroundRule}]
+    Source: 'src/inference.rs', lines 13:9-13:14 -/
+@[reducible]
+def inference.GroundRule.Insts.CoreCloneClone : core.clone.Clone
+  inference.GroundRule := {
+  clone := inference.GroundRule.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::GroundRule}::fmt]:
+    Source: 'src/inference.rs', lines 13:16-13:21
+    Visibility: public -/
+def inference.GroundRule.Insts.CoreFmtDebug.fmt
+  (self : inference.GroundRule) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.id
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugVec inference.Fact.Insts.CoreFmtDebug)
+      self.premises
+  let dyn2 :=
+    Dyn.mk _ (core.fmt.DebugShared inference.Fact.Insts.CoreFmtDebug)
+      self.conclusion
+  core.fmt.Formatter.debug_struct_field3_finish f (toStr
+    "GroundRule id premises conclusion") dyn dyn1 dyn2
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::GroundRule}]
+    Source: 'src/inference.rs', lines 13:16-13:21 -/
+@[reducible]
+def inference.GroundRule.Insts.CoreFmtDebug : core.fmt.Debug
+  inference.GroundRule := {
+  fmt := inference.GroundRule.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::GroundRule> for agent_memory::inference::GroundRule}::eq]:
+    Source: 'src/inference.rs', lines 13:23-13:32
+    Visibility: public -/
+def inference.GroundRule.Insts.CoreCmpPartialEqGroundRule.eq
+  (self : inference.GroundRule) (other : inference.GroundRule) :
+  Result Bool
+  := do
+  if self.id = other.id
+  then
+    let b ←
+      alloc.vec.partial_eq.PartialEqVec.eq
+        inference.Fact.Insts.CoreCmpPartialEqFact self.premises other.premises
+    if b
+    then
+      inference.Fact.Insts.CoreCmpPartialEqFact.eq self.conclusion
+        other.conclusion
+    else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::GroundRule> for agent_memory::inference::GroundRule}]
+    Source: 'src/inference.rs', lines 13:23-13:32 -/
+@[reducible]
+impl_def inference.GroundRule.Insts.CoreCmpPartialEqGroundRule :
+  core.cmp.PartialEq inference.GroundRule inference.GroundRule := {
+  eq := inference.GroundRule.Insts.CoreCmpPartialEqGroundRule.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.GroundRule.Insts.CoreCmpPartialEqGroundRule
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::GroundRule}]
+    Source: 'src/inference.rs', lines 13:23-13:32 -/
+@[reducible]
+def inference.GroundRule.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.GroundRule := {
+}
+
+/-- [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::GroundRule}::assert_fields_are_eq]:
+    Source: 'src/inference.rs', lines 13:34-13:36
+    Visibility: public -/
+def inference.GroundRule.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : inference.GroundRule) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::GroundRule}]
+    Source: 'src/inference.rs', lines 13:34-13:36 -/
+@[reducible]
+def inference.GroundRule.Insts.CoreCmpEq : core.cmp.Eq inference.GroundRule
+  := {
+  partialEqInst := inference.GroundRule.Insts.CoreCmpPartialEqGroundRule
+  assert_fields_are_eq :=
+    inference.GroundRule.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::inference::StepReason]
+    Source: 'src/inference.rs', lines 21:0-25:1
+    Visibility: public -/
+@[discriminant isize]
+inductive inference.StepReason where
+| Base : ProfileKey → inference.StepReason
+| ByRule : Std.U32 → alloc.vec.Vec Std.Usize → inference.StepReason
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::ProfileKey}::clone]:
+    Source: 'src/lib.rs', lines 9:9-9:14
+    Visibility: public -/
+def ProfileKey.Insts.CoreCloneClone.clone
+  (self : ProfileKey) : Result ProfileKey := do
+  ok self
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::StepReason}::clone]:
+    Source: 'src/inference.rs', lines 20:9-20:14
+    Visibility: public -/
+def inference.StepReason.Insts.CoreCloneClone.clone
+  (self : inference.StepReason) : Result inference.StepReason := do
+  match self with
+  | inference.StepReason.Base __self_0 =>
+    let pk ← ProfileKey.Insts.CoreCloneClone.clone __self_0
+    ok (inference.StepReason.Base pk)
+  | inference.StepReason.ByRule __self_0 __self_1 =>
+    let i ← lift (core.clone.impls.CloneU32.clone __self_0)
+    let v ← alloc.vec.CloneVec.clone core.clone.CloneUsize __self_1
+    ok (inference.StepReason.ByRule i v)
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::StepReason}]
+    Source: 'src/inference.rs', lines 20:9-20:14 -/
+@[reducible]
+def inference.StepReason.Insts.CoreCloneClone : core.clone.Clone
+  inference.StepReason := {
+  clone := inference.StepReason.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::StepReason}::fmt]:
+    Source: 'src/inference.rs', lines 20:16-20:21
+    Visibility: public -/
+def inference.StepReason.Insts.CoreFmtDebug.fmt
+  (self : inference.StepReason) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | inference.StepReason.Base __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared ProfileKey.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Base") __self_01
+  | inference.StepReason.ByRule __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugU32 __self_0
+    let __self_11 :=
+      Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec core.fmt.DebugUsize))
+        __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr "ByRule") __self_01
+      __self_11
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::StepReason}]
+    Source: 'src/inference.rs', lines 20:16-20:21 -/
+@[reducible]
+def inference.StepReason.Insts.CoreFmtDebug : core.fmt.Debug
+  inference.StepReason := {
+  fmt := inference.StepReason.Insts.CoreFmtDebug.fmt
+}
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::ProfileKey> for agent_memory::ProfileKey}]
+    Source: 'src/lib.rs', lines 9:29-9:38 -/
+@[reducible]
+impl_def ProfileKey.Insts.CoreCmpPartialEqProfileKey : core.cmp.PartialEq
+  ProfileKey ProfileKey := {
+  eq := ProfileKey.Insts.CoreCmpPartialEqProfileKey.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    ProfileKey.Insts.CoreCmpPartialEqProfileKey
+}
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::StepReason> for agent_memory::inference::StepReason}::eq]:
+    Source: 'src/inference.rs', lines 20:23-20:32
+    Visibility: public -/
+def inference.StepReason.Insts.CoreCmpPartialEqStepReason.eq
+  (self : inference.StepReason) (other : inference.StepReason) :
+  Result Bool
+  := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | inference.StepReason.Base __self_0 =>
+      match other with
+      | inference.StepReason.Base __arg1_0 =>
+        ProfileKey.Insts.CoreCmpPartialEqProfileKey.eq __self_0 __arg1_0
+      | inference.StepReason.ByRule _ _ => fail panic
+    | inference.StepReason.ByRule __self_0 __self_1 =>
+      match other with
+      | inference.StepReason.Base _ => fail panic
+      | inference.StepReason.ByRule __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+        if b
+        then
+          alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqUsize __self_1
+            __arg1_1
+        else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::StepReason> for agent_memory::inference::StepReason}]
+    Source: 'src/inference.rs', lines 20:23-20:32 -/
+@[reducible]
+impl_def inference.StepReason.Insts.CoreCmpPartialEqStepReason :
+  core.cmp.PartialEq inference.StepReason inference.StepReason := {
+  eq := inference.StepReason.Insts.CoreCmpPartialEqStepReason.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.StepReason.Insts.CoreCmpPartialEqStepReason
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::StepReason}]
+    Source: 'src/inference.rs', lines 20:23-20:32 -/
+@[reducible]
+def inference.StepReason.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.StepReason := {
+}
+
+/-- [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::StepReason}::assert_fields_are_eq]:
+    Source: 'src/inference.rs', lines 20:34-20:36
+    Visibility: public -/
+def inference.StepReason.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : inference.StepReason) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::StepReason}]
+    Source: 'src/inference.rs', lines 20:34-20:36 -/
+@[reducible]
+def inference.StepReason.Insts.CoreCmpEq : core.cmp.Eq inference.StepReason
+  := {
+  partialEqInst := inference.StepReason.Insts.CoreCmpPartialEqStepReason
+  assert_fields_are_eq :=
+    inference.StepReason.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::inference::ProofStep]
+    Source: 'src/inference.rs', lines 28:0-31:1
+    Visibility: public -/
+structure inference.ProofStep where
+  fact : inference.Fact
+  reason : inference.StepReason
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::ProofStep}::clone]:
+    Source: 'src/inference.rs', lines 27:9-27:14
+    Visibility: public -/
+def inference.ProofStep.Insts.CoreCloneClone.clone
+  (self : inference.ProofStep) : Result inference.ProofStep := do
+  let f ← inference.Fact.Insts.CoreCloneClone.clone self.fact
+  let sr ← inference.StepReason.Insts.CoreCloneClone.clone self.reason
+  ok { fact := f, reason := sr }
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::ProofStep}]
+    Source: 'src/inference.rs', lines 27:9-27:14 -/
+@[reducible]
+def inference.ProofStep.Insts.CoreCloneClone : core.clone.Clone
+  inference.ProofStep := {
+  clone := inference.ProofStep.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::ProofStep}::fmt]:
+    Source: 'src/inference.rs', lines 27:16-27:21
+    Visibility: public -/
+def inference.ProofStep.Insts.CoreFmtDebug.fmt
+  (self : inference.ProofStep) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ inference.Fact.Insts.CoreFmtDebug self.fact
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugShared inference.StepReason.Insts.CoreFmtDebug)
+      self.reason
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "ProofStep fact reason") dyn dyn1
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::ProofStep}]
+    Source: 'src/inference.rs', lines 27:16-27:21 -/
+@[reducible]
+def inference.ProofStep.Insts.CoreFmtDebug : core.fmt.Debug inference.ProofStep
+  := {
+  fmt := inference.ProofStep.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::ProofStep> for agent_memory::inference::ProofStep}::eq]:
+    Source: 'src/inference.rs', lines 27:23-27:32
+    Visibility: public -/
+def inference.ProofStep.Insts.CoreCmpPartialEqProofStep.eq
+  (self : inference.ProofStep) (other : inference.ProofStep) :
+  Result Bool
+  := do
+  let b ← inference.Fact.Insts.CoreCmpPartialEqFact.eq self.fact other.fact
+  if b
+  then
+    inference.StepReason.Insts.CoreCmpPartialEqStepReason.eq self.reason
+      other.reason
+  else ok false
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::ProofStep> for agent_memory::inference::ProofStep}]
+    Source: 'src/inference.rs', lines 27:23-27:32 -/
+@[reducible]
+impl_def inference.ProofStep.Insts.CoreCmpPartialEqProofStep :
+  core.cmp.PartialEq inference.ProofStep inference.ProofStep := {
+  eq := inference.ProofStep.Insts.CoreCmpPartialEqProofStep.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.ProofStep.Insts.CoreCmpPartialEqProofStep
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::ProofStep}]
+    Source: 'src/inference.rs', lines 27:23-27:32 -/
+@[reducible]
+def inference.ProofStep.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.ProofStep := {
+}
+
+/-- [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::ProofStep}::assert_fields_are_eq]:
+    Source: 'src/inference.rs', lines 27:34-27:36
+    Visibility: public -/
+def inference.ProofStep.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : inference.ProofStep) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::ProofStep}]
+    Source: 'src/inference.rs', lines 27:34-27:36 -/
+@[reducible]
+def inference.ProofStep.Insts.CoreCmpEq : core.cmp.Eq inference.ProofStep := {
+  partialEqInst := inference.ProofStep.Insts.CoreCmpPartialEqProofStep
+  assert_fields_are_eq :=
+    inference.ProofStep.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::inference::ProofWitness]
+    Source: 'src/inference.rs', lines 35:0-38:1
+    Visibility: public -/
+structure inference.ProofWitness where
+  conclusion : inference.Fact
+  steps : alloc.vec.Vec inference.ProofStep
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::ProofWitness}::clone]:
+    Source: 'src/inference.rs', lines 34:9-34:14
+    Visibility: public -/
+def inference.ProofWitness.Insts.CoreCloneClone.clone
+  (self : inference.ProofWitness) : Result inference.ProofWitness := do
+  let f ← inference.Fact.Insts.CoreCloneClone.clone self.conclusion
+  let v ←
+    alloc.vec.CloneVec.clone inference.ProofStep.Insts.CoreCloneClone
+      self.steps
+  ok { conclusion := f, steps := v }
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::ProofWitness}]
+    Source: 'src/inference.rs', lines 34:9-34:14 -/
+@[reducible]
+def inference.ProofWitness.Insts.CoreCloneClone : core.clone.Clone
+  inference.ProofWitness := {
+  clone := inference.ProofWitness.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::ProofWitness}::fmt]:
+    Source: 'src/inference.rs', lines 34:16-34:21
+    Visibility: public -/
+def inference.ProofWitness.Insts.CoreFmtDebug.fmt
+  (self : inference.ProofWitness) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ inference.Fact.Insts.CoreFmtDebug self.conclusion
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec
+      inference.ProofStep.Insts.CoreFmtDebug)) self.steps
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "ProofWitness conclusion steps") dyn dyn1
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::ProofWitness}]
+    Source: 'src/inference.rs', lines 34:16-34:21 -/
+@[reducible]
+def inference.ProofWitness.Insts.CoreFmtDebug : core.fmt.Debug
+  inference.ProofWitness := {
+  fmt := inference.ProofWitness.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::ProofWitness> for agent_memory::inference::ProofWitness}::eq]:
+    Source: 'src/inference.rs', lines 34:23-34:32
+    Visibility: public -/
+def inference.ProofWitness.Insts.CoreCmpPartialEqProofWitness.eq
+  (self : inference.ProofWitness) (other : inference.ProofWitness) :
+  Result Bool
+  := do
+  let b ←
+    inference.Fact.Insts.CoreCmpPartialEqFact.eq self.conclusion
+      other.conclusion
+  if b
+  then
+    alloc.vec.partial_eq.PartialEqVec.eq
+      inference.ProofStep.Insts.CoreCmpPartialEqProofStep self.steps
+      other.steps
+  else ok false
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::ProofWitness> for agent_memory::inference::ProofWitness}]
+    Source: 'src/inference.rs', lines 34:23-34:32 -/
+@[reducible]
+impl_def inference.ProofWitness.Insts.CoreCmpPartialEqProofWitness :
+  core.cmp.PartialEq inference.ProofWitness inference.ProofWitness := {
+  eq := inference.ProofWitness.Insts.CoreCmpPartialEqProofWitness.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.ProofWitness.Insts.CoreCmpPartialEqProofWitness
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::ProofWitness}]
+    Source: 'src/inference.rs', lines 34:23-34:32 -/
+@[reducible]
+def inference.ProofWitness.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.ProofWitness := {
+}
+
+/-- [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::ProofWitness}::assert_fields_are_eq]:
+    Source: 'src/inference.rs', lines 34:34-34:36
+    Visibility: public -/
+def inference.ProofWitness.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : inference.ProofWitness) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::ProofWitness}]
+    Source: 'src/inference.rs', lines 34:34-34:36 -/
+@[reducible]
+def inference.ProofWitness.Insts.CoreCmpEq : core.cmp.Eq inference.ProofWitness
+  := {
+  partialEqInst := inference.ProofWitness.Insts.CoreCmpPartialEqProofWitness
+  assert_fields_are_eq :=
+    inference.ProofWitness.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::inference::InferenceResult]
+    Source: 'src/inference.rs', lines 41:0-45:1
+    Visibility: public -/
+@[discriminant isize]
+inductive inference.InferenceResult where
+| Proven : inference.ProofWitness → inference.InferenceResult
+| Unknown : inference.InferenceResult
+| LimitExceeded : inference.InferenceResult
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::InferenceResult}::clone]:
+    Source: 'src/inference.rs', lines 40:9-40:14
+    Visibility: public -/
+def inference.InferenceResult.Insts.CoreCloneClone.clone
+  (self : inference.InferenceResult) : Result inference.InferenceResult := do
+  match self with
+  | inference.InferenceResult.Proven __self_0 =>
+    let pw ← inference.ProofWitness.Insts.CoreCloneClone.clone __self_0
+    ok (inference.InferenceResult.Proven pw)
+  | inference.InferenceResult.Unknown => ok inference.InferenceResult.Unknown
+  | inference.InferenceResult.LimitExceeded =>
+    ok inference.InferenceResult.LimitExceeded
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::InferenceResult}]
+    Source: 'src/inference.rs', lines 40:9-40:14 -/
+@[reducible]
+def inference.InferenceResult.Insts.CoreCloneClone : core.clone.Clone
+  inference.InferenceResult := {
+  clone := inference.InferenceResult.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::InferenceResult}::fmt]:
+    Source: 'src/inference.rs', lines 40:16-40:21
+    Visibility: public -/
+def inference.InferenceResult.Insts.CoreFmtDebug.fmt
+  (self : inference.InferenceResult) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | inference.InferenceResult.Proven __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared inference.ProofWitness.Insts.CoreFmtDebug)
+        __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Proven") __self_01
+  | inference.InferenceResult.Unknown =>
+    core.fmt.Formatter.write_str f (toStr "Unknown")
+  | inference.InferenceResult.LimitExceeded =>
+    core.fmt.Formatter.write_str f (toStr "LimitExceeded")
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::InferenceResult}]
+    Source: 'src/inference.rs', lines 40:16-40:21 -/
+@[reducible]
+def inference.InferenceResult.Insts.CoreFmtDebug : core.fmt.Debug
+  inference.InferenceResult := {
+  fmt := inference.InferenceResult.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::InferenceResult> for agent_memory::inference::InferenceResult}::eq]:
+    Source: 'src/inference.rs', lines 40:23-40:32
+    Visibility: public -/
+def inference.InferenceResult.Insts.CoreCmpPartialEqInferenceResult.eq
+  (self : inference.InferenceResult) (other : inference.InferenceResult) :
+  Result Bool
+  := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | inference.InferenceResult.Proven __self_0 =>
+      match other with
+      | inference.InferenceResult.Proven __arg1_0 =>
+        inference.ProofWitness.Insts.CoreCmpPartialEqProofWitness.eq __self_0
+          __arg1_0
+      | inference.InferenceResult.Unknown => ok true
+      | inference.InferenceResult.LimitExceeded => ok true
+    | inference.InferenceResult.Unknown => ok true
+    | inference.InferenceResult.LimitExceeded => ok true
+  else ok false
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::InferenceResult> for agent_memory::inference::InferenceResult}]
+    Source: 'src/inference.rs', lines 40:23-40:32 -/
+@[reducible]
+impl_def inference.InferenceResult.Insts.CoreCmpPartialEqInferenceResult :
+  core.cmp.PartialEq inference.InferenceResult inference.InferenceResult := {
+  eq := inference.InferenceResult.Insts.CoreCmpPartialEqInferenceResult.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.InferenceResult.Insts.CoreCmpPartialEqInferenceResult
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::InferenceResult}]
+    Source: 'src/inference.rs', lines 40:23-40:32 -/
+@[reducible]
+def inference.InferenceResult.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.InferenceResult := {
+}
+
+/-- [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::InferenceResult}::assert_fields_are_eq]:
+    Source: 'src/inference.rs', lines 40:34-40:36
+    Visibility: public -/
+def inference.InferenceResult.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : inference.InferenceResult) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::InferenceResult}]
+    Source: 'src/inference.rs', lines 40:34-40:36 -/
+@[reducible]
+def inference.InferenceResult.Insts.CoreCmpEq : core.cmp.Eq
+  inference.InferenceResult := {
+  partialEqInst :=
+    inference.InferenceResult.Insts.CoreCmpPartialEqInferenceResult
+  assert_fields_are_eq :=
+    inference.InferenceResult.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::inference::InferenceError]
+    Source: 'src/inference.rs', lines 48:0-52:1
+    Visibility: public -/
+@[discriminant isize]
+inductive inference.InferenceError where
+| DuplicateRuleId : inference.InferenceError
+| CapacityExceeded : inference.InferenceError
+| WitnessRejected : inference.InferenceError
+
+/-- [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::InferenceError}::clone]:
+    Source: 'src/inference.rs', lines 47:9-47:14
+    Visibility: public -/
+def inference.InferenceError.Insts.CoreCloneClone.clone
+  (self : inference.InferenceError) : Result inference.InferenceError := do
+  ok self
+
+/-- Trait implementation: [agent_memory::inference::{impl core::clone::Clone for agent_memory::inference::InferenceError}]
+    Source: 'src/inference.rs', lines 47:9-47:14 -/
+@[reducible]
+def inference.InferenceError.Insts.CoreCloneClone : core.clone.Clone
+  inference.InferenceError := {
+  clone := inference.InferenceError.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::Copy for agent_memory::inference::InferenceError}]
+    Source: 'src/inference.rs', lines 47:16-47:20 -/
+@[reducible]
+def inference.InferenceError.Insts.CoreMarkerCopy : core.marker.Copy
+  inference.InferenceError := {
+  cloneInst := inference.InferenceError.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::InferenceError}::fmt]:
+    Source: 'src/inference.rs', lines 47:22-47:27
+    Visibility: public -/
+def inference.InferenceError.Insts.CoreFmtDebug.fmt
+  (self : inference.InferenceError) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | inference.InferenceError.DuplicateRuleId =>
+    core.fmt.Formatter.write_str f (toStr "DuplicateRuleId")
+  | inference.InferenceError.CapacityExceeded =>
+    core.fmt.Formatter.write_str f (toStr "CapacityExceeded")
+  | inference.InferenceError.WitnessRejected =>
+    core.fmt.Formatter.write_str f (toStr "WitnessRejected")
+
+/-- Trait implementation: [agent_memory::inference::{impl core::fmt::Debug for agent_memory::inference::InferenceError}]
+    Source: 'src/inference.rs', lines 47:22-47:27 -/
+@[reducible]
+def inference.InferenceError.Insts.CoreFmtDebug : core.fmt.Debug
+  inference.InferenceError := {
+  fmt := inference.InferenceError.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::InferenceError> for agent_memory::inference::InferenceError}::eq]:
+    Source: 'src/inference.rs', lines 47:29-47:38
+    Visibility: public -/
+def inference.InferenceError.Insts.CoreCmpPartialEqInferenceError.eq
+  (self : inference.InferenceError) (other : inference.InferenceError) :
+  Result Bool
+  := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  ok (self1 = other1)
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::PartialEq<agent_memory::inference::InferenceError> for agent_memory::inference::InferenceError}]
+    Source: 'src/inference.rs', lines 47:29-47:38 -/
+@[reducible]
+impl_def inference.InferenceError.Insts.CoreCmpPartialEqInferenceError :
+  core.cmp.PartialEq inference.InferenceError inference.InferenceError := {
+  eq := inference.InferenceError.Insts.CoreCmpPartialEqInferenceError.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    inference.InferenceError.Insts.CoreCmpPartialEqInferenceError
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::marker::StructuralPartialEq for agent_memory::inference::InferenceError}]
+    Source: 'src/inference.rs', lines 47:29-47:38 -/
+@[reducible]
+def inference.InferenceError.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq inference.InferenceError := {
+}
+
+/-- Trait implementation: [agent_memory::inference::{impl core::cmp::Eq for agent_memory::inference::InferenceError}]
+    Source: 'src/inference.rs', lines 47:40-47:42 -/
+@[reducible]
+impl_def inference.InferenceError.Insts.CoreCmpEq : core.cmp.Eq
+  inference.InferenceError := {
+  partialEqInst :=
+    inference.InferenceError.Insts.CoreCmpPartialEqInferenceError
+  assert_fields_are_eq := core.cmp.Eq.assert_fields_are_eq.default
+    inference.InferenceError.Insts.CoreCmpEq
+}
+
+/-- [agent_memory::Record]
+    Source: 'src/lib.rs', lines 52:0-56:1
+    Visibility: public -/
+structure Record where
+  gist : alloc.vec.Vec Std.U8
+  keywords : alloc.vec.Vec Std.U32
+  sources : alloc.vec.Vec Std.U32
+
+/-- [agent_memory::EventStatus]
+    Source: 'src/lib.rs', lines 30:0-34:1
+    Visibility: public -/
+@[discriminant isize]
+inductive EventStatus where
+| Unspecified : EventStatus
+| Open : EventStatus
+| Resolved : EventStatus
+
+/-- [agent_memory::Observation]
+    Source: 'src/lib.rs', lines 37:0-43:1
+    Visibility: public -/
+structure Observation where
+  id : Std.U32
+  source_order : Std.U64
+  status : EventStatus
+  description : alloc.vec.Vec Std.U8
+  sources : alloc.vec.Vec Std.U32
+
+/-- [agent_memory::Event]
+    Source: 'src/lib.rs', lines 46:0-49:1
+    Visibility: public -/
+structure Event where
+  topic : Std.U32
+  observations : alloc.vec.Vec Observation
+
+/-- [agent_memory::Profile]
+    Source: 'src/lib.rs', lines 24:0-27:1
+    Visibility: public -/
+structure Profile where
+  value : Std.U32
+  sources : alloc.vec.Vec Std.U32
+
+/-- [agent_memory::Payload]
+    Source: 'src/lib.rs', lines 59:0-63:1
+    Visibility: public -/
+@[discriminant isize]
+inductive Payload where
+| Profile : Profile → Payload
+| Event : Event → Payload
+| Record : Record → Payload
+
+/-- [agent_memory::MemoryKey]
+    Source: 'src/lib.rs', lines 17:0-21:1
+    Visibility: public -/
+@[discriminant isize]
+inductive MemoryKey where
+| Profile : ProfileKey → MemoryKey
+| Event : Std.U32 → MemoryKey
+| Record : Std.U32 → MemoryKey
+
+/-- [agent_memory::MemoryEntry]
+    Source: 'src/lib.rs', lines 66:0-69:1
+    Visibility: public -/
+structure MemoryEntry where
+  key : MemoryKey
+  payload : Payload
+
+/-- [agent_memory::inference::profile_fact]:
+    Source: 'src/inference.rs', lines 54:0-62:1 -/
+def inference.profile_fact
+  (entry : MemoryEntry) : Result (Option inference.Fact) := do
+  match entry.key with
+  | MemoryKey.Profile key =>
+    match entry.payload with
+    | Payload.Profile profile => ok (some { key, value := profile.value })
+    | Payload.Event _ => ok none
+    | Payload.Record _ => ok none
+  | MemoryKey.Event _ => ok none
+  | MemoryKey.Record _ => ok none
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryKey> for agent_memory::MemoryKey}::eq]:
+    Source: 'src/lib.rs', lines 16:29-16:38
+    Visibility: public -/
+def MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq
+  (self : MemoryKey) (other : MemoryKey) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | MemoryKey.Profile __self_0 =>
+      match other with
+      | MemoryKey.Profile __arg1_0 =>
+        ProfileKey.Insts.CoreCmpPartialEqProfileKey.eq __self_0 __arg1_0
+      | MemoryKey.Event _ => fail panic
+      | MemoryKey.Record _ => fail panic
+    | MemoryKey.Event __self_0 =>
+      match other with
+      | MemoryKey.Profile _ => fail panic
+      | MemoryKey.Event __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | MemoryKey.Record _ => fail panic
+    | MemoryKey.Record __self_0 =>
+      match other with
+      | MemoryKey.Profile _ => fail panic
+      | MemoryKey.Event _ => fail panic
+      | MemoryKey.Record __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+  else ok false
+
+/-- [agent_memory::find_index]: loop body 0:
+    Source: 'src/lib.rs', lines 132:4-139:1 -/
+@[rust_loop_body]
+def find_index_loop.body
+  (entries : alloc.vec.Vec MemoryEntry) (key : MemoryKey) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (Option Std.Usize))
+  := do
+  let i := alloc.vec.Vec.len entries
+  if index < i
+  then
+    let me ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryEntry)
+        entries index
+    let b ← MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq me.key key
+    if b
+    then ok (done (some index))
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done none)
+
+/-- [agent_memory::find_index]: loop 0:
+    Source: 'src/lib.rs', lines 132:4-139:1 -/
+@[rust_loop]
+def find_index_loop
+  (entries : alloc.vec.Vec MemoryEntry) (key : MemoryKey) (index : Std.Usize) :
+  Result (Option Std.Usize)
+  := do
+  loop
+    (fun index1 => find_index_loop.body entries key index1)
+    index
+
+/-- [agent_memory::find_index]:
+    Source: 'src/lib.rs', lines 130:0-139:1 -/
+@[reducible]
+def find_index
+  (entries : alloc.vec.Vec MemoryEntry) (key : MemoryKey) :
+  Result (Option Std.Usize)
+  := do
+  find_index_loop entries key 0#usize
+
+/-- [agent_memory::MemoryState]
+    Source: 'src/lib.rs', lines 73:0-76:1
+    Visibility: public -/
+structure MemoryState where
+  scope : Std.U32
+  entries : alloc.vec.Vec MemoryEntry
+
+/-- [agent_memory::ValidatedState]
+    Source: 'src/lib.rs', lines 97:0-100:1
+    Visibility: public -/
+structure ValidatedState where
+  state : MemoryState
+  limit : Std.Usize
+
+/-- [agent_memory::recall]:
+    Source: 'src/lib.rs', lines 316:0-321:1
+    Visibility: public -/
+def «recall»
+  (state : ValidatedState) (key : MemoryKey) :
+  Result (Option MemoryEntry)
+  := do
+  let o ← find_index state.state.entries key
+  match o with
+  | none => ok none
+  | some index =>
+    let me ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryEntry)
+        state.state.entries index
+    ok (some me)
+
+/-- [agent_memory::inference::current_base]:
+    Source: 'src/inference.rs', lines 64:0-75:1 -/
+def inference.current_base
+  (state : ValidatedState) (key : ProfileKey) (fact : inference.Fact) :
+  Result Bool
+  := do
+  let b ←
+    core.cmp.PartialEq.ne.trait_default
+      ProfileKey.Insts.CoreCmpPartialEqProfileKey key fact.key
+  if b
+  then ok false
+  else
+    let o ← «recall» state (MemoryKey.Profile key)
+    match o with
+    | none => ok false
+    | some entry =>
+      let o1 ← inference.profile_fact entry
+      match o1 with
+      | none => ok false
+      | some current =>
+        inference.Fact.Insts.CoreCmpPartialEqFact.eq current fact
+
+/-- [agent_memory::inference::find_rule_index]: loop body 0:
+    Source: 'src/inference.rs', lines 79:4-86:1 -/
+@[rust_loop_body]
+def inference.find_rule_index_loop.body
+  (rules : alloc.vec.Vec inference.GroundRule) (id : Std.U32)
+  (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (Option Std.Usize))
+  := do
+  let i := alloc.vec.Vec.len rules
+  if index < i
+  then
+    let gr ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        inference.GroundRule) rules index
+    if gr.id = id
+    then ok (done (some index))
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done none)
+
+/-- [agent_memory::inference::find_rule_index]: loop 0:
+    Source: 'src/inference.rs', lines 79:4-86:1 -/
+@[rust_loop]
+def inference.find_rule_index_loop
+  (rules : alloc.vec.Vec inference.GroundRule) (id : Std.U32)
+  (index : Std.Usize) :
+  Result (Option Std.Usize)
+  := do
+  loop
+    (fun index1 => inference.find_rule_index_loop.body rules id index1)
+    index
+
+/-- [agent_memory::inference::find_rule_index]:
+    Source: 'src/inference.rs', lines 77:0-86:1 -/
+@[reducible]
+def inference.find_rule_index
+  (rules : alloc.vec.Vec inference.GroundRule) (id : Std.U32) :
+  Result (Option Std.Usize)
+  := do
+  inference.find_rule_index_loop rules id 0#usize
+
+/-- [agent_memory::inference::rule_ids_unique]: loop body 0:
+    Source: 'src/inference.rs', lines 90:4-98:1 -/
+@[rust_loop_body]
+def inference.rule_ids_unique_loop.body
+  (rules : alloc.vec.Vec inference.GroundRule) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize Bool)
+  := do
+  let i := alloc.vec.Vec.len rules
+  if index < i
+  then
+    let gr ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        inference.GroundRule) rules index
+    let o ← inference.find_rule_index rules gr.id
+    match o with
+    | none => ok (done false)
+    | some first =>
+      if first = index
+      then let index1 ← index + 1#usize
+           ok (cont index1)
+      else ok (done false)
+  else ok (done true)
+
+/-- [agent_memory::inference::rule_ids_unique]: loop 0:
+    Source: 'src/inference.rs', lines 90:4-98:1 -/
+@[rust_loop]
+def inference.rule_ids_unique_loop
+  (rules : alloc.vec.Vec inference.GroundRule) (index : Std.Usize) :
+  Result Bool
+  := do
+  loop
+    (fun index1 => inference.rule_ids_unique_loop.body rules index1)
+    index
+
+/-- [agent_memory::inference::rule_ids_unique]:
+    Source: 'src/inference.rs', lines 88:0-98:1 -/
+@[reducible]
+def inference.rule_ids_unique
+  (rules : alloc.vec.Vec inference.GroundRule) : Result Bool := do
+  inference.rule_ids_unique_loop rules 0#usize
+
+/-- [agent_memory::inference::premises_match]: loop body 0:
+    Source: 'src/inference.rs', lines 110:4-121:1 -/
+@[rust_loop_body]
+def inference.premises_match_loop.body
+  (steps : alloc.vec.Vec inference.ProofStep) (before : Std.Usize)
+  (premises : alloc.vec.Vec inference.Fact)
+  (references : alloc.vec.Vec Std.Usize) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize Bool)
+  := do
+  let i := alloc.vec.Vec.len premises
+  if index < i
+  then
+    let previous ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.Usize)
+        references index
+    if previous >= before
+    then ok (done false)
+    else
+      let i1 := alloc.vec.Vec.len steps
+      if previous >= i1
+      then ok (done false)
+      else
+        let ps ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+            inference.ProofStep) steps previous
+        let f ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+            inference.Fact) premises index
+        let b ←
+          core.cmp.PartialEq.ne.trait_default
+            inference.Fact.Insts.CoreCmpPartialEqFact ps.fact f
+        if b
+        then ok (done false)
+        else let index1 ← index + 1#usize
+             ok (cont index1)
+  else ok (done true)
+
+/-- [agent_memory::inference::premises_match]: loop 0:
+    Source: 'src/inference.rs', lines 110:4-121:1 -/
+@[rust_loop]
+def inference.premises_match_loop
+  (steps : alloc.vec.Vec inference.ProofStep) (before : Std.Usize)
+  (premises : alloc.vec.Vec inference.Fact)
+  (references : alloc.vec.Vec Std.Usize) (index : Std.Usize) :
+  Result Bool
+  := do
+  loop
+    (fun index1 => inference.premises_match_loop.body steps before premises
+      references index1)
+    index
+
+/-- [agent_memory::inference::premises_match]:
+    Source: 'src/inference.rs', lines 100:0-121:1 -/
+def inference.premises_match
+  (steps : alloc.vec.Vec inference.ProofStep) (before : Std.Usize)
+  (premises : alloc.vec.Vec inference.Fact)
+  (references : alloc.vec.Vec Std.Usize) :
+  Result Bool
+  := do
+  let i := alloc.vec.Vec.len references
+  let i1 := alloc.vec.Vec.len premises
+  if i != i1
+  then ok false
+  else inference.premises_match_loop steps before premises references 0#usize
+
+/-- [agent_memory::inference::check_step]:
+    Source: 'src/inference.rs', lines 123:0-141:1 -/
+def inference.check_step
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (steps : alloc.vec.Vec inference.ProofStep) (index : Std.Usize) :
+  Result Bool
+  := do
+  let step ←
+    alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+      inference.ProofStep) steps index
+  match step.reason with
+  | inference.StepReason.Base key => inference.current_base state key step.fact
+  | inference.StepReason.ByRule id references =>
+    let o ← inference.find_rule_index rules id
+    match o with
+    | none => ok false
+    | some rule_index =>
+      let rule ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+          inference.GroundRule) rules rule_index
+      let b ←
+        inference.Fact.Insts.CoreCmpPartialEqFact.eq rule.conclusion step.fact
+      if b
+      then inference.premises_match steps index rule.premises references
+      else ok false
+
+/-- [agent_memory::inference::check_steps]: loop body 0:
+    Source: 'src/inference.rs', lines 145:4-152:1 -/
+@[rust_loop_body]
+def inference.check_steps_loop.body
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (steps : alloc.vec.Vec inference.ProofStep) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize Bool)
+  := do
+  let i := alloc.vec.Vec.len steps
+  if index < i
+  then
+    let b ← inference.check_step state rules steps index
+    if b
+    then let index1 ← index + 1#usize
+         ok (cont index1)
+    else ok (done false)
+  else ok (done true)
+
+/-- [agent_memory::inference::check_steps]: loop 0:
+    Source: 'src/inference.rs', lines 145:4-152:1 -/
+@[rust_loop]
+def inference.check_steps_loop
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (steps : alloc.vec.Vec inference.ProofStep) (index : Std.Usize) :
+  Result Bool
+  := do
+  loop
+    (fun index1 => inference.check_steps_loop.body state rules steps index1)
+    index
+
+/-- [agent_memory::inference::check_steps]:
+    Source: 'src/inference.rs', lines 143:0-152:1 -/
+@[reducible]
+def inference.check_steps
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (steps : alloc.vec.Vec inference.ProofStep) :
+  Result Bool
+  := do
+  inference.check_steps_loop state rules steps 0#usize
+
+/-- [agent_memory::inference::check_witness]:
+    Source: 'src/inference.rs', lines 156:0-169:1
+    Visibility: public -/
+def inference.check_witness
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (query : inference.Fact) (witness : inference.ProofWitness) :
+  Result Bool
+  := do
+  let b ← inference.rule_ids_unique rules
+  if b
+  then
+    let b1 ←
+      core.cmp.PartialEq.ne.trait_default
+        inference.Fact.Insts.CoreCmpPartialEqFact witness.conclusion query
+    if b1
+    then ok false
+    else
+      let b2 ← alloc.vec.Vec.is_empty witness.steps
+      if b2
+      then ok false
+      else
+        let i := alloc.vec.Vec.len witness.steps
+        let i1 ← i - 1#usize
+        let ps ←
+          alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+            inference.ProofStep) witness.steps i1
+        let b3 ←
+          core.cmp.PartialEq.ne.trait_default
+            inference.Fact.Insts.CoreCmpPartialEqFact ps.fact query
+        if b3
+        then ok false
+        else inference.check_steps state rules witness.steps
+  else ok false
+
+/-- [agent_memory::inference::base_step]:
+    Source: 'src/inference.rs', lines 171:0-176:1 -/
+def inference.base_step
+  (fact : inference.Fact) : Result inference.ProofStep := do
+  ok { fact, reason := (inference.StepReason.Base fact.key) }
+
+/-- [agent_memory::{agent_memory::ValidatedState}::snapshot]:
+    Source: 'src/lib.rs', lines 103:4-105:5
+    Visibility: public -/
+def ValidatedState.snapshot (self : ValidatedState) : Result MemoryState := do
+  ok self.state
+
+/-- [agent_memory::inference::seed_steps]: loop body 0:
+    Source: 'src/inference.rs', lines 182:4-187:5 -/
+@[rust_loop_body]
+def inference.seed_steps_loop.body
+  (entries : alloc.vec.Vec MemoryEntry)
+  (steps : alloc.vec.Vec inference.ProofStep) (index : Std.Usize) :
+  Result (ControlFlow ((alloc.vec.Vec inference.ProofStep) × Std.Usize)
+    (alloc.vec.Vec inference.ProofStep))
+  := do
+  let i := alloc.vec.Vec.len entries
+  if index < i
+  then
+    let me ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryEntry)
+        entries index
+    let o ← inference.profile_fact me
+    let steps1 ←
+      match o with
+      | none => ok steps
+      | some fact =>
+        do
+        let ps ← inference.base_step fact
+        alloc.vec.Vec.push steps ps
+    let index1 ← index + 1#usize
+    ok (cont (steps1, index1))
+  else ok (done steps)
+
+/-- [agent_memory::inference::seed_steps]: loop 0:
+    Source: 'src/inference.rs', lines 182:4-187:5 -/
+@[rust_loop]
+def inference.seed_steps_loop
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (entries : alloc.vec.Vec MemoryEntry) (index : Std.Usize) :
+  Result (alloc.vec.Vec inference.ProofStep)
+  := do
+  loop
+    (fun (steps1, index1) => inference.seed_steps_loop.body entries steps1
+      index1)
+    (steps, index)
+
+/-- [agent_memory::inference::seed_steps]:
+    Source: 'src/inference.rs', lines 178:0-189:1 -/
+def inference.seed_steps
+  (state : ValidatedState) : Result (alloc.vec.Vec inference.ProofStep) := do
+  let ms ← ValidatedState.snapshot state
+  inference.seed_steps_loop (alloc.vec.Vec.new inference.ProofStep) ms.entries
+    0#usize
+
+/-- [agent_memory::inference::find_fact_index]: loop body 0:
+    Source: 'src/inference.rs', lines 193:4-200:1 -/
+@[rust_loop_body]
+def inference.find_fact_index_loop.body
+  (steps : alloc.vec.Vec inference.ProofStep) (fact : inference.Fact)
+  (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (Option Std.Usize))
+  := do
+  let i := alloc.vec.Vec.len steps
+  if index < i
+  then
+    let ps ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        inference.ProofStep) steps index
+    let b ← inference.Fact.Insts.CoreCmpPartialEqFact.eq ps.fact fact
+    if b
+    then ok (done (some index))
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done none)
+
+/-- [agent_memory::inference::find_fact_index]: loop 0:
+    Source: 'src/inference.rs', lines 193:4-200:1 -/
+@[rust_loop]
+def inference.find_fact_index_loop
+  (steps : alloc.vec.Vec inference.ProofStep) (fact : inference.Fact)
+  (index : Std.Usize) :
+  Result (Option Std.Usize)
+  := do
+  loop
+    (fun index1 => inference.find_fact_index_loop.body steps fact index1)
+    index
+
+/-- [agent_memory::inference::find_fact_index]:
+    Source: 'src/inference.rs', lines 191:0-200:1 -/
+@[reducible]
+def inference.find_fact_index
+  (steps : alloc.vec.Vec inference.ProofStep) (fact : inference.Fact) :
+  Result (Option Std.Usize)
+  := do
+  inference.find_fact_index_loop steps fact 0#usize
+
+/-- [agent_memory::inference::locate_premises]: loop body 0:
+    Source: 'src/inference.rs', lines 205:4-214:5 -/
+@[rust_loop_body]
+def inference.locate_premises_loop.body
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (premises : alloc.vec.Vec inference.Fact)
+  (references : alloc.vec.Vec Std.Usize) (index : Std.Usize) :
+  Result (ControlFlow ((alloc.vec.Vec Std.Usize) × Std.Usize) (Option
+    (alloc.vec.Vec Std.Usize)))
+  := do
+  let i := alloc.vec.Vec.len premises
+  if index = i
+  then ok (done (some references))
+  else
+    let f ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        inference.Fact) premises index
+    let o ← inference.find_fact_index steps f
+    match o with
+    | none => ok (done none)
+    | some previous =>
+      let references1 ← alloc.vec.Vec.push references previous
+      let index1 ← index + 1#usize
+      ok (cont (references1, index1))
+
+/-- [agent_memory::inference::locate_premises]: loop 0:
+    Source: 'src/inference.rs', lines 205:4-214:5 -/
+@[rust_loop]
+def inference.locate_premises_loop
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (premises : alloc.vec.Vec inference.Fact)
+  (references : alloc.vec.Vec Std.Usize) (index : Std.Usize) :
+  Result (Option (alloc.vec.Vec Std.Usize))
+  := do
+  loop
+    (fun (references1, index1) => inference.locate_premises_loop.body steps
+      premises references1 index1)
+    (references, index)
+
+/-- [agent_memory::inference::locate_premises]:
+    Source: 'src/inference.rs', lines 202:0-215:1 -/
+@[reducible]
+def inference.locate_premises
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (premises : alloc.vec.Vec inference.Fact) :
+  Result (Option (alloc.vec.Vec Std.Usize))
+  := do
+  inference.locate_premises_loop steps premises (alloc.vec.Vec.new Std.Usize)
+    0#usize
+
+/-- [agent_memory::inference::next_rule_step]: loop body 0:
+    Source: 'src/inference.rs', lines 221:4-234:1 -/
+@[rust_loop_body]
+def inference.next_rule_step_loop.body
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (rules : alloc.vec.Vec inference.GroundRule) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (Option inference.ProofStep))
+  := do
+  let i := alloc.vec.Vec.len rules
+  if index < i
+  then
+    let rule ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        inference.GroundRule) rules index
+    let o ← inference.find_fact_index steps rule.conclusion
+    let b := core.option.Option.is_none o
+    if b
+    then
+      let o1 ← inference.locate_premises steps rule.premises
+      match o1 with
+      | none => let index1 ← index + 1#usize
+                ok (cont index1)
+      | some references =>
+        ok (done (some
+          {
+            fact := rule.conclusion,
+            reason := (inference.StepReason.ByRule rule.id references)
+          }))
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done none)
+
+/-- [agent_memory::inference::next_rule_step]: loop 0:
+    Source: 'src/inference.rs', lines 221:4-234:1 -/
+@[rust_loop]
+def inference.next_rule_step_loop
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (rules : alloc.vec.Vec inference.GroundRule) (index : Std.Usize) :
+  Result (Option inference.ProofStep)
+  := do
+  loop
+    (fun index1 => inference.next_rule_step_loop.body steps rules index1)
+    index
+
+/-- [agent_memory::inference::next_rule_step]:
+    Source: 'src/inference.rs', lines 219:0-234:1 -/
+@[reducible]
+def inference.next_rule_step
+  (steps : alloc.vec.Vec inference.ProofStep)
+  (rules : alloc.vec.Vec inference.GroundRule) :
+  Result (Option inference.ProofStep)
+  := do
+  inference.next_rule_step_loop steps rules 0#usize
+
+/-- [agent_memory::inference::search]: loop body 0:
+    Source: 'src/inference.rs', lines 252:4-273:5 -/
+@[rust_loop_body]
+def inference.search_loop.body
+  (rules : alloc.vec.Vec inference.GroundRule) (pk : ProfileKey) (i : Std.U32)
+  (effort_limit : Std.Usize) (steps : alloc.vec.Vec inference.ProofStep)
+  (rounds : Std.Usize) :
+  Result (ControlFlow ((alloc.vec.Vec inference.ProofStep) × Std.Usize)
+    (core.result.Result inference.InferenceResult inference.InferenceError))
+  := do
+  if rounds = effort_limit
+  then
+    ok (done (core.result.Result.Ok inference.InferenceResult.LimitExceeded))
+  else
+    let o ← inference.next_rule_step steps rules
+    match o with
+    | none =>
+      ok (done (core.result.Result.Ok inference.InferenceResult.Unknown))
+    | some step =>
+      let i1 := alloc.vec.Vec.len steps
+      let o1 ← lift (Usize.checked_add i1 1#usize)
+      let b := core.option.Option.is_none o1
+      if b
+      then
+        ok (done (core.result.Result.Err
+          inference.InferenceError.CapacityExceeded))
+      else
+        let found ←
+          inference.Fact.Insts.CoreCmpPartialEqFact.eq step.fact
+            { key := pk, value := i }
+        let steps1 ← alloc.vec.Vec.push steps step
+        if found
+        then
+          ok (done (core.result.Result.Ok (inference.InferenceResult.Proven
+            { conclusion := { key := pk, value := i }, steps := steps1 })))
+        else let rounds1 ← rounds + 1#usize
+             ok (cont (steps1, rounds1))
+
+/-- [agent_memory::inference::search]: loop 0:
+    Source: 'src/inference.rs', lines 252:4-273:5 -/
+@[rust_loop]
+def inference.search_loop
+  (rules : alloc.vec.Vec inference.GroundRule) (pk : ProfileKey) (i : Std.U32)
+  (effort_limit : Std.Usize) (steps : alloc.vec.Vec inference.ProofStep)
+  (rounds : Std.Usize) :
+  Result (core.result.Result inference.InferenceResult
+    inference.InferenceError)
+  := do
+  loop
+    (fun (steps1, rounds1) => inference.search_loop.body rules pk i
+      effort_limit steps1 rounds1)
+    (steps, rounds)
+
+/-- [agent_memory::inference::search]:
+    Source: 'src/inference.rs', lines 236:0-274:1 -/
+def inference.search
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (query : inference.Fact) (effort_limit : Std.Usize) :
+  Result (core.result.Result inference.InferenceResult
+    inference.InferenceError)
+  := do
+  let b ← inference.current_base state query.key query
+  if b
+  then
+    let ps ← inference.base_step query
+    let steps ← alloc.vec.Vec.push (alloc.vec.Vec.new inference.ProofStep) ps
+    ok (core.result.Result.Ok (inference.InferenceResult.Proven
+      { conclusion := query, steps }))
+  else
+    let steps ← inference.seed_steps state
+    inference.search_loop rules query.key query.value effort_limit steps
+      0#usize
+
+/-- [agent_memory::inference::infer]:
+    Source: 'src/inference.rs', lines 280:0-299:1
+    Visibility: public -/
+def inference.infer
+  (state : ValidatedState) (rules : alloc.vec.Vec inference.GroundRule)
+  (query : inference.Fact) (effort_limit : Std.Usize) :
+  Result (core.result.Result inference.InferenceResult
+    inference.InferenceError)
+  := do
+  let b ← inference.rule_ids_unique rules
+  if b
+  then
+    let r ← inference.search state rules query effort_limit
+    match r with
+    | core.result.Result.Ok ir =>
+      match ir with
+      | inference.InferenceResult.Proven witness =>
+        let b1 ← inference.check_witness state rules query witness
+        if b1
+        then ok r
+        else
+          ok (core.result.Result.Err inference.InferenceError.WitnessRejected)
+      | inference.InferenceResult.Unknown => ok r
+      | inference.InferenceResult.LimitExceeded => ok r
+    | core.result.Result.Err _ => ok r
+  else ok (core.result.Result.Err inference.InferenceError.DuplicateRuleId)
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::ProfileKey}]
+    Source: 'src/lib.rs', lines 9:9-9:14 -/
+@[reducible]
+def ProfileKey.Insts.CoreCloneClone : core.clone.Clone ProfileKey := {
+  clone := ProfileKey.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::ProfileKey}]
+    Source: 'src/lib.rs', lines 9:16-9:20 -/
+@[reducible]
+def ProfileKey.Insts.CoreMarkerCopy : core.marker.Copy ProfileKey := {
+  cloneInst := ProfileKey.Insts.CoreCloneClone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::ProfileKey}]
+    Source: 'src/lib.rs', lines 9:29-9:38 -/
+@[reducible]
+def ProfileKey.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq ProfileKey := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::ProfileKey}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 9:40-9:42
+    Visibility: public -/
+def ProfileKey.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : ProfileKey) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::ProfileKey}]
+    Source: 'src/lib.rs', lines 9:40-9:42 -/
+@[reducible]
+def ProfileKey.Insts.CoreCmpEq : core.cmp.Eq ProfileKey := {
+  partialEqInst := ProfileKey.Insts.CoreCmpPartialEqProfileKey
+  assert_fields_are_eq := ProfileKey.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::MemoryKey}::clone]:
+    Source: 'src/lib.rs', lines 16:9-16:14
+    Visibility: public -/
+def MemoryKey.Insts.CoreCloneClone.clone
+  (self : MemoryKey) : Result MemoryKey := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::MemoryKey}]
+    Source: 'src/lib.rs', lines 16:9-16:14 -/
+@[reducible]
+def MemoryKey.Insts.CoreCloneClone : core.clone.Clone MemoryKey := {
+  clone := MemoryKey.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::MemoryKey}]
+    Source: 'src/lib.rs', lines 16:16-16:20 -/
+@[reducible]
+def MemoryKey.Insts.CoreMarkerCopy : core.marker.Copy MemoryKey := {
+  cloneInst := MemoryKey.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryKey}::fmt]:
+    Source: 'src/lib.rs', lines 16:22-16:27
+    Visibility: public -/
+def MemoryKey.Insts.CoreFmtDebug.fmt
+  (self : MemoryKey) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | MemoryKey.Profile __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared ProfileKey.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Profile") __self_01
+  | MemoryKey.Event __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Event") __self_01
+  | MemoryKey.Record __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Record") __self_01
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryKey}]
+    Source: 'src/lib.rs', lines 16:22-16:27 -/
+@[reducible]
+def MemoryKey.Insts.CoreFmtDebug : core.fmt.Debug MemoryKey := {
+  fmt := MemoryKey.Insts.CoreFmtDebug.fmt
+}
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryKey> for agent_memory::MemoryKey}]
+    Source: 'src/lib.rs', lines 16:29-16:38 -/
+@[reducible]
+impl_def MemoryKey.Insts.CoreCmpPartialEqMemoryKey : core.cmp.PartialEq
+  MemoryKey MemoryKey := {
+  eq := MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    MemoryKey.Insts.CoreCmpPartialEqMemoryKey
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::MemoryKey}]
+    Source: 'src/lib.rs', lines 16:29-16:38 -/
+@[reducible]
+def MemoryKey.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq MemoryKey := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryKey}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 16:40-16:42
+    Visibility: public -/
+def MemoryKey.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : MemoryKey) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryKey}]
+    Source: 'src/lib.rs', lines 16:40-16:42 -/
+@[reducible]
+def MemoryKey.Insts.CoreCmpEq : core.cmp.Eq MemoryKey := {
+  partialEqInst := MemoryKey.Insts.CoreCmpPartialEqMemoryKey
+  assert_fields_are_eq := MemoryKey.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::Profile}::clone]:
+    Source: 'src/lib.rs', lines 23:9-23:14
+    Visibility: public -/
+def Profile.Insts.CoreCloneClone.clone (self : Profile) : Result Profile := do
+  let i ← lift (core.clone.impls.CloneU32.clone self.value)
+  let v ← alloc.vec.CloneVec.clone core.clone.CloneU32 self.sources
+  ok { value := i, sources := v }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::Profile}]
+    Source: 'src/lib.rs', lines 23:9-23:14 -/
+@[reducible]
+def Profile.Insts.CoreCloneClone : core.clone.Clone Profile := {
+  clone := Profile.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::Profile}::fmt]:
+    Source: 'src/lib.rs', lines 23:16-23:21
+    Visibility: public -/
+def Profile.Insts.CoreFmtDebug.fmt
+  (self : Profile) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.value
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec core.fmt.DebugU32))
+      self.sources
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "Profile value sources") dyn dyn1
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::Profile}]
+    Source: 'src/lib.rs', lines 23:16-23:21 -/
+@[reducible]
+def Profile.Insts.CoreFmtDebug : core.fmt.Debug Profile := {
+  fmt := Profile.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::Profile> for agent_memory::Profile}::eq]:
+    Source: 'src/lib.rs', lines 23:23-23:32
+    Visibility: public -/
+def Profile.Insts.CoreCmpPartialEqProfile.eq
+  (self : Profile) (other : Profile) : Result Bool := do
+  if self.value = other.value
+  then
+    alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU32 self.sources
+      other.sources
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::Profile> for agent_memory::Profile}]
+    Source: 'src/lib.rs', lines 23:23-23:32 -/
+@[reducible]
+impl_def Profile.Insts.CoreCmpPartialEqProfile : core.cmp.PartialEq Profile
+  Profile := {
+  eq := Profile.Insts.CoreCmpPartialEqProfile.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    Profile.Insts.CoreCmpPartialEqProfile
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::Profile}]
+    Source: 'src/lib.rs', lines 23:23-23:32 -/
+@[reducible]
+def Profile.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq Profile := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::Profile}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 23:34-23:36
+    Visibility: public -/
+def Profile.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : Profile) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::Profile}]
+    Source: 'src/lib.rs', lines 23:34-23:36 -/
+@[reducible]
+def Profile.Insts.CoreCmpEq : core.cmp.Eq Profile := {
+  partialEqInst := Profile.Insts.CoreCmpPartialEqProfile
+  assert_fields_are_eq := Profile.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::EventStatus}::clone]:
+    Source: 'src/lib.rs', lines 29:9-29:14
+    Visibility: public -/
+def EventStatus.Insts.CoreCloneClone.clone
+  (self : EventStatus) : Result EventStatus := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::EventStatus}]
+    Source: 'src/lib.rs', lines 29:9-29:14 -/
+@[reducible]
+def EventStatus.Insts.CoreCloneClone : core.clone.Clone EventStatus := {
+  clone := EventStatus.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::EventStatus}]
+    Source: 'src/lib.rs', lines 29:16-29:20 -/
+@[reducible]
+def EventStatus.Insts.CoreMarkerCopy : core.marker.Copy EventStatus := {
+  cloneInst := EventStatus.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::EventStatus}::fmt]:
+    Source: 'src/lib.rs', lines 29:22-29:27
+    Visibility: public -/
+def EventStatus.Insts.CoreFmtDebug.fmt
+  (self : EventStatus) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | EventStatus.Unspecified =>
+    core.fmt.Formatter.write_str f (toStr "Unspecified")
+  | EventStatus.Open => core.fmt.Formatter.write_str f (toStr "Open")
+  | EventStatus.Resolved => core.fmt.Formatter.write_str f (toStr "Resolved")
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::EventStatus}]
+    Source: 'src/lib.rs', lines 29:22-29:27 -/
+@[reducible]
+def EventStatus.Insts.CoreFmtDebug : core.fmt.Debug EventStatus := {
+  fmt := EventStatus.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::EventStatus> for agent_memory::EventStatus}::eq]:
+    Source: 'src/lib.rs', lines 29:29-29:38
+    Visibility: public -/
+def EventStatus.Insts.CoreCmpPartialEqEventStatus.eq
+  (self : EventStatus) (other : EventStatus) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  ok (self1 = other1)
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::EventStatus> for agent_memory::EventStatus}]
+    Source: 'src/lib.rs', lines 29:29-29:38 -/
+@[reducible]
+impl_def EventStatus.Insts.CoreCmpPartialEqEventStatus : core.cmp.PartialEq
+  EventStatus EventStatus := {
+  eq := EventStatus.Insts.CoreCmpPartialEqEventStatus.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    EventStatus.Insts.CoreCmpPartialEqEventStatus
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::EventStatus}]
+    Source: 'src/lib.rs', lines 29:29-29:38 -/
+@[reducible]
+def EventStatus.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq EventStatus := {
+}
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::EventStatus}]
+    Source: 'src/lib.rs', lines 29:40-29:42 -/
+@[reducible]
+impl_def EventStatus.Insts.CoreCmpEq : core.cmp.Eq EventStatus := {
+  partialEqInst := EventStatus.Insts.CoreCmpPartialEqEventStatus
+  assert_fields_are_eq := core.cmp.Eq.assert_fields_are_eq.default
+    EventStatus.Insts.CoreCmpEq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::Observation}::clone]:
+    Source: 'src/lib.rs', lines 36:9-36:14
+    Visibility: public -/
+def Observation.Insts.CoreCloneClone.clone
+  (self : Observation) : Result Observation := do
+  let i ← lift (core.clone.impls.CloneU32.clone self.id)
+  let i1 ← lift (core.clone.impls.CloneU64.clone self.source_order)
+  let es ← EventStatus.Insts.CoreCloneClone.clone self.status
+  let v ← alloc.vec.CloneVec.clone core.clone.CloneU8 self.description
+  let v1 ← alloc.vec.CloneVec.clone core.clone.CloneU32 self.sources
+  ok
+    {
+      id := i,
+      source_order := i1,
+      status := es,
+      description := v,
+      sources := v1
+    }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::Observation}]
+    Source: 'src/lib.rs', lines 36:9-36:14 -/
+@[reducible]
+def Observation.Insts.CoreCloneClone : core.clone.Clone Observation := {
+  clone := Observation.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::Observation}::fmt]:
+    Source: 'src/lib.rs', lines 36:16-36:21
+    Visibility: public -/
+def Observation.Insts.CoreFmtDebug.fmt
+  (self : Observation) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.id
+  let dyn1 := Dyn.mk _ core.fmt.DebugU64 self.source_order
+  let dyn2 := Dyn.mk _ EventStatus.Insts.CoreFmtDebug self.status
+  let dyn3 := Dyn.mk _ (core.fmt.DebugVec core.fmt.DebugU8) self.description
+  let dyn4 :=
+    Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec core.fmt.DebugU32))
+      self.sources
+  core.fmt.Formatter.debug_struct_field5_finish f (toStr
+    "Observation id source_order status description sources") dyn dyn1 dyn2
+    dyn3 dyn4
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::Observation}]
+    Source: 'src/lib.rs', lines 36:16-36:21 -/
+@[reducible]
+def Observation.Insts.CoreFmtDebug : core.fmt.Debug Observation := {
+  fmt := Observation.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::Observation> for agent_memory::Observation}::eq]:
+    Source: 'src/lib.rs', lines 36:23-36:32
+    Visibility: public -/
+def Observation.Insts.CoreCmpPartialEqObservation.eq
+  (self : Observation) (other : Observation) : Result Bool := do
+  if self.id = other.id
+  then
+    if self.source_order = other.source_order
+    then
+      let b ←
+        EventStatus.Insts.CoreCmpPartialEqEventStatus.eq self.status
+          other.status
+      if b
+      then
+        let b1 ←
+          alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU8
+            self.description other.description
+        if b1
+        then
+          alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU32
+            self.sources other.sources
+        else ok false
+      else ok false
+    else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::Observation> for agent_memory::Observation}]
+    Source: 'src/lib.rs', lines 36:23-36:32 -/
+@[reducible]
+impl_def Observation.Insts.CoreCmpPartialEqObservation : core.cmp.PartialEq
+  Observation Observation := {
+  eq := Observation.Insts.CoreCmpPartialEqObservation.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    Observation.Insts.CoreCmpPartialEqObservation
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::Observation}]
+    Source: 'src/lib.rs', lines 36:23-36:32 -/
+@[reducible]
+def Observation.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq Observation := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::Observation}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 36:34-36:36
+    Visibility: public -/
+def Observation.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : Observation) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::Observation}]
+    Source: 'src/lib.rs', lines 36:34-36:36 -/
+@[reducible]
+def Observation.Insts.CoreCmpEq : core.cmp.Eq Observation := {
+  partialEqInst := Observation.Insts.CoreCmpPartialEqObservation
+  assert_fields_are_eq := Observation.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::Event}::clone]:
+    Source: 'src/lib.rs', lines 45:9-45:14
+    Visibility: public -/
+def Event.Insts.CoreCloneClone.clone (self : Event) : Result Event := do
+  let i ← lift (core.clone.impls.CloneU32.clone self.topic)
+  let v ←
+    alloc.vec.CloneVec.clone Observation.Insts.CoreCloneClone self.observations
+  ok { topic := i, observations := v }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::Event}]
+    Source: 'src/lib.rs', lines 45:9-45:14 -/
+@[reducible]
+def Event.Insts.CoreCloneClone : core.clone.Clone Event := {
+  clone := Event.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::Event}::fmt]:
+    Source: 'src/lib.rs', lines 45:16-45:21
+    Visibility: public -/
+def Event.Insts.CoreFmtDebug.fmt
+  (self : Event) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.topic
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec
+      Observation.Insts.CoreFmtDebug)) self.observations
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "Event topic observations") dyn dyn1
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::Event}]
+    Source: 'src/lib.rs', lines 45:16-45:21 -/
+@[reducible]
+def Event.Insts.CoreFmtDebug : core.fmt.Debug Event := {
+  fmt := Event.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::Event> for agent_memory::Event}::eq]:
+    Source: 'src/lib.rs', lines 45:23-45:32
+    Visibility: public -/
+def Event.Insts.CoreCmpPartialEqEvent.eq
+  (self : Event) (other : Event) : Result Bool := do
+  if self.topic = other.topic
+  then
+    alloc.vec.partial_eq.PartialEqVec.eq
+      Observation.Insts.CoreCmpPartialEqObservation self.observations
+      other.observations
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::Event> for agent_memory::Event}]
+    Source: 'src/lib.rs', lines 45:23-45:32 -/
+@[reducible]
+impl_def Event.Insts.CoreCmpPartialEqEvent : core.cmp.PartialEq Event Event
+  := {
+  eq := Event.Insts.CoreCmpPartialEqEvent.eq
+  ne := core.cmp.PartialEq.ne.trait_default Event.Insts.CoreCmpPartialEqEvent
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::Event}]
+    Source: 'src/lib.rs', lines 45:23-45:32 -/
+@[reducible]
+def Event.Insts.CoreMarkerStructuralPartialEq : core.marker.StructuralPartialEq
+  Event := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::Event}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 45:34-45:36
+    Visibility: public -/
+def Event.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : Event) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::Event}]
+    Source: 'src/lib.rs', lines 45:34-45:36 -/
+@[reducible]
+def Event.Insts.CoreCmpEq : core.cmp.Eq Event := {
+  partialEqInst := Event.Insts.CoreCmpPartialEqEvent
+  assert_fields_are_eq := Event.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::Record}::clone]:
+    Source: 'src/lib.rs', lines 51:9-51:14
+    Visibility: public -/
+def Record.Insts.CoreCloneClone.clone (self : Record) : Result Record := do
+  let v ← alloc.vec.CloneVec.clone core.clone.CloneU8 self.gist
+  let v1 ← alloc.vec.CloneVec.clone core.clone.CloneU32 self.keywords
+  let v2 ← alloc.vec.CloneVec.clone core.clone.CloneU32 self.sources
+  ok { gist := v, keywords := v1, sources := v2 }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::Record}]
+    Source: 'src/lib.rs', lines 51:9-51:14 -/
+@[reducible]
+def Record.Insts.CoreCloneClone : core.clone.Clone Record := {
+  clone := Record.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::Record}::fmt]:
+    Source: 'src/lib.rs', lines 51:16-51:21
+    Visibility: public -/
+def Record.Insts.CoreFmtDebug.fmt
+  (self : Record) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ (core.fmt.DebugVec core.fmt.DebugU8) self.gist
+  let dyn1 := Dyn.mk _ (core.fmt.DebugVec core.fmt.DebugU32) self.keywords
+  let dyn2 :=
+    Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec core.fmt.DebugU32))
+      self.sources
+  core.fmt.Formatter.debug_struct_field3_finish f (toStr
+    "Record gist keywords sources") dyn dyn1 dyn2
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::Record}]
+    Source: 'src/lib.rs', lines 51:16-51:21 -/
+@[reducible]
+def Record.Insts.CoreFmtDebug : core.fmt.Debug Record := {
+  fmt := Record.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::Record> for agent_memory::Record}::eq]:
+    Source: 'src/lib.rs', lines 51:23-51:32
+    Visibility: public -/
+def Record.Insts.CoreCmpPartialEqRecord.eq
+  (self : Record) (other : Record) : Result Bool := do
+  let b ←
+    alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU8 self.gist
+      other.gist
+  if b
+  then
+    let b1 ←
+      alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU32 self.keywords
+        other.keywords
+    if b1
+    then
+      alloc.vec.partial_eq.PartialEqVec.eq core.cmp.PartialEqU32 self.sources
+        other.sources
+    else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::Record> for agent_memory::Record}]
+    Source: 'src/lib.rs', lines 51:23-51:32 -/
+@[reducible]
+impl_def Record.Insts.CoreCmpPartialEqRecord : core.cmp.PartialEq Record Record
+  := {
+  eq := Record.Insts.CoreCmpPartialEqRecord.eq
+  ne := core.cmp.PartialEq.ne.trait_default Record.Insts.CoreCmpPartialEqRecord
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::Record}]
+    Source: 'src/lib.rs', lines 51:23-51:32 -/
+@[reducible]
+def Record.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq Record := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::Record}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 51:34-51:36
+    Visibility: public -/
+def Record.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : Record) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::Record}]
+    Source: 'src/lib.rs', lines 51:34-51:36 -/
+@[reducible]
+def Record.Insts.CoreCmpEq : core.cmp.Eq Record := {
+  partialEqInst := Record.Insts.CoreCmpPartialEqRecord
+  assert_fields_are_eq := Record.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::Payload}::clone]:
+    Source: 'src/lib.rs', lines 58:9-58:14
+    Visibility: public -/
+def Payload.Insts.CoreCloneClone.clone (self : Payload) : Result Payload := do
+  match self with
+  | Payload.Profile __self_0 =>
+    let p ← Profile.Insts.CoreCloneClone.clone __self_0
+    ok (Payload.Profile p)
+  | Payload.Event __self_0 =>
+    let e ← Event.Insts.CoreCloneClone.clone __self_0
+    ok (Payload.Event e)
+  | Payload.Record __self_0 =>
+    let r ← Record.Insts.CoreCloneClone.clone __self_0
+    ok (Payload.Record r)
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::Payload}]
+    Source: 'src/lib.rs', lines 58:9-58:14 -/
+@[reducible]
+def Payload.Insts.CoreCloneClone : core.clone.Clone Payload := {
+  clone := Payload.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::Payload}::fmt]:
+    Source: 'src/lib.rs', lines 58:16-58:21
+    Visibility: public -/
+def Payload.Insts.CoreFmtDebug.fmt
+  (self : Payload) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | Payload.Profile __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared Profile.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Profile") __self_01
+  | Payload.Event __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared Event.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Event") __self_01
+  | Payload.Record __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared Record.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Record") __self_01
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::Payload}]
+    Source: 'src/lib.rs', lines 58:16-58:21 -/
+@[reducible]
+def Payload.Insts.CoreFmtDebug : core.fmt.Debug Payload := {
+  fmt := Payload.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::Payload> for agent_memory::Payload}::eq]:
+    Source: 'src/lib.rs', lines 58:23-58:32
+    Visibility: public -/
+def Payload.Insts.CoreCmpPartialEqPayload.eq
+  (self : Payload) (other : Payload) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | Payload.Profile __self_0 =>
+      match other with
+      | Payload.Profile __arg1_0 =>
+        Profile.Insts.CoreCmpPartialEqProfile.eq __self_0 __arg1_0
+      | Payload.Event _ => fail panic
+      | Payload.Record _ => fail panic
+    | Payload.Event __self_0 =>
+      match other with
+      | Payload.Profile _ => fail panic
+      | Payload.Event __arg1_0 =>
+        Event.Insts.CoreCmpPartialEqEvent.eq __self_0 __arg1_0
+      | Payload.Record _ => fail panic
+    | Payload.Record __self_0 =>
+      match other with
+      | Payload.Profile _ => fail panic
+      | Payload.Event _ => fail panic
+      | Payload.Record __arg1_0 =>
+        Record.Insts.CoreCmpPartialEqRecord.eq __self_0 __arg1_0
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::Payload> for agent_memory::Payload}]
+    Source: 'src/lib.rs', lines 58:23-58:32 -/
+@[reducible]
+impl_def Payload.Insts.CoreCmpPartialEqPayload : core.cmp.PartialEq Payload
+  Payload := {
+  eq := Payload.Insts.CoreCmpPartialEqPayload.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    Payload.Insts.CoreCmpPartialEqPayload
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::Payload}]
+    Source: 'src/lib.rs', lines 58:23-58:32 -/
+@[reducible]
+def Payload.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq Payload := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::Payload}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 58:34-58:36
+    Visibility: public -/
+def Payload.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : Payload) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::Payload}]
+    Source: 'src/lib.rs', lines 58:34-58:36 -/
+@[reducible]
+def Payload.Insts.CoreCmpEq : core.cmp.Eq Payload := {
+  partialEqInst := Payload.Insts.CoreCmpPartialEqPayload
+  assert_fields_are_eq := Payload.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::MemoryEntry}::clone]:
+    Source: 'src/lib.rs', lines 65:9-65:14
+    Visibility: public -/
+def MemoryEntry.Insts.CoreCloneClone.clone
+  (self : MemoryEntry) : Result MemoryEntry := do
+  let mk ← MemoryKey.Insts.CoreCloneClone.clone self.key
+  let p ← Payload.Insts.CoreCloneClone.clone self.payload
+  ok { key := mk, payload := p }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::MemoryEntry}]
+    Source: 'src/lib.rs', lines 65:9-65:14 -/
+@[reducible]
+def MemoryEntry.Insts.CoreCloneClone : core.clone.Clone MemoryEntry := {
+  clone := MemoryEntry.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryEntry}::fmt]:
+    Source: 'src/lib.rs', lines 65:16-65:21
+    Visibility: public -/
+def MemoryEntry.Insts.CoreFmtDebug.fmt
+  (self : MemoryEntry) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ MemoryKey.Insts.CoreFmtDebug self.key
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugShared Payload.Insts.CoreFmtDebug) self.payload
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "MemoryEntry key payload") dyn dyn1
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryEntry}]
+    Source: 'src/lib.rs', lines 65:16-65:21 -/
+@[reducible]
+def MemoryEntry.Insts.CoreFmtDebug : core.fmt.Debug MemoryEntry := {
+  fmt := MemoryEntry.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryEntry> for agent_memory::MemoryEntry}::eq]:
+    Source: 'src/lib.rs', lines 65:23-65:32
+    Visibility: public -/
+def MemoryEntry.Insts.CoreCmpPartialEqMemoryEntry.eq
+  (self : MemoryEntry) (other : MemoryEntry) : Result Bool := do
+  let b ← MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq self.key other.key
+  if b
+  then Payload.Insts.CoreCmpPartialEqPayload.eq self.payload other.payload
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryEntry> for agent_memory::MemoryEntry}]
+    Source: 'src/lib.rs', lines 65:23-65:32 -/
+@[reducible]
+impl_def MemoryEntry.Insts.CoreCmpPartialEqMemoryEntry : core.cmp.PartialEq
+  MemoryEntry MemoryEntry := {
+  eq := MemoryEntry.Insts.CoreCmpPartialEqMemoryEntry.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    MemoryEntry.Insts.CoreCmpPartialEqMemoryEntry
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::MemoryEntry}]
+    Source: 'src/lib.rs', lines 65:23-65:32 -/
+@[reducible]
+def MemoryEntry.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq MemoryEntry := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryEntry}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 65:34-65:36
+    Visibility: public -/
+def MemoryEntry.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : MemoryEntry) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryEntry}]
+    Source: 'src/lib.rs', lines 65:34-65:36 -/
+@[reducible]
+def MemoryEntry.Insts.CoreCmpEq : core.cmp.Eq MemoryEntry := {
+  partialEqInst := MemoryEntry.Insts.CoreCmpPartialEqMemoryEntry
+  assert_fields_are_eq := MemoryEntry.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::MemoryState}::clone]:
+    Source: 'src/lib.rs', lines 72:9-72:14
+    Visibility: public -/
+def MemoryState.Insts.CoreCloneClone.clone
+  (self : MemoryState) : Result MemoryState := do
+  let i ← lift (core.clone.impls.CloneU32.clone self.scope)
+  let v ←
+    alloc.vec.CloneVec.clone MemoryEntry.Insts.CoreCloneClone self.entries
+  ok { scope := i, entries := v }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::MemoryState}]
+    Source: 'src/lib.rs', lines 72:9-72:14 -/
+@[reducible]
+def MemoryState.Insts.CoreCloneClone : core.clone.Clone MemoryState := {
+  clone := MemoryState.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryState}::fmt]:
+    Source: 'src/lib.rs', lines 72:16-72:21
+    Visibility: public -/
+def MemoryState.Insts.CoreFmtDebug.fmt
+  (self : MemoryState) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.scope
+  let dyn1 :=
+    Dyn.mk _ (core.fmt.DebugShared (core.fmt.DebugVec
+      MemoryEntry.Insts.CoreFmtDebug)) self.entries
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "MemoryState scope entries") dyn dyn1
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryState}]
+    Source: 'src/lib.rs', lines 72:16-72:21 -/
+@[reducible]
+def MemoryState.Insts.CoreFmtDebug : core.fmt.Debug MemoryState := {
+  fmt := MemoryState.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryState> for agent_memory::MemoryState}::eq]:
+    Source: 'src/lib.rs', lines 72:23-72:32
+    Visibility: public -/
+def MemoryState.Insts.CoreCmpPartialEqMemoryState.eq
+  (self : MemoryState) (other : MemoryState) : Result Bool := do
+  if self.scope = other.scope
+  then
+    alloc.vec.partial_eq.PartialEqVec.eq
+      MemoryEntry.Insts.CoreCmpPartialEqMemoryEntry self.entries other.entries
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryState> for agent_memory::MemoryState}]
+    Source: 'src/lib.rs', lines 72:23-72:32 -/
+@[reducible]
+impl_def MemoryState.Insts.CoreCmpPartialEqMemoryState : core.cmp.PartialEq
+  MemoryState MemoryState := {
+  eq := MemoryState.Insts.CoreCmpPartialEqMemoryState.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    MemoryState.Insts.CoreCmpPartialEqMemoryState
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::MemoryState}]
+    Source: 'src/lib.rs', lines 72:23-72:32 -/
+@[reducible]
+def MemoryState.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq MemoryState := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryState}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 72:34-72:36
+    Visibility: public -/
+def MemoryState.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : MemoryState) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryState}]
+    Source: 'src/lib.rs', lines 72:34-72:36 -/
+@[reducible]
+def MemoryState.Insts.CoreCmpEq : core.cmp.Eq MemoryState := {
+  partialEqInst := MemoryState.Insts.CoreCmpPartialEqMemoryState
+  assert_fields_are_eq := MemoryState.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::SourceGrant]
+    Source: 'src/lib.rs', lines 80:0-83:1
+    Visibility: public -/
+@[discriminant isize]
+inductive SourceGrant where
+| OwnScope : SourceGrant
+| AdditionalScope : Std.U32 → SourceGrant
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::SourceGrant}::clone]:
+    Source: 'src/lib.rs', lines 79:9-79:14
+    Visibility: public -/
+def SourceGrant.Insts.CoreCloneClone.clone
+  (self : SourceGrant) : Result SourceGrant := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::SourceGrant}]
+    Source: 'src/lib.rs', lines 79:9-79:14 -/
+@[reducible]
+def SourceGrant.Insts.CoreCloneClone : core.clone.Clone SourceGrant := {
+  clone := SourceGrant.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::SourceGrant}]
+    Source: 'src/lib.rs', lines 79:16-79:20 -/
+@[reducible]
+def SourceGrant.Insts.CoreMarkerCopy : core.marker.Copy SourceGrant := {
+  cloneInst := SourceGrant.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::SourceGrant}::fmt]:
+    Source: 'src/lib.rs', lines 79:22-79:27
+    Visibility: public -/
+def SourceGrant.Insts.CoreFmtDebug.fmt
+  (self : SourceGrant) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | SourceGrant.OwnScope => core.fmt.Formatter.write_str f (toStr "OwnScope")
+  | SourceGrant.AdditionalScope __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "AdditionalScope")
+      __self_01
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::SourceGrant}]
+    Source: 'src/lib.rs', lines 79:22-79:27 -/
+@[reducible]
+def SourceGrant.Insts.CoreFmtDebug : core.fmt.Debug SourceGrant := {
+  fmt := SourceGrant.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::SourceGrant> for agent_memory::SourceGrant}::eq]:
+    Source: 'src/lib.rs', lines 79:29-79:38
+    Visibility: public -/
+def SourceGrant.Insts.CoreCmpPartialEqSourceGrant.eq
+  (self : SourceGrant) (other : SourceGrant) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | SourceGrant.OwnScope => ok true
+    | SourceGrant.AdditionalScope __self_0 =>
+      match other with
+      | SourceGrant.OwnScope => ok true
+      | SourceGrant.AdditionalScope __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::SourceGrant> for agent_memory::SourceGrant}]
+    Source: 'src/lib.rs', lines 79:29-79:38 -/
+@[reducible]
+impl_def SourceGrant.Insts.CoreCmpPartialEqSourceGrant : core.cmp.PartialEq
+  SourceGrant SourceGrant := {
+  eq := SourceGrant.Insts.CoreCmpPartialEqSourceGrant.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    SourceGrant.Insts.CoreCmpPartialEqSourceGrant
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::SourceGrant}]
+    Source: 'src/lib.rs', lines 79:29-79:38 -/
+@[reducible]
+def SourceGrant.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq SourceGrant := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::SourceGrant}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 79:40-79:42
+    Visibility: public -/
+def SourceGrant.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : SourceGrant) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::SourceGrant}]
+    Source: 'src/lib.rs', lines 79:40-79:42 -/
+@[reducible]
+def SourceGrant.Insts.CoreCmpEq : core.cmp.Eq SourceGrant := {
+  partialEqInst := SourceGrant.Insts.CoreCmpPartialEqSourceGrant
+  assert_fields_are_eq := SourceGrant.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::SourceMetadata]
+    Source: 'src/lib.rs', lines 88:0-92:1
+    Visibility: public -/
+structure SourceMetadata where
+  id : Std.U32
+  scope : Std.U32
+  grant : SourceGrant
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::SourceMetadata}::clone]:
+    Source: 'src/lib.rs', lines 87:9-87:14
+    Visibility: public -/
+def SourceMetadata.Insts.CoreCloneClone.clone
+  (self : SourceMetadata) : Result SourceMetadata := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::SourceMetadata}]
+    Source: 'src/lib.rs', lines 87:9-87:14 -/
+@[reducible]
+def SourceMetadata.Insts.CoreCloneClone : core.clone.Clone SourceMetadata := {
+  clone := SourceMetadata.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::SourceMetadata}]
+    Source: 'src/lib.rs', lines 87:16-87:20 -/
+@[reducible]
+def SourceMetadata.Insts.CoreMarkerCopy : core.marker.Copy SourceMetadata := {
+  cloneInst := SourceMetadata.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::SourceMetadata}::fmt]:
+    Source: 'src/lib.rs', lines 87:22-87:27
+    Visibility: public -/
+def SourceMetadata.Insts.CoreFmtDebug.fmt
+  (self : SourceMetadata) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ core.fmt.DebugU32 self.id
+  let dyn1 := Dyn.mk _ core.fmt.DebugU32 self.scope
+  let dyn2 :=
+    Dyn.mk _ (core.fmt.DebugShared SourceGrant.Insts.CoreFmtDebug) self.grant
+  core.fmt.Formatter.debug_struct_field3_finish f (toStr
+    "SourceMetadata id scope grant") dyn dyn1 dyn2
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::SourceMetadata}]
+    Source: 'src/lib.rs', lines 87:22-87:27 -/
+@[reducible]
+def SourceMetadata.Insts.CoreFmtDebug : core.fmt.Debug SourceMetadata := {
+  fmt := SourceMetadata.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::SourceMetadata> for agent_memory::SourceMetadata}::eq]:
+    Source: 'src/lib.rs', lines 87:29-87:38
+    Visibility: public -/
+def SourceMetadata.Insts.CoreCmpPartialEqSourceMetadata.eq
+  (self : SourceMetadata) (other : SourceMetadata) : Result Bool := do
+  if self.id = other.id
+  then
+    if self.scope = other.scope
+    then
+      SourceGrant.Insts.CoreCmpPartialEqSourceGrant.eq self.grant other.grant
+    else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::SourceMetadata> for agent_memory::SourceMetadata}]
+    Source: 'src/lib.rs', lines 87:29-87:38 -/
+@[reducible]
+impl_def SourceMetadata.Insts.CoreCmpPartialEqSourceMetadata :
+  core.cmp.PartialEq SourceMetadata SourceMetadata := {
+  eq := SourceMetadata.Insts.CoreCmpPartialEqSourceMetadata.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    SourceMetadata.Insts.CoreCmpPartialEqSourceMetadata
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::SourceMetadata}]
+    Source: 'src/lib.rs', lines 87:29-87:38 -/
+@[reducible]
+def SourceMetadata.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq SourceMetadata := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::SourceMetadata}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 87:40-87:42
+    Visibility: public -/
+def SourceMetadata.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : SourceMetadata) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::SourceMetadata}]
+    Source: 'src/lib.rs', lines 87:40-87:42 -/
+@[reducible]
+def SourceMetadata.Insts.CoreCmpEq : core.cmp.Eq SourceMetadata := {
+  partialEqInst := SourceMetadata.Insts.CoreCmpPartialEqSourceMetadata
+  assert_fields_are_eq := SourceMetadata.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::ValidatedState}::clone]:
+    Source: 'src/lib.rs', lines 96:9-96:14
+    Visibility: public -/
+def ValidatedState.Insts.CoreCloneClone.clone
+  (self : ValidatedState) : Result ValidatedState := do
+  let ms ← MemoryState.Insts.CoreCloneClone.clone self.state
+  let i ← lift (core.clone.impls.CloneUsize.clone self.limit)
+  ok { state := ms, limit := i }
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::ValidatedState}]
+    Source: 'src/lib.rs', lines 96:9-96:14 -/
+@[reducible]
+def ValidatedState.Insts.CoreCloneClone : core.clone.Clone ValidatedState := {
+  clone := ValidatedState.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::ValidatedState}::fmt]:
+    Source: 'src/lib.rs', lines 96:16-96:21
+    Visibility: public -/
+def ValidatedState.Insts.CoreFmtDebug.fmt
+  (self : ValidatedState) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ MemoryState.Insts.CoreFmtDebug self.state
+  let dyn1 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugUsize) self.limit
+  core.fmt.Formatter.debug_struct_field2_finish f (toStr
+    "ValidatedState state limit") dyn dyn1
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::ValidatedState}]
+    Source: 'src/lib.rs', lines 96:16-96:21 -/
+@[reducible]
+def ValidatedState.Insts.CoreFmtDebug : core.fmt.Debug ValidatedState := {
+  fmt := ValidatedState.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::ValidatedState> for agent_memory::ValidatedState}::eq]:
+    Source: 'src/lib.rs', lines 96:23-96:32
+    Visibility: public -/
+def ValidatedState.Insts.CoreCmpPartialEqValidatedState.eq
+  (self : ValidatedState) (other : ValidatedState) : Result Bool := do
+  let b ←
+    MemoryState.Insts.CoreCmpPartialEqMemoryState.eq self.state other.state
+  if b
+  then ok (self.limit = other.limit)
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::ValidatedState> for agent_memory::ValidatedState}]
+    Source: 'src/lib.rs', lines 96:23-96:32 -/
+@[reducible]
+impl_def ValidatedState.Insts.CoreCmpPartialEqValidatedState :
+  core.cmp.PartialEq ValidatedState ValidatedState := {
+  eq := ValidatedState.Insts.CoreCmpPartialEqValidatedState.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    ValidatedState.Insts.CoreCmpPartialEqValidatedState
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::ValidatedState}]
+    Source: 'src/lib.rs', lines 96:23-96:32 -/
+@[reducible]
+def ValidatedState.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq ValidatedState := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::ValidatedState}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 96:34-96:36
+    Visibility: public -/
+def ValidatedState.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : ValidatedState) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::ValidatedState}]
+    Source: 'src/lib.rs', lines 96:34-96:36 -/
+@[reducible]
+def ValidatedState.Insts.CoreCmpEq : core.cmp.Eq ValidatedState := {
+  partialEqInst := ValidatedState.Insts.CoreCmpPartialEqValidatedState
+  assert_fields_are_eq := ValidatedState.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{agent_memory::ValidatedState}::into_snapshot]:
+    Source: 'src/lib.rs', lines 107:4-109:5
+    Visibility: public -/
+def ValidatedState.into_snapshot
+  (self : ValidatedState) : Result MemoryState := do
+  ok self.state
+
+/-- [agent_memory::MemoryError]
+    Source: 'src/lib.rs', lines 113:0-128:1
+    Visibility: public -/
+@[discriminant isize]
+inductive MemoryError where
+| CapacityExceeded : MemoryError
+| ScopeMismatch : MemoryError
+| DuplicateKey : MemoryKey → MemoryError
+| DuplicateSource : Std.U32 → MemoryError
+| KeyPayloadMismatch : MemoryKey → MemoryError
+| EmptySources : MemoryError
+| MissingSource : Std.U32 → MemoryError
+| IneligibleSource : Std.U32 → MemoryError
+| EmptyTimeline : MemoryError
+| DuplicateObservation : Std.U32 → MemoryError
+| UnorderedTimeline : MemoryError
+| EmptyRecordGist : MemoryError
+| ConflictingObservation : Std.U32 → MemoryError
+| EventTopicMismatch : Std.U32 → MemoryError
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::MemoryError}::clone]:
+    Source: 'src/lib.rs', lines 112:9-112:14
+    Visibility: public -/
+def MemoryError.Insts.CoreCloneClone.clone
+  (self : MemoryError) : Result MemoryError := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::MemoryError}]
+    Source: 'src/lib.rs', lines 112:9-112:14 -/
+@[reducible]
+def MemoryError.Insts.CoreCloneClone : core.clone.Clone MemoryError := {
+  clone := MemoryError.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::MemoryError}]
+    Source: 'src/lib.rs', lines 112:16-112:20 -/
+@[reducible]
+def MemoryError.Insts.CoreMarkerCopy : core.marker.Copy MemoryError := {
+  cloneInst := MemoryError.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryError}::fmt]:
+    Source: 'src/lib.rs', lines 112:22-112:27
+    Visibility: public -/
+def MemoryError.Insts.CoreFmtDebug.fmt
+  (self : MemoryError) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | MemoryError.CapacityExceeded =>
+    core.fmt.Formatter.write_str f (toStr "CapacityExceeded")
+  | MemoryError.ScopeMismatch =>
+    core.fmt.Formatter.write_str f (toStr "ScopeMismatch")
+  | MemoryError.DuplicateKey __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared MemoryKey.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "DuplicateKey")
+      __self_01
+  | MemoryError.DuplicateSource __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "DuplicateSource")
+      __self_01
+  | MemoryError.KeyPayloadMismatch __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared MemoryKey.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr
+      "KeyPayloadMismatch") __self_01
+  | MemoryError.EmptySources =>
+    core.fmt.Formatter.write_str f (toStr "EmptySources")
+  | MemoryError.MissingSource __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "MissingSource")
+      __self_01
+  | MemoryError.IneligibleSource __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "IneligibleSource")
+      __self_01
+  | MemoryError.EmptyTimeline =>
+    core.fmt.Formatter.write_str f (toStr "EmptyTimeline")
+  | MemoryError.DuplicateObservation __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr
+      "DuplicateObservation") __self_01
+  | MemoryError.UnorderedTimeline =>
+    core.fmt.Formatter.write_str f (toStr "UnorderedTimeline")
+  | MemoryError.EmptyRecordGist =>
+    core.fmt.Formatter.write_str f (toStr "EmptyRecordGist")
+  | MemoryError.ConflictingObservation __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr
+      "ConflictingObservation") __self_01
+  | MemoryError.EventTopicMismatch __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr
+      "EventTopicMismatch") __self_01
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryError}]
+    Source: 'src/lib.rs', lines 112:22-112:27 -/
+@[reducible]
+def MemoryError.Insts.CoreFmtDebug : core.fmt.Debug MemoryError := {
+  fmt := MemoryError.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryError> for agent_memory::MemoryError}::eq]:
+    Source: 'src/lib.rs', lines 112:29-112:38
+    Visibility: public -/
+def MemoryError.Insts.CoreCmpPartialEqMemoryError.eq
+  (self : MemoryError) (other : MemoryError) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | MemoryError.CapacityExceeded => ok true
+    | MemoryError.ScopeMismatch => ok true
+    | MemoryError.DuplicateKey __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey __arg1_0 =>
+        MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq __self_0 __arg1_0
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.DuplicateSource __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.KeyPayloadMismatch __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch __arg1_0 =>
+        MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq __self_0 __arg1_0
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.EmptySources => ok true
+    | MemoryError.MissingSource __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.IneligibleSource __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.EmptyTimeline => ok true
+    | MemoryError.DuplicateObservation __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.UnorderedTimeline => ok true
+    | MemoryError.EmptyRecordGist => ok true
+    | MemoryError.ConflictingObservation __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+      | MemoryError.EventTopicMismatch _ => ok true
+    | MemoryError.EventTopicMismatch __self_0 =>
+      match other with
+      | MemoryError.CapacityExceeded => ok true
+      | MemoryError.ScopeMismatch => ok true
+      | MemoryError.DuplicateKey _ => ok true
+      | MemoryError.DuplicateSource _ => ok true
+      | MemoryError.KeyPayloadMismatch _ => ok true
+      | MemoryError.EmptySources => ok true
+      | MemoryError.MissingSource _ => ok true
+      | MemoryError.IneligibleSource _ => ok true
+      | MemoryError.EmptyTimeline => ok true
+      | MemoryError.DuplicateObservation _ => ok true
+      | MemoryError.UnorderedTimeline => ok true
+      | MemoryError.EmptyRecordGist => ok true
+      | MemoryError.ConflictingObservation _ => ok true
+      | MemoryError.EventTopicMismatch __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryError> for agent_memory::MemoryError}]
+    Source: 'src/lib.rs', lines 112:29-112:38 -/
+@[reducible]
+impl_def MemoryError.Insts.CoreCmpPartialEqMemoryError : core.cmp.PartialEq
+  MemoryError MemoryError := {
+  eq := MemoryError.Insts.CoreCmpPartialEqMemoryError.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    MemoryError.Insts.CoreCmpPartialEqMemoryError
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::MemoryError}]
+    Source: 'src/lib.rs', lines 112:29-112:38 -/
+@[reducible]
+def MemoryError.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq MemoryError := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryError}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 112:40-112:42
+    Visibility: public -/
+def MemoryError.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : MemoryError) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryError}]
+    Source: 'src/lib.rs', lines 112:40-112:42 -/
+@[reducible]
+def MemoryError.Insts.CoreCmpEq : core.cmp.Eq MemoryError := {
+  partialEqInst := MemoryError.Insts.CoreCmpPartialEqMemoryError
+  assert_fields_are_eq := MemoryError.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::find_source_index]: loop body 0:
+    Source: 'src/lib.rs', lines 143:4-150:1 -/
+@[rust_loop_body]
+def find_source_index_loop.body
+  (evidence : alloc.vec.Vec SourceMetadata) (id : Std.U32) (index : Std.Usize)
+  :
+  Result (ControlFlow Std.Usize (Option Std.Usize))
+  := do
+  let i := alloc.vec.Vec.len evidence
+  if index < i
+  then
+    let sm ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        SourceMetadata) evidence index
+    if sm.id = id
+    then ok (done (some index))
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done none)
+
+/-- [agent_memory::find_source_index]: loop 0:
+    Source: 'src/lib.rs', lines 143:4-150:1 -/
+@[rust_loop]
+def find_source_index_loop
+  (evidence : alloc.vec.Vec SourceMetadata) (id : Std.U32) (index : Std.Usize)
+  :
+  Result (Option Std.Usize)
+  := do
+  loop
+    (fun index1 => find_source_index_loop.body evidence id index1)
+    index
+
+/-- [agent_memory::find_source_index]:
+    Source: 'src/lib.rs', lines 141:0-150:1 -/
+@[reducible]
+def find_source_index
+  (evidence : alloc.vec.Vec SourceMetadata) (id : Std.U32) :
+  Result (Option Std.Usize)
+  := do
+  find_source_index_loop evidence id 0#usize
+
+/-- [agent_memory::find_observation_index]: loop body 0:
+    Source: 'src/lib.rs', lines 154:4-161:1 -/
+@[rust_loop_body]
+def find_observation_index_loop.body
+  (observations : alloc.vec.Vec Observation) (id : Std.U32) (index : Std.Usize)
+  :
+  Result (ControlFlow Std.Usize (Option Std.Usize))
+  := do
+  let i := alloc.vec.Vec.len observations
+  if index < i
+  then
+    let o ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        observations index
+    if o.id = id
+    then ok (done (some index))
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done none)
+
+/-- [agent_memory::find_observation_index]: loop 0:
+    Source: 'src/lib.rs', lines 154:4-161:1 -/
+@[rust_loop]
+def find_observation_index_loop
+  (observations : alloc.vec.Vec Observation) (id : Std.U32) (index : Std.Usize)
+  :
+  Result (Option Std.Usize)
+  := do
+  loop
+    (fun index1 => find_observation_index_loop.body observations id index1)
+    index
+
+/-- [agent_memory::find_observation_index]:
+    Source: 'src/lib.rs', lines 152:0-161:1 -/
+@[reducible]
+def find_observation_index
+  (observations : alloc.vec.Vec Observation) (id : Std.U32) :
+  Result (Option Std.Usize)
+  := do
+  find_observation_index_loop observations id 0#usize
+
+/-- [agent_memory::validate_evidence]: loop body 0:
+    Source: 'src/lib.rs', lines 165:4-174:1 -/
+@[rust_loop_body]
+def validate_evidence_loop.body
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (core.result.Result Unit MemoryError))
+  := do
+  let i := alloc.vec.Vec.len evidence
+  if index < i
+  then
+    let sm ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+        SourceMetadata) evidence index
+    let o ← find_source_index evidence sm.id
+    match o with
+    | none =>
+      ok (done (core.result.Result.Err (MemoryError.DuplicateSource sm.id)))
+    | some first =>
+      if first = index
+      then let index1 ← index + 1#usize
+           ok (cont index1)
+      else
+        ok (done (core.result.Result.Err (MemoryError.DuplicateSource sm.id)))
+  else ok (done (core.result.Result.Ok ()))
+
+/-- [agent_memory::validate_evidence]: loop 0:
+    Source: 'src/lib.rs', lines 165:4-174:1 -/
+@[rust_loop]
+def validate_evidence_loop
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  loop
+    (fun index1 => validate_evidence_loop.body evidence index1)
+    index
+
+/-- [agent_memory::validate_evidence]:
+    Source: 'src/lib.rs', lines 163:0-174:1 -/
+@[reducible]
+def validate_evidence
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  validate_evidence_loop evidence 0#usize
+
+/-- [agent_memory::source_eligible]:
+    Source: 'src/lib.rs', lines 176:0-184:1 -/
+def source_eligible
+  (source : SourceMetadata) (scope : Std.U32) : Result Bool := do
+  if source.scope = scope
+  then ok true
+  else
+    match source.grant with
+    | SourceGrant.OwnScope => ok false
+    | SourceGrant.AdditionalScope eligible => ok (eligible = scope)
+
+/-- [agent_memory::validate_sources]: loop body 0:
+    Source: 'src/lib.rs', lines 1:0-208:1 -/
+@[rust_loop_body]
+def validate_sources_loop.body
+  (sources : alloc.vec.Vec Std.U32) (scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (core.result.Result Unit MemoryError))
+  := do
+  let i := alloc.vec.Vec.len sources
+  if index < i
+  then
+    let id ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U32)
+        sources index
+    let o ← find_source_index evidence id
+    match o with
+    | none => ok (done (core.result.Result.Err (MemoryError.MissingSource id)))
+    | some source_index =>
+      let sm ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice
+          SourceMetadata) evidence source_index
+      let b ← source_eligible sm scope
+      if b
+      then let index1 ← index + 1#usize
+           ok (cont index1)
+      else ok (done (core.result.Result.Err (MemoryError.IneligibleSource id)))
+  else ok (done (core.result.Result.Ok ()))
+
+/-- [agent_memory::validate_sources]: loop 0:
+    Source: 'src/lib.rs', lines 1:0-208:1 -/
+@[rust_loop]
+def validate_sources_loop
+  (sources : alloc.vec.Vec Std.U32) (scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  loop
+    (fun index1 => validate_sources_loop.body sources scope evidence index1)
+    index
+
+/-- [agent_memory::validate_sources]:
+    Source: 'src/lib.rs', lines 186:0-208:1 -/
+def validate_sources
+  (sources : alloc.vec.Vec Std.U32) (scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  let b ← alloc.vec.Vec.is_empty sources
+  if b
+  then ok (core.result.Result.Err MemoryError.EmptySources)
+  else validate_sources_loop sources scope evidence 0#usize
+
+/-- [agent_memory::ordered_before]:
+    Source: 'src/lib.rs', lines 210:0-216:1 -/
+def ordered_before
+  (previous : Observation) (next : Observation) : Result Bool := do
+  if previous.source_order = next.source_order
+  then ok (previous.id < next.id)
+  else ok (previous.source_order < next.source_order)
+
+/-- [agent_memory::ordered_at]:
+    Source: 'src/lib.rs', lines 218:0-223:1 -/
+def ordered_at
+  (observations : alloc.vec.Vec Observation) (index : Std.Usize) :
+  Result Bool
+  := do
+  if index = 0#usize
+  then ok true
+  else
+    let i ← index - 1#usize
+    let o ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        observations i
+    let o1 ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        observations index
+    ordered_before o o1
+
+/-- [agent_memory::validate_event]: loop body 0:
+    Source: 'src/lib.rs', lines 1:0-249:1 -/
+@[rust_loop_body]
+def validate_event_loop.body
+  (v : alloc.vec.Vec Observation) (scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (core.result.Result Unit MemoryError))
+  := do
+  let i := alloc.vec.Vec.len v
+  if index < i
+  then
+    let observation ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation) v
+        index
+    let o ← find_observation_index v observation.id
+    match o with
+    | none =>
+      ok (done (core.result.Result.Err (MemoryError.DuplicateObservation
+        observation.id)))
+    | some first =>
+      if first = index
+      then
+        let b ← ordered_at v index
+        if b
+        then
+          let r ← validate_sources observation.sources scope evidence
+          match r with
+          | core.result.Result.Ok _ =>
+            let index1 ← index + 1#usize
+            ok (cont index1)
+          | core.result.Result.Err _ => ok (done r)
+        else ok (done (core.result.Result.Err MemoryError.UnorderedTimeline))
+      else
+        ok (done (core.result.Result.Err (MemoryError.DuplicateObservation
+          observation.id)))
+  else ok (done (core.result.Result.Ok ()))
+
+/-- [agent_memory::validate_event]: loop 0:
+    Source: 'src/lib.rs', lines 1:0-249:1 -/
+@[rust_loop]
+def validate_event_loop
+  (v : alloc.vec.Vec Observation) (scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  loop
+    (fun index1 => validate_event_loop.body v scope evidence index1)
+    index
+
+/-- [agent_memory::validate_event]:
+    Source: 'src/lib.rs', lines 225:0-249:1 -/
+def validate_event
+  (event : Event) (scope : Std.U32) (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  let b ← alloc.vec.Vec.is_empty event.observations
+  if b
+  then ok (core.result.Result.Err MemoryError.EmptyTimeline)
+  else validate_event_loop event.observations scope evidence 0#usize
+
+/-- [agent_memory::validate_entry]:
+    Source: 'src/lib.rs', lines 251:0-269:1 -/
+def validate_entry
+  (entry : MemoryEntry) (scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  match entry.key with
+  | MemoryKey.Profile _ =>
+    match entry.payload with
+    | Payload.Profile profile =>
+      validate_sources profile.sources scope evidence
+    | Payload.Event _ =>
+      ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch entry.key))
+    | Payload.Record _ =>
+      ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch entry.key))
+  | MemoryKey.Event _ =>
+    match entry.payload with
+    | Payload.Profile _ =>
+      ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch entry.key))
+    | Payload.Event event => validate_event event scope evidence
+    | Payload.Record _ =>
+      ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch entry.key))
+  | MemoryKey.Record _ =>
+    match entry.payload with
+    | Payload.Profile _ =>
+      ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch entry.key))
+    | Payload.Event _ =>
+      ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch entry.key))
+    | Payload.Record record =>
+      let b ← alloc.vec.Vec.is_empty record.gist
+      if b
+      then ok (core.result.Result.Err MemoryError.EmptyRecordGist)
+      else validate_sources record.sources scope evidence
+
+/-- [agent_memory::validate_entries]: loop body 0:
+    Source: 'src/lib.rs', lines 1:0-288:1 -/
+@[rust_loop_body]
+def validate_entries_loop.body
+  (state : MemoryState) (evidence : alloc.vec.Vec SourceMetadata)
+  (index : Std.Usize) :
+  Result (ControlFlow Std.Usize (core.result.Result Unit MemoryError))
+  := do
+  let i := alloc.vec.Vec.len state.entries
+  if index < i
+  then
+    let entry ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryEntry)
+        state.entries index
+    let o ← find_index state.entries entry.key
+    match o with
+    | none =>
+      ok (done (core.result.Result.Err (MemoryError.DuplicateKey entry.key)))
+    | some first =>
+      if first = index
+      then
+        let r ← validate_entry entry state.scope evidence
+        match r with
+        | core.result.Result.Ok _ =>
+          let index1 ← index + 1#usize
+          ok (cont index1)
+        | core.result.Result.Err _ => ok (done r)
+      else
+        ok (done (core.result.Result.Err (MemoryError.DuplicateKey entry.key)))
+  else ok (done (core.result.Result.Ok ()))
+
+/-- [agent_memory::validate_entries]: loop 0:
+    Source: 'src/lib.rs', lines 1:0-288:1 -/
+@[rust_loop]
+def validate_entries_loop
+  (state : MemoryState) (evidence : alloc.vec.Vec SourceMetadata)
+  (index : Std.Usize) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  loop
+    (fun index1 => validate_entries_loop.body state evidence index1)
+    index
+
+/-- [agent_memory::validate_entries]:
+    Source: 'src/lib.rs', lines 271:0-288:1 -/
+@[reducible]
+def validate_entries
+  (state : MemoryState) (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result Unit MemoryError)
+  := do
+  validate_entries_loop state evidence 0#usize
+
+/-- [agent_memory::validate_snapshot]:
+    Source: 'src/lib.rs', lines 294:0-313:1
+    Visibility: public -/
+def validate_snapshot
+  (state : MemoryState) (expected_scope : Std.U32)
+  (evidence : alloc.vec.Vec SourceMetadata) (limit : Std.Usize) :
+  Result (core.result.Result ValidatedState MemoryError)
+  := do
+  if state.scope != expected_scope
+  then ok (core.result.Result.Err MemoryError.ScopeMismatch)
+  else
+    let i := alloc.vec.Vec.len state.entries
+    if i > limit
+    then ok (core.result.Result.Err MemoryError.CapacityExceeded)
+    else
+      let r ← validate_evidence evidence
+      match r with
+      | core.result.Result.Ok _ =>
+        let r1 ← validate_entries state evidence
+        match r1 with
+        | core.result.Result.Ok _ =>
+          ok (core.result.Result.Ok { state, limit })
+        | core.result.Result.Err error => ok (core.result.Result.Err error)
+      | core.result.Result.Err error => ok (core.result.Result.Err error)
+
+/-- [agent_memory::upsert_entry]:
+    Source: 'src/lib.rs', lines 325:0-343:1 -/
+def upsert_entry
+  (state : MemoryState) (entry : MemoryEntry) (limit : Std.Usize) :
+  Result (core.result.Result MemoryState MemoryError)
+  := do
+  let i := alloc.vec.Vec.len state.entries
+  if i > limit
+  then ok (core.result.Result.Err MemoryError.CapacityExceeded)
+  else
+    let o ← find_index state.entries entry.key
+    match o with
+    | none =>
+      let i1 := alloc.vec.Vec.len state.entries
+      if i1 = limit
+      then ok (core.result.Result.Err MemoryError.CapacityExceeded)
+      else
+        let v ← alloc.vec.Vec.push state.entries entry
+        ok (core.result.Result.Ok { state with entries := v })
+    | some index =>
+      let (_, index_mut_back) ←
+        alloc.vec.Vec.index_mut (core.slice.index.SliceIndexUsizeSlice
+          MemoryEntry) state.entries index
+      let v := index_mut_back entry
+      ok (core.result.Result.Ok { state with entries := v })
+
+/-- [agent_memory::upsert]:
+    Source: 'src/lib.rs', lines 349:0-373:1
+    Visibility: public -/
+def upsert
+  (state : ValidatedState) (key : ProfileKey) (profile : Profile)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result ValidatedState MemoryError)
+  := do
+  let r ← validate_evidence evidence
+  match r with
+  | core.result.Result.Ok _ =>
+    let r1 ← validate_sources profile.sources state.state.scope evidence
+    match r1 with
+    | core.result.Result.Ok _ =>
+      let r2 ←
+        upsert_entry state.state
+          {
+            key := (MemoryKey.Profile key),
+            payload := (Payload.Profile profile)
+          } state.limit
+      match r2 with
+      | core.result.Result.Ok next =>
+        ok (core.result.Result.Ok { state with state := next })
+      | core.result.Result.Err error => ok (core.result.Result.Err error)
+    | core.result.Result.Err error => ok (core.result.Result.Err error)
+  | core.result.Result.Err error => ok (core.result.Result.Err error)
+
+/-- [agent_memory::MemoryChange]
+    Source: 'src/lib.rs', lines 378:0-383:1
+    Visibility: public -/
+@[discriminant isize]
+inductive MemoryChange where
+| UpsertProfile : ProfileKey → Profile → MemoryChange
+| UpsertRecord : Std.U32 → Record → MemoryChange
+| ObserveEvent : Std.U32 → Std.U32 → Observation → MemoryChange
+| Forget : MemoryKey → MemoryChange
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::MemoryChange}::clone]:
+    Source: 'src/lib.rs', lines 377:9-377:14
+    Visibility: public -/
+def MemoryChange.Insts.CoreCloneClone.clone
+  (self : MemoryChange) : Result MemoryChange := do
+  match self with
+  | MemoryChange.UpsertProfile __self_0 __self_1 =>
+    let pk ← ProfileKey.Insts.CoreCloneClone.clone __self_0
+    let p ← Profile.Insts.CoreCloneClone.clone __self_1
+    ok (MemoryChange.UpsertProfile pk p)
+  | MemoryChange.UpsertRecord __self_0 __self_1 =>
+    let i ← lift (core.clone.impls.CloneU32.clone __self_0)
+    let r ← Record.Insts.CoreCloneClone.clone __self_1
+    ok (MemoryChange.UpsertRecord i r)
+  | MemoryChange.ObserveEvent __self_0 __self_1 __self_2 =>
+    let i ← lift (core.clone.impls.CloneU32.clone __self_0)
+    let i1 ← lift (core.clone.impls.CloneU32.clone __self_1)
+    let o ← Observation.Insts.CoreCloneClone.clone __self_2
+    ok (MemoryChange.ObserveEvent i i1 o)
+  | MemoryChange.Forget __self_0 =>
+    let mk ← MemoryKey.Insts.CoreCloneClone.clone __self_0
+    ok (MemoryChange.Forget mk)
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::MemoryChange}]
+    Source: 'src/lib.rs', lines 377:9-377:14 -/
+@[reducible]
+def MemoryChange.Insts.CoreCloneClone : core.clone.Clone MemoryChange := {
+  clone := MemoryChange.Insts.CoreCloneClone.clone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryChange}::fmt]:
+    Source: 'src/lib.rs', lines 377:16-377:21
+    Visibility: public -/
+def MemoryChange.Insts.CoreFmtDebug.fmt
+  (self : MemoryChange) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | MemoryChange.UpsertProfile __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ ProfileKey.Insts.CoreFmtDebug __self_0
+    let __self_11 :=
+      Dyn.mk _ (core.fmt.DebugShared Profile.Insts.CoreFmtDebug) __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr "UpsertProfile")
+      __self_01 __self_11
+  | MemoryChange.UpsertRecord __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugU32 __self_0
+    let __self_11 :=
+      Dyn.mk _ (core.fmt.DebugShared Record.Insts.CoreFmtDebug) __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr "UpsertRecord")
+      __self_01 __self_11
+  | MemoryChange.ObserveEvent __self_0 __self_1 __self_2 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugU32 __self_0
+    let __self_11 := Dyn.mk _ core.fmt.DebugU32 __self_1
+    let __self_21 :=
+      Dyn.mk _ (core.fmt.DebugShared Observation.Insts.CoreFmtDebug) __self_2
+    core.fmt.Formatter.debug_struct_field3_finish f (toStr "ObserveEvent")
+      __self_01 __self_11 __self_21
+  | MemoryChange.Forget __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared MemoryKey.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Forget") __self_01
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::MemoryChange}]
+    Source: 'src/lib.rs', lines 377:16-377:21 -/
+@[reducible]
+def MemoryChange.Insts.CoreFmtDebug : core.fmt.Debug MemoryChange := {
+  fmt := MemoryChange.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryChange> for agent_memory::MemoryChange}::eq]:
+    Source: 'src/lib.rs', lines 377:23-377:32
+    Visibility: public -/
+def MemoryChange.Insts.CoreCmpPartialEqMemoryChange.eq
+  (self : MemoryChange) (other : MemoryChange) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | MemoryChange.UpsertProfile __self_0 __self_1 =>
+      match other with
+      | MemoryChange.UpsertProfile __arg1_0 __arg1_1 =>
+        let b ←
+          ProfileKey.Insts.CoreCmpPartialEqProfileKey.eq __self_0 __arg1_0
+        if b
+        then Profile.Insts.CoreCmpPartialEqProfile.eq __self_1 __arg1_1
+        else ok false
+      | MemoryChange.UpsertRecord _ _ => fail panic
+      | MemoryChange.ObserveEvent _ _ _ => fail panic
+      | MemoryChange.Forget _ => fail panic
+    | MemoryChange.UpsertRecord __self_0 __self_1 =>
+      match other with
+      | MemoryChange.UpsertProfile _ _ => fail panic
+      | MemoryChange.UpsertRecord __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+        if b
+        then Record.Insts.CoreCmpPartialEqRecord.eq __self_1 __arg1_1
+        else ok false
+      | MemoryChange.ObserveEvent _ _ _ => fail panic
+      | MemoryChange.Forget _ => fail panic
+    | MemoryChange.ObserveEvent __self_0 __self_1 __self_2 =>
+      match other with
+      | MemoryChange.UpsertProfile _ _ => fail panic
+      | MemoryChange.UpsertRecord _ _ => fail panic
+      | MemoryChange.ObserveEvent __arg1_0 __arg1_1 __arg1_2 =>
+        let b ← lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+        if b
+        then
+          let b1 ← lift (core.cmp.impls.PartialEqU32.eq __self_1 __arg1_1)
+          if b1
+          then
+            Observation.Insts.CoreCmpPartialEqObservation.eq __self_2 __arg1_2
+          else ok false
+        else ok false
+      | MemoryChange.Forget _ => fail panic
+    | MemoryChange.Forget __self_0 =>
+      match other with
+      | MemoryChange.UpsertProfile _ _ => fail panic
+      | MemoryChange.UpsertRecord _ _ => fail panic
+      | MemoryChange.ObserveEvent _ _ _ => fail panic
+      | MemoryChange.Forget __arg1_0 =>
+        MemoryKey.Insts.CoreCmpPartialEqMemoryKey.eq __self_0 __arg1_0
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::MemoryChange> for agent_memory::MemoryChange}]
+    Source: 'src/lib.rs', lines 377:23-377:32 -/
+@[reducible]
+impl_def MemoryChange.Insts.CoreCmpPartialEqMemoryChange : core.cmp.PartialEq
+  MemoryChange MemoryChange := {
+  eq := MemoryChange.Insts.CoreCmpPartialEqMemoryChange.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    MemoryChange.Insts.CoreCmpPartialEqMemoryChange
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::MemoryChange}]
+    Source: 'src/lib.rs', lines 377:23-377:32 -/
+@[reducible]
+def MemoryChange.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq MemoryChange := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryChange}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 377:34-377:36
+    Visibility: public -/
+def MemoryChange.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : MemoryChange) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::MemoryChange}]
+    Source: 'src/lib.rs', lines 377:34-377:36 -/
+@[reducible]
+def MemoryChange.Insts.CoreCmpEq : core.cmp.Eq MemoryChange := {
+  partialEqInst := MemoryChange.Insts.CoreCmpPartialEqMemoryChange
+  assert_fields_are_eq := MemoryChange.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::BatchError]
+    Source: 'src/lib.rs', lines 388:0-391:1
+    Visibility: public -/
+@[discriminant isize]
+inductive BatchError where
+| Evidence : MemoryError → BatchError
+| Change : Std.Usize → MemoryError → BatchError
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::BatchError}::clone]:
+    Source: 'src/lib.rs', lines 387:9-387:14
+    Visibility: public -/
+def BatchError.Insts.CoreCloneClone.clone
+  (self : BatchError) : Result BatchError := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::BatchError}]
+    Source: 'src/lib.rs', lines 387:9-387:14 -/
+@[reducible]
+def BatchError.Insts.CoreCloneClone : core.clone.Clone BatchError := {
+  clone := BatchError.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::BatchError}]
+    Source: 'src/lib.rs', lines 387:16-387:20 -/
+@[reducible]
+def BatchError.Insts.CoreMarkerCopy : core.marker.Copy BatchError := {
+  cloneInst := BatchError.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::BatchError}::fmt]:
+    Source: 'src/lib.rs', lines 387:22-387:27
+    Visibility: public -/
+def BatchError.Insts.CoreFmtDebug.fmt
+  (self : BatchError) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | BatchError.Evidence __self_0 =>
+    let __self_01 :=
+      Dyn.mk _ (core.fmt.DebugShared MemoryError.Insts.CoreFmtDebug) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Evidence")
+      __self_01
+  | BatchError.Change __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugUsize __self_0
+    let __self_11 :=
+      Dyn.mk _ (core.fmt.DebugShared MemoryError.Insts.CoreFmtDebug) __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr "Change") __self_01
+      __self_11
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::BatchError}]
+    Source: 'src/lib.rs', lines 387:22-387:27 -/
+@[reducible]
+def BatchError.Insts.CoreFmtDebug : core.fmt.Debug BatchError := {
+  fmt := BatchError.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::BatchError> for agent_memory::BatchError}::eq]:
+    Source: 'src/lib.rs', lines 387:29-387:38
+    Visibility: public -/
+def BatchError.Insts.CoreCmpPartialEqBatchError.eq
+  (self : BatchError) (other : BatchError) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | BatchError.Evidence __self_0 =>
+      match other with
+      | BatchError.Evidence __arg1_0 =>
+        MemoryError.Insts.CoreCmpPartialEqMemoryError.eq __self_0 __arg1_0
+      | BatchError.Change _ _ => fail panic
+    | BatchError.Change __self_0 __self_1 =>
+      match other with
+      | BatchError.Evidence _ => fail panic
+      | BatchError.Change __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqUsize.eq __self_0 __arg1_0)
+        if b
+        then MemoryError.Insts.CoreCmpPartialEqMemoryError.eq __self_1 __arg1_1
+        else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::BatchError> for agent_memory::BatchError}]
+    Source: 'src/lib.rs', lines 387:29-387:38 -/
+@[reducible]
+impl_def BatchError.Insts.CoreCmpPartialEqBatchError : core.cmp.PartialEq
+  BatchError BatchError := {
+  eq := BatchError.Insts.CoreCmpPartialEqBatchError.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    BatchError.Insts.CoreCmpPartialEqBatchError
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::BatchError}]
+    Source: 'src/lib.rs', lines 387:29-387:38 -/
+@[reducible]
+def BatchError.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq BatchError := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::BatchError}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 387:40-387:42
+    Visibility: public -/
+def BatchError.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : BatchError) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::BatchError}]
+    Source: 'src/lib.rs', lines 387:40-387:42 -/
+@[reducible]
+def BatchError.Insts.CoreCmpEq : core.cmp.Eq BatchError := {
+  partialEqInst := BatchError.Insts.CoreCmpPartialEqBatchError
+  assert_fields_are_eq := BatchError.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::upsert_record]:
+    Source: 'src/lib.rs', lines 394:0-414:1 -/
+def upsert_record
+  (state : ValidatedState) (id : Std.U32) (record : Record)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result ValidatedState MemoryError)
+  := do
+  let r ←
+    validate_entry
+      { key := (MemoryKey.Record id), payload := (Payload.Record record) }
+      state.state.scope evidence
+  match r with
+  | core.result.Result.Ok _ =>
+    let r1 ←
+      upsert_entry state.state
+        { key := (MemoryKey.Record id), payload := (Payload.Record record) }
+        state.limit
+    match r1 with
+    | core.result.Result.Ok next =>
+      ok (core.result.Result.Ok { state with state := next })
+    | core.result.Result.Err error => ok (core.result.Result.Err error)
+  | core.result.Result.Err error => ok (core.result.Result.Err error)
+
+/-- [agent_memory::observation_insert_index]: loop body 0:
+    Source: 'src/lib.rs', lines 419:4-426:1 -/
+@[rust_loop_body]
+def observation_insert_index_loop.body
+  (observations : alloc.vec.Vec Observation) (observation : Observation)
+  (index : Std.Usize) :
+  Result (ControlFlow Std.Usize Std.Usize)
+  := do
+  let i := alloc.vec.Vec.len observations
+  if index < i
+  then
+    let o ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        observations index
+    let b ← ordered_before o observation
+    if b
+    then let index1 ← index + 1#usize
+         ok (cont index1)
+    else ok (done index)
+  else ok (done index)
+
+/-- [agent_memory::observation_insert_index]: loop 0:
+    Source: 'src/lib.rs', lines 419:4-426:1 -/
+@[rust_loop]
+def observation_insert_index_loop
+  (observations : alloc.vec.Vec Observation) (observation : Observation)
+  (index : Std.Usize) :
+  Result Std.Usize
+  := do
+  loop
+    (fun index1 => observation_insert_index_loop.body observations observation
+      index1)
+    index
+
+/-- [agent_memory::observation_insert_index]:
+    Source: 'src/lib.rs', lines 417:0-426:1 -/
+@[reducible]
+def observation_insert_index
+  (observations : alloc.vec.Vec Observation) (observation : Observation) :
+  Result Std.Usize
+  := do
+  observation_insert_index_loop observations observation 0#usize
+
+/-- [agent_memory::insert_observation]:
+    Source: 'src/lib.rs', lines 428:0-444:1 -/
+def insert_observation
+  (event : Event) (observation : Observation) :
+  Result (core.result.Result Event MemoryError)
+  := do
+  let o ← find_observation_index event.observations observation.id
+  match o with
+  | none =>
+    let i := alloc.vec.Vec.len event.observations
+    let o1 ← lift (Usize.checked_add i 1#usize)
+    let b := core.option.Option.is_none o1
+    if b
+    then ok (core.result.Result.Err MemoryError.CapacityExceeded)
+    else
+      let index ← observation_insert_index event.observations observation
+      let v ← alloc.vec.Vec.insert event.observations index observation
+      ok (core.result.Result.Ok { event with observations := v })
+  | some index =>
+    let o1 ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        event.observations index
+    let b ← Observation.Insts.CoreCmpPartialEqObservation.eq o1 observation
+    if b
+    then ok (core.result.Result.Ok event)
+    else
+      ok (core.result.Result.Err (MemoryError.ConflictingObservation
+        observation.id))
+
+/-- [agent_memory::observe_event]:
+    Source: 'src/lib.rs', lines 447:0-488:1 -/
+def observe_event
+  (state : ValidatedState) (id : Std.U32) (topic : Std.U32)
+  (observation : Observation) (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result ValidatedState MemoryError)
+  := do
+  let r ← validate_sources observation.sources state.state.scope evidence
+  match r with
+  | core.result.Result.Ok _ =>
+    let o ← «recall» state (MemoryKey.Event id)
+    match o with
+    | none =>
+      let r1 ←
+        insert_observation
+          { topic, observations := (alloc.vec.Vec.new Observation) }
+          observation
+      match r1 with
+      | core.result.Result.Ok event =>
+        let r2 ←
+          upsert_entry state.state
+            { key := (MemoryKey.Event id), payload := (Payload.Event event) }
+            state.limit
+        match r2 with
+        | core.result.Result.Ok next =>
+          ok (core.result.Result.Ok { state with state := next })
+        | core.result.Result.Err error => ok (core.result.Result.Err error)
+      | core.result.Result.Err error => ok (core.result.Result.Err error)
+    | some entry =>
+      match entry.payload with
+      | Payload.Profile _ =>
+        ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch
+          (MemoryKey.Event id)))
+      | Payload.Event event =>
+        if event.topic != topic
+        then ok (core.result.Result.Err (MemoryError.EventTopicMismatch id))
+        else
+          let event1 ← Event.Insts.CoreCloneClone.clone event
+          let r1 ← insert_observation event1 observation
+          match r1 with
+          | core.result.Result.Ok event2 =>
+            let r2 ←
+              upsert_entry state.state
+                {
+                  key := (MemoryKey.Event id),
+                  payload := (Payload.Event event2)
+                } state.limit
+            match r2 with
+            | core.result.Result.Ok next =>
+              ok (core.result.Result.Ok { state with state := next })
+            | core.result.Result.Err error => ok (core.result.Result.Err error)
+          | core.result.Result.Err error => ok (core.result.Result.Err error)
+      | Payload.Record _ =>
+        ok (core.result.Result.Err (MemoryError.KeyPayloadMismatch
+          (MemoryKey.Event id)))
+  | core.result.Result.Err error => ok (core.result.Result.Err error)
+
+/-- [agent_memory::current_observation]:
+    Source: 'src/lib.rs', lines 491:0-497:1
+    Visibility: public -/
+def current_observation (event : Event) : Result (Option Observation) := do
+  let b ← alloc.vec.Vec.is_empty event.observations
+  if b
+  then ok none
+  else
+    let i := alloc.vec.Vec.len event.observations
+    let i1 ← i - 1#usize
+    let o ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        event.observations i1
+    ok (some o)
+
+/-- [agent_memory::current_status]: loop body 0:
+    Source: 'src/lib.rs', lines 503:4-511:1
+    Visibility: public -/
+@[rust_loop_body]
+def current_status_loop.body
+  (v : alloc.vec.Vec Observation) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize EventStatus)
+  := do
+  if index > 0#usize
+  then
+    let index1 ← index - 1#usize
+    let o ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation) v
+        index1
+    match o.status with
+    | EventStatus.Unspecified => ok (cont index1)
+    | EventStatus.Open => ok (done EventStatus.Open)
+    | EventStatus.Resolved => ok (done EventStatus.Resolved)
+  else ok (done EventStatus.Unspecified)
+
+/-- [agent_memory::current_status]: loop 0:
+    Source: 'src/lib.rs', lines 503:4-511:1
+    Visibility: public -/
+@[rust_loop]
+def current_status_loop
+  (v : alloc.vec.Vec Observation) (index : Std.Usize) :
+  Result EventStatus
+  := do
+  loop
+    (fun index1 => current_status_loop.body v index1)
+    index
+
+/-- [agent_memory::current_status]:
+    Source: 'src/lib.rs', lines 501:0-511:1
+    Visibility: public -/
+def current_status (event : Event) : Result EventStatus := do
+  let index := alloc.vec.Vec.len event.observations
+  current_status_loop event.observations index
+
+/-- [agent_memory::forget]: loop body 0:
+    Source: 'src/lib.rs', lines 517:4-522:5
+    Visibility: public -/
+@[rust_loop_body]
+def forget_loop.body
+  (state : ValidatedState) (key : MemoryKey)
+  (entries : alloc.vec.Vec MemoryEntry) (index : Std.Usize) :
+  Result (ControlFlow ((alloc.vec.Vec MemoryEntry) × Std.Usize) (Std.U32 ×
+    Std.Usize × (alloc.vec.Vec MemoryEntry)))
+  := do
+  let i := alloc.vec.Vec.len state.state.entries
+  if index < i
+  then
+    let me ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryEntry)
+        state.state.entries index
+    let b ←
+      core.cmp.PartialEq.ne.trait_default
+        MemoryKey.Insts.CoreCmpPartialEqMemoryKey me.key key
+    let entries1 ←
+      if b
+      then
+        do
+        let me1 ← MemoryEntry.Insts.CoreCloneClone.clone me
+        alloc.vec.Vec.push entries me1
+      else ok entries
+    let index1 ← index + 1#usize
+    ok (cont (entries1, index1))
+  else ok (done (state.state.scope, state.limit, entries))
+
+/-- [agent_memory::forget]: loop 0:
+    Source: 'src/lib.rs', lines 517:4-522:5
+    Visibility: public -/
+@[rust_loop]
+def forget_loop
+  (state : ValidatedState) (key : MemoryKey)
+  (entries : alloc.vec.Vec MemoryEntry) (index : Std.Usize) :
+  Result (Std.U32 × Std.Usize × (alloc.vec.Vec MemoryEntry))
+  := do
+  loop
+    (fun (entries1, index1) => forget_loop.body state key entries1 index1)
+    (entries, index)
+
+/-- [agent_memory::forget]:
+    Source: 'src/lib.rs', lines 514:0-530:1
+    Visibility: public -/
+def forget
+  (state : ValidatedState) (key : MemoryKey) : Result ValidatedState := do
+  let (i, i1, entries) ←
+    forget_loop state key (alloc.vec.Vec.new MemoryEntry) 0#usize
+  ok { state := { scope := i, entries }, limit := i1 }
+
+/-- [agent_memory::apply_one]:
+    Source: 'src/lib.rs', lines 532:0-545:1 -/
+def apply_one
+  (state : ValidatedState) (change : MemoryChange)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result ValidatedState MemoryError)
+  := do
+  match change with
+  | MemoryChange.UpsertProfile key profile => upsert state key profile evidence
+  | MemoryChange.UpsertRecord id record =>
+    upsert_record state id record evidence
+  | MemoryChange.ObserveEvent id topic observation =>
+    observe_event state id topic observation evidence
+  | MemoryChange.Forget key =>
+    let vs ← forget state key
+    ok (core.result.Result.Ok vs)
+
+/-- [agent_memory::apply]: loop body 0:
+    Source: 'src/lib.rs', lines 1:0-567:5
+    Visibility: public -/
+@[rust_loop_body]
+def apply_loop.body
+  (changes : alloc.vec.Vec MemoryChange)
+  (evidence : alloc.vec.Vec SourceMetadata) (state : ValidatedState)
+  (index : Std.Usize) :
+  Result (ControlFlow (ValidatedState × Std.Usize) (core.result.Result
+    ValidatedState BatchError))
+  := do
+  let i := alloc.vec.Vec.len changes
+  if index = i
+  then ok (done (core.result.Result.Ok state))
+  else
+    let mc ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryChange)
+        changes index
+    let mc1 ← MemoryChange.Insts.CoreCloneClone.clone mc
+    let r ← apply_one state mc1 evidence
+    match r with
+    | core.result.Result.Ok next =>
+      let index1 ← index + 1#usize
+      ok (cont (next, index1))
+    | core.result.Result.Err error =>
+      ok (done (core.result.Result.Err (BatchError.Change index error)))
+
+/-- [agent_memory::apply]: loop 0:
+    Source: 'src/lib.rs', lines 1:0-567:5
+    Visibility: public -/
+@[rust_loop]
+def apply_loop
+  (state : ValidatedState) (changes : alloc.vec.Vec MemoryChange)
+  (evidence : alloc.vec.Vec SourceMetadata) (index : Std.Usize) :
+  Result (core.result.Result ValidatedState BatchError)
+  := do
+  loop
+    (fun (state1, index1) => apply_loop.body changes evidence state1 index1)
+    (state, index)
+
+/-- [agent_memory::apply]:
+    Source: 'src/lib.rs', lines 549:0-568:1
+    Visibility: public -/
+def apply
+  (state : ValidatedState) (changes : alloc.vec.Vec MemoryChange)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result ValidatedState BatchError)
+  := do
+  let r ← validate_evidence evidence
+  match r with
+  | core.result.Result.Ok _ => apply_loop state changes evidence 0#usize
+  | core.result.Result.Err error =>
+    ok (core.result.Result.Err (BatchError.Evidence error))
+
+/-- [agent_memory::remember]:
+    Source: 'src/lib.rs', lines 571:0-577:1
+    Visibility: public -/
+def remember
+  (state : ValidatedState) (changes : alloc.vec.Vec MemoryChange)
+  (evidence : alloc.vec.Vec SourceMetadata) :
+  Result (core.result.Result ValidatedState BatchError)
+  := do
+  apply state changes evidence
+
+/-- [agent_memory::KindFilter]
+    Source: 'src/lib.rs', lines 581:0-586:1
+    Visibility: public -/
+@[discriminant isize]
+inductive KindFilter where
+| Any : KindFilter
+| Profile : KindFilter
+| Event : KindFilter
+| Record : KindFilter
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::KindFilter}::clone]:
+    Source: 'src/lib.rs', lines 580:9-580:14
+    Visibility: public -/
+def KindFilter.Insts.CoreCloneClone.clone
+  (self : KindFilter) : Result KindFilter := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::KindFilter}]
+    Source: 'src/lib.rs', lines 580:9-580:14 -/
+@[reducible]
+def KindFilter.Insts.CoreCloneClone : core.clone.Clone KindFilter := {
+  clone := KindFilter.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::KindFilter}]
+    Source: 'src/lib.rs', lines 580:16-580:20 -/
+@[reducible]
+def KindFilter.Insts.CoreMarkerCopy : core.marker.Copy KindFilter := {
+  cloneInst := KindFilter.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::KindFilter}::fmt]:
+    Source: 'src/lib.rs', lines 580:22-580:27
+    Visibility: public -/
+def KindFilter.Insts.CoreFmtDebug.fmt
+  (self : KindFilter) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | KindFilter.Any => core.fmt.Formatter.write_str f (toStr "Any")
+  | KindFilter.Profile => core.fmt.Formatter.write_str f (toStr "Profile")
+  | KindFilter.Event => core.fmt.Formatter.write_str f (toStr "Event")
+  | KindFilter.Record => core.fmt.Formatter.write_str f (toStr "Record")
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::KindFilter}]
+    Source: 'src/lib.rs', lines 580:22-580:27 -/
+@[reducible]
+def KindFilter.Insts.CoreFmtDebug : core.fmt.Debug KindFilter := {
+  fmt := KindFilter.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::KindFilter> for agent_memory::KindFilter}::eq]:
+    Source: 'src/lib.rs', lines 580:29-580:38
+    Visibility: public -/
+def KindFilter.Insts.CoreCmpPartialEqKindFilter.eq
+  (self : KindFilter) (other : KindFilter) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  ok (self1 = other1)
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::KindFilter> for agent_memory::KindFilter}]
+    Source: 'src/lib.rs', lines 580:29-580:38 -/
+@[reducible]
+impl_def KindFilter.Insts.CoreCmpPartialEqKindFilter : core.cmp.PartialEq
+  KindFilter KindFilter := {
+  eq := KindFilter.Insts.CoreCmpPartialEqKindFilter.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    KindFilter.Insts.CoreCmpPartialEqKindFilter
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::KindFilter}]
+    Source: 'src/lib.rs', lines 580:29-580:38 -/
+@[reducible]
+def KindFilter.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq KindFilter := {
+}
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::KindFilter}]
+    Source: 'src/lib.rs', lines 580:40-580:42 -/
+@[reducible]
+impl_def KindFilter.Insts.CoreCmpEq : core.cmp.Eq KindFilter := {
+  partialEqInst := KindFilter.Insts.CoreCmpPartialEqKindFilter
+  assert_fields_are_eq := core.cmp.Eq.assert_fields_are_eq.default
+    KindFilter.Insts.CoreCmpEq
+}
+
+/-- [agent_memory::SymbolFilter]
+    Source: 'src/lib.rs', lines 589:0-592:1
+    Visibility: public -/
+@[discriminant isize]
+inductive SymbolFilter where
+| Any : SymbolFilter
+| Exact : Std.U32 → SymbolFilter
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::SymbolFilter}::clone]:
+    Source: 'src/lib.rs', lines 588:9-588:14
+    Visibility: public -/
+def SymbolFilter.Insts.CoreCloneClone.clone
+  (self : SymbolFilter) : Result SymbolFilter := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::SymbolFilter}]
+    Source: 'src/lib.rs', lines 588:9-588:14 -/
+@[reducible]
+def SymbolFilter.Insts.CoreCloneClone : core.clone.Clone SymbolFilter := {
+  clone := SymbolFilter.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::SymbolFilter}]
+    Source: 'src/lib.rs', lines 588:16-588:20 -/
+@[reducible]
+def SymbolFilter.Insts.CoreMarkerCopy : core.marker.Copy SymbolFilter := {
+  cloneInst := SymbolFilter.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::SymbolFilter}::fmt]:
+    Source: 'src/lib.rs', lines 588:22-588:27
+    Visibility: public -/
+def SymbolFilter.Insts.CoreFmtDebug.fmt
+  (self : SymbolFilter) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | SymbolFilter.Any => core.fmt.Formatter.write_str f (toStr "Any")
+  | SymbolFilter.Exact __self_0 =>
+    let __self_01 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU32) __self_0
+    core.fmt.Formatter.debug_struct_field1_finish f (toStr "Exact") __self_01
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::SymbolFilter}]
+    Source: 'src/lib.rs', lines 588:22-588:27 -/
+@[reducible]
+def SymbolFilter.Insts.CoreFmtDebug : core.fmt.Debug SymbolFilter := {
+  fmt := SymbolFilter.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::SymbolFilter> for agent_memory::SymbolFilter}::eq]:
+    Source: 'src/lib.rs', lines 588:29-588:38
+    Visibility: public -/
+def SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter.eq
+  (self : SymbolFilter) (other : SymbolFilter) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | SymbolFilter.Any => ok true
+    | SymbolFilter.Exact __self_0 =>
+      match other with
+      | SymbolFilter.Any => ok true
+      | SymbolFilter.Exact __arg1_0 =>
+        lift (core.cmp.impls.PartialEqU32.eq __self_0 __arg1_0)
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::SymbolFilter> for agent_memory::SymbolFilter}]
+    Source: 'src/lib.rs', lines 588:29-588:38 -/
+@[reducible]
+impl_def SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter : core.cmp.PartialEq
+  SymbolFilter SymbolFilter := {
+  eq := SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::SymbolFilter}]
+    Source: 'src/lib.rs', lines 588:29-588:38 -/
+@[reducible]
+def SymbolFilter.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq SymbolFilter := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::SymbolFilter}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 588:40-588:42
+    Visibility: public -/
+def SymbolFilter.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : SymbolFilter) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::SymbolFilter}]
+    Source: 'src/lib.rs', lines 588:40-588:42 -/
+@[reducible]
+def SymbolFilter.Insts.CoreCmpEq : core.cmp.Eq SymbolFilter := {
+  partialEqInst := SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter
+  assert_fields_are_eq := SymbolFilter.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::TimeFilter]
+    Source: 'src/lib.rs', lines 596:0-599:1
+    Visibility: public -/
+@[discriminant isize]
+inductive TimeFilter where
+| Any : TimeFilter
+| Between : Std.U64 → Std.U64 → TimeFilter
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::TimeFilter}::clone]:
+    Source: 'src/lib.rs', lines 595:9-595:14
+    Visibility: public -/
+def TimeFilter.Insts.CoreCloneClone.clone
+  (self : TimeFilter) : Result TimeFilter := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::TimeFilter}]
+    Source: 'src/lib.rs', lines 595:9-595:14 -/
+@[reducible]
+def TimeFilter.Insts.CoreCloneClone : core.clone.Clone TimeFilter := {
+  clone := TimeFilter.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::TimeFilter}]
+    Source: 'src/lib.rs', lines 595:16-595:20 -/
+@[reducible]
+def TimeFilter.Insts.CoreMarkerCopy : core.marker.Copy TimeFilter := {
+  cloneInst := TimeFilter.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::TimeFilter}::fmt]:
+    Source: 'src/lib.rs', lines 595:22-595:27
+    Visibility: public -/
+def TimeFilter.Insts.CoreFmtDebug.fmt
+  (self : TimeFilter) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  match self with
+  | TimeFilter.Any => core.fmt.Formatter.write_str f (toStr "Any")
+  | TimeFilter.Between __self_0 __self_1 =>
+    let __self_01 := Dyn.mk _ core.fmt.DebugU64 __self_0
+    let __self_11 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugU64) __self_1
+    core.fmt.Formatter.debug_struct_field2_finish f (toStr "Between") __self_01
+      __self_11
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::TimeFilter}]
+    Source: 'src/lib.rs', lines 595:22-595:27 -/
+@[reducible]
+def TimeFilter.Insts.CoreFmtDebug : core.fmt.Debug TimeFilter := {
+  fmt := TimeFilter.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::TimeFilter> for agent_memory::TimeFilter}::eq]:
+    Source: 'src/lib.rs', lines 595:29-595:38
+    Visibility: public -/
+def TimeFilter.Insts.CoreCmpPartialEqTimeFilter.eq
+  (self : TimeFilter) (other : TimeFilter) : Result Bool := do
+  let self1 := read_discriminant self
+  let other1 := read_discriminant other
+  if self1 = other1
+  then
+    match self with
+    | TimeFilter.Any => ok true
+    | TimeFilter.Between __self_0 __self_1 =>
+      match other with
+      | TimeFilter.Any => ok true
+      | TimeFilter.Between __arg1_0 __arg1_1 =>
+        let b ← lift (core.cmp.impls.PartialEqU64.eq __self_0 __arg1_0)
+        if b
+        then lift (core.cmp.impls.PartialEqU64.eq __self_1 __arg1_1)
+        else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::TimeFilter> for agent_memory::TimeFilter}]
+    Source: 'src/lib.rs', lines 595:29-595:38 -/
+@[reducible]
+impl_def TimeFilter.Insts.CoreCmpPartialEqTimeFilter : core.cmp.PartialEq
+  TimeFilter TimeFilter := {
+  eq := TimeFilter.Insts.CoreCmpPartialEqTimeFilter.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    TimeFilter.Insts.CoreCmpPartialEqTimeFilter
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::TimeFilter}]
+    Source: 'src/lib.rs', lines 595:29-595:38 -/
+@[reducible]
+def TimeFilter.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq TimeFilter := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::TimeFilter}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 595:40-595:42
+    Visibility: public -/
+def TimeFilter.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : TimeFilter) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::TimeFilter}]
+    Source: 'src/lib.rs', lines 595:40-595:42 -/
+@[reducible]
+def TimeFilter.Insts.CoreCmpEq : core.cmp.Eq TimeFilter := {
+  partialEqInst := TimeFilter.Insts.CoreCmpPartialEqTimeFilter
+  assert_fields_are_eq := TimeFilter.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::RecallFilter]
+    Source: 'src/lib.rs', lines 604:0-612:1
+    Visibility: public -/
+structure RecallFilter where
+  kind : KindFilter
+  subject : SymbolFilter
+  predicate : SymbolFilter
+  topic : SymbolFilter
+  keyword : SymbolFilter
+  time : TimeFilter
+  limit : Std.Usize
+
+/-- [agent_memory::{impl core::clone::Clone for agent_memory::RecallFilter}::clone]:
+    Source: 'src/lib.rs', lines 603:9-603:14
+    Visibility: public -/
+def RecallFilter.Insts.CoreCloneClone.clone
+  (self : RecallFilter) : Result RecallFilter := do
+  ok self
+
+/-- Trait implementation: [agent_memory::{impl core::clone::Clone for agent_memory::RecallFilter}]
+    Source: 'src/lib.rs', lines 603:9-603:14 -/
+@[reducible]
+def RecallFilter.Insts.CoreCloneClone : core.clone.Clone RecallFilter := {
+  clone := RecallFilter.Insts.CoreCloneClone.clone
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::Copy for agent_memory::RecallFilter}]
+    Source: 'src/lib.rs', lines 603:16-603:20 -/
+@[reducible]
+def RecallFilter.Insts.CoreMarkerCopy : core.marker.Copy RecallFilter := {
+  cloneInst := RecallFilter.Insts.CoreCloneClone
+}
+
+/-- [agent_memory::{impl core::fmt::Debug for agent_memory::RecallFilter}::fmt]:
+    Source: 'src/lib.rs', lines 603:22-603:27
+    Visibility: public -/
+def RecallFilter.Insts.CoreFmtDebug.fmt
+  (self : RecallFilter) (f : core.fmt.Formatter) :
+  Result ((core.result.Result Unit core.fmt.Error) × core.fmt.Formatter)
+  := do
+  let dyn := Dyn.mk _ KindFilter.Insts.CoreFmtDebug self.kind
+  let dyn1 := Dyn.mk _ SymbolFilter.Insts.CoreFmtDebug self.subject
+  let dyn2 := Dyn.mk _ SymbolFilter.Insts.CoreFmtDebug self.predicate
+  let dyn3 := Dyn.mk _ SymbolFilter.Insts.CoreFmtDebug self.topic
+  let dyn4 := Dyn.mk _ SymbolFilter.Insts.CoreFmtDebug self.keyword
+  let dyn5 := Dyn.mk _ TimeFilter.Insts.CoreFmtDebug self.time
+  let dyn6 := Dyn.mk _ (core.fmt.DebugShared core.fmt.DebugUsize) self.limit
+  let s :=
+    Array.to_slice
+      (Array.make 7#usize [ dyn, dyn1, dyn2, dyn3, dyn4, dyn5, dyn6 ])
+  core.fmt.Formatter.debug_struct_fields_finish f (toStr
+    "RecallFilter kind subject predicate topic keyword time limit") s
+
+/-- Trait implementation: [agent_memory::{impl core::fmt::Debug for agent_memory::RecallFilter}]
+    Source: 'src/lib.rs', lines 603:22-603:27 -/
+@[reducible]
+def RecallFilter.Insts.CoreFmtDebug : core.fmt.Debug RecallFilter := {
+  fmt := RecallFilter.Insts.CoreFmtDebug.fmt
+}
+
+/-- [agent_memory::{impl core::cmp::PartialEq<agent_memory::RecallFilter> for agent_memory::RecallFilter}::eq]:
+    Source: 'src/lib.rs', lines 603:29-603:38
+    Visibility: public -/
+def RecallFilter.Insts.CoreCmpPartialEqRecallFilter.eq
+  (self : RecallFilter) (other : RecallFilter) : Result Bool := do
+  let b ← KindFilter.Insts.CoreCmpPartialEqKindFilter.eq self.kind other.kind
+  if b
+  then
+    let b1 ←
+      SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter.eq self.subject
+        other.subject
+    if b1
+    then
+      let b2 ←
+        SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter.eq self.predicate
+          other.predicate
+      if b2
+      then
+        let b3 ←
+          SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter.eq self.topic
+            other.topic
+        if b3
+        then
+          let b4 ←
+            SymbolFilter.Insts.CoreCmpPartialEqSymbolFilter.eq self.keyword
+              other.keyword
+          if b4
+          then
+            let b5 ←
+              TimeFilter.Insts.CoreCmpPartialEqTimeFilter.eq self.time
+                other.time
+            if b5
+            then ok (self.limit = other.limit)
+            else ok false
+          else ok false
+        else ok false
+      else ok false
+    else ok false
+  else ok false
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::PartialEq<agent_memory::RecallFilter> for agent_memory::RecallFilter}]
+    Source: 'src/lib.rs', lines 603:29-603:38 -/
+@[reducible]
+impl_def RecallFilter.Insts.CoreCmpPartialEqRecallFilter : core.cmp.PartialEq
+  RecallFilter RecallFilter := {
+  eq := RecallFilter.Insts.CoreCmpPartialEqRecallFilter.eq
+  ne := core.cmp.PartialEq.ne.trait_default
+    RecallFilter.Insts.CoreCmpPartialEqRecallFilter
+}
+
+/-- Trait implementation: [agent_memory::{impl core::marker::StructuralPartialEq for agent_memory::RecallFilter}]
+    Source: 'src/lib.rs', lines 603:29-603:38 -/
+@[reducible]
+def RecallFilter.Insts.CoreMarkerStructuralPartialEq :
+  core.marker.StructuralPartialEq RecallFilter := {
+}
+
+/-- [agent_memory::{impl core::cmp::Eq for agent_memory::RecallFilter}::assert_fields_are_eq]:
+    Source: 'src/lib.rs', lines 603:40-603:42
+    Visibility: public -/
+def RecallFilter.Insts.CoreCmpEq.assert_fields_are_eq
+  (self : RecallFilter) : Result Unit := do
+  ok ()
+
+/-- Trait implementation: [agent_memory::{impl core::cmp::Eq for agent_memory::RecallFilter}]
+    Source: 'src/lib.rs', lines 603:40-603:42 -/
+@[reducible]
+def RecallFilter.Insts.CoreCmpEq : core.cmp.Eq RecallFilter := {
+  partialEqInst := RecallFilter.Insts.CoreCmpPartialEqRecallFilter
+  assert_fields_are_eq := RecallFilter.Insts.CoreCmpEq.assert_fields_are_eq
+}
+
+/-- [agent_memory::{agent_memory::RecallFilter}::all]:
+    Source: 'src/lib.rs', lines 615:4-625:5
+    Visibility: public -/
+def RecallFilter.all (limit : Std.Usize) : Result RecallFilter := do
+  ok
+    {
+      kind := KindFilter.Any,
+      subject := SymbolFilter.Any,
+      predicate := SymbolFilter.Any,
+      topic := SymbolFilter.Any,
+      keyword := SymbolFilter.Any,
+      time := TimeFilter.Any,
+      limit
+    }
+
+/-- [agent_memory::symbol_matches]:
+    Source: 'src/lib.rs', lines 628:0-633:1 -/
+def symbol_matches
+  (filter : SymbolFilter) (value : Std.U32) : Result Bool := do
+  match filter with
+  | SymbolFilter.Any => ok true
+  | SymbolFilter.Exact expected => ok (expected = value)
+
+/-- [agent_memory::contains_keyword]: loop body 0:
+    Source: 'src/lib.rs', lines 640:12-649:1 -/
+@[rust_loop_body]
+def contains_keyword_loop.body
+  (keywords : alloc.vec.Vec Std.U32) (keyword : Std.U32) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize Bool)
+  := do
+  let i := alloc.vec.Vec.len keywords
+  if index < i
+  then
+    let i1 ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Std.U32)
+        keywords index
+    if i1 = keyword
+    then ok (done true)
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done false)
+
+/-- [agent_memory::contains_keyword]: loop 0:
+    Source: 'src/lib.rs', lines 640:12-649:1 -/
+@[rust_loop]
+def contains_keyword_loop
+  (keywords : alloc.vec.Vec Std.U32) (keyword : Std.U32) (index : Std.Usize) :
+  Result Bool
+  := do
+  loop
+    (fun index1 => contains_keyword_loop.body keywords keyword index1)
+    index
+
+/-- [agent_memory::contains_keyword]:
+    Source: 'src/lib.rs', lines 635:0-649:1 -/
+def contains_keyword
+  (keywords : alloc.vec.Vec Std.U32) (filter : SymbolFilter) :
+  Result Bool
+  := do
+  match filter with
+  | SymbolFilter.Any => ok true
+  | SymbolFilter.Exact keyword =>
+    contains_keyword_loop keywords keyword 0#usize
+
+/-- [agent_memory::time_matches]: loop body 0:
+    Source: 'src/lib.rs', lines 1:0-666:1 -/
+@[rust_loop_body]
+def time_matches_loop.body
+  (observations : alloc.vec.Vec Observation) (start : Std.U64)
+  («end» : Std.U64) (index : Std.Usize) :
+  Result (ControlFlow Std.Usize Bool)
+  := do
+  let i := alloc.vec.Vec.len observations
+  if index < i
+  then
+    let o ←
+      alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice Observation)
+        observations index
+    if start <= o.source_order
+    then
+      if o.source_order <= «end»
+      then ok (done true)
+      else let index1 ← index + 1#usize
+           ok (cont index1)
+    else let index1 ← index + 1#usize
+         ok (cont index1)
+  else ok (done false)
+
+/-- [agent_memory::time_matches]: loop 0:
+    Source: 'src/lib.rs', lines 1:0-666:1 -/
+@[rust_loop]
+def time_matches_loop
+  (observations : alloc.vec.Vec Observation) (start : Std.U64)
+  («end» : Std.U64) (index : Std.Usize) :
+  Result Bool
+  := do
+  loop
+    (fun index1 => time_matches_loop.body observations start «end» index1)
+    index
+
+/-- [agent_memory::time_matches]:
+    Source: 'src/lib.rs', lines 651:0-666:1 -/
+def time_matches
+  (observations : alloc.vec.Vec Observation) (filter : TimeFilter) :
+  Result Bool
+  := do
+  match filter with
+  | TimeFilter.Any => ok true
+  | TimeFilter.Between start «end» =>
+    time_matches_loop observations start «end» 0#usize
+
+/-- [agent_memory::entry_matches]:
+    Source: 'src/lib.rs', lines 668:0-696:1 -/
+def entry_matches
+  (entry : MemoryEntry) (query : RecallFilter) : Result Bool := do
+  match entry.key with
+  | MemoryKey.Profile key =>
+    match entry.payload with
+    | Payload.Profile _ =>
+      let b ←
+        match query.kind with
+        | KindFilter.Any => ok true
+        | KindFilter.Profile => ok true
+        | KindFilter.Event => ok false
+        | KindFilter.Record => ok false
+      if b
+      then
+        let b1 ←
+          match query.topic with
+          | SymbolFilter.Any => ok true
+          | SymbolFilter.Exact _ => ok false
+        if b1
+        then
+          let b2 ←
+            match query.keyword with
+            | SymbolFilter.Any => ok true
+            | SymbolFilter.Exact _ => ok false
+          if b2
+          then
+            let b3 ←
+              match query.time with
+              | TimeFilter.Any => ok true
+              | TimeFilter.Between _ _ => ok false
+            if b3
+            then
+              let b4 ← symbol_matches query.subject key.subject
+              if b4
+              then symbol_matches query.predicate key.predicate
+              else ok false
+            else ok false
+          else ok false
+        else ok false
+      else ok false
+    | Payload.Event _ => ok false
+    | Payload.Record _ => ok false
+  | MemoryKey.Event _ =>
+    match entry.payload with
+    | Payload.Profile _ => ok false
+    | Payload.Event event =>
+      let b ←
+        match query.kind with
+        | KindFilter.Any => ok true
+        | KindFilter.Profile => ok false
+        | KindFilter.Event => ok true
+        | KindFilter.Record => ok false
+      if b
+      then
+        let b1 ←
+          match query.subject with
+          | SymbolFilter.Any => ok true
+          | SymbolFilter.Exact _ => ok false
+        if b1
+        then
+          let b2 ←
+            match query.predicate with
+            | SymbolFilter.Any => ok true
+            | SymbolFilter.Exact _ => ok false
+          if b2
+          then
+            let b3 ←
+              match query.keyword with
+              | SymbolFilter.Any => ok true
+              | SymbolFilter.Exact _ => ok false
+            if b3
+            then
+              let b4 ← symbol_matches query.topic event.topic
+              if b4
+              then time_matches event.observations query.time
+              else ok false
+            else ok false
+          else ok false
+        else ok false
+      else ok false
+    | Payload.Record _ => ok false
+  | MemoryKey.Record _ =>
+    match entry.payload with
+    | Payload.Profile _ => ok false
+    | Payload.Event _ => ok false
+    | Payload.Record record =>
+      let b ←
+        match query.kind with
+        | KindFilter.Any => ok true
+        | KindFilter.Profile => ok false
+        | KindFilter.Event => ok false
+        | KindFilter.Record => ok true
+      if b
+      then
+        let b1 ←
+          match query.subject with
+          | SymbolFilter.Any => ok true
+          | SymbolFilter.Exact _ => ok false
+        if b1
+        then
+          let b2 ←
+            match query.predicate with
+            | SymbolFilter.Any => ok true
+            | SymbolFilter.Exact _ => ok false
+          if b2
+          then
+            let b3 ←
+              match query.topic with
+              | SymbolFilter.Any => ok true
+              | SymbolFilter.Exact _ => ok false
+            if b3
+            then
+              let b4 ←
+                match query.time with
+                | TimeFilter.Any => ok true
+                | TimeFilter.Between _ _ => ok false
+              if b4
+              then contains_keyword record.keywords query.keyword
+              else ok false
+            else ok false
+          else ok false
+        else ok false
+      else ok false
+
+/-- [agent_memory::recall_filtered]: loop body 0:
+    Source: 'src/lib.rs', lines 1:0-707:5
+    Visibility: public -/
+@[rust_loop_body]
+def recall_filtered_loop.body
+  (state : ValidatedState) (query : RecallFilter)
+  (results : alloc.vec.Vec MemoryEntry) (index : Std.Usize) :
+  Result (ControlFlow ((alloc.vec.Vec MemoryEntry) × Std.Usize) (alloc.vec.Vec
+    MemoryEntry))
+  := do
+  let i := alloc.vec.Vec.len state.state.entries
+  if index < i
+  then
+    let i1 := alloc.vec.Vec.len results
+    if i1 < query.limit
+    then
+      let me ←
+        alloc.vec.Vec.index (core.slice.index.SliceIndexUsizeSlice MemoryEntry)
+          state.state.entries index
+      let b ← entry_matches me query
+      let results1 ← if b
+                       then alloc.vec.Vec.push results me
+                       else ok results
+      let index1 ← index + 1#usize
+      ok (cont (results1, index1))
+    else ok (done results)
+  else ok (done results)
+
+/-- [agent_memory::recall_filtered]: loop 0:
+    Source: 'src/lib.rs', lines 1:0-707:5
+    Visibility: public -/
+@[rust_loop]
+def recall_filtered_loop
+  (state : ValidatedState) (query : RecallFilter)
+  (results : alloc.vec.Vec MemoryEntry) (index : Std.Usize) :
+  Result (alloc.vec.Vec MemoryEntry)
+  := do
+  loop
+    (fun (results1, index1) => recall_filtered_loop.body state query results1
+      index1)
+    (results, index)
+
+/-- [agent_memory::recall_filtered]:
+    Source: 'src/lib.rs', lines 699:0-709:1
+    Visibility: public -/
+@[reducible]
+def recall_filtered
+  (state : ValidatedState) (query : RecallFilter) :
+  Result (alloc.vec.Vec MemoryEntry)
+  := do
+  recall_filtered_loop state query (alloc.vec.Vec.new MemoryEntry) 0#usize
 
 end agent_memory

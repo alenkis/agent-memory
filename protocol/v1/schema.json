@@ -1,0 +1,1387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Memory protocol v1",
+  "description": "Structural contract for requests and responses. The engine additionally validates snapshot, source, rule and witness semantics. Import of native sequence indices also checks target usize bounds.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Request"
+    },
+    {
+      "$ref": "#/$defs/Response"
+    }
+  ],
+  "$defs": {
+    "U32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "Bytes": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      }
+    },
+    "DecimalU64": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)$",
+      "not": {
+        "pattern": "[^0-9]"
+      },
+      "description": "Canonical decimal digits for the full unsigned 64-bit range."
+    },
+    "Index": {
+      "$ref": "#/$defs/DecimalU64",
+      "description": "Zero-based index as decimal string. Must also fit the native usize on import."
+    },
+    "ProfileKey": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/U32"
+        },
+        "predicate": {
+          "$ref": "#/$defs/U32"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate"
+      ],
+      "additionalProperties": false
+    },
+    "Key": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "profile"
+            },
+            "subject": {
+              "$ref": "#/$defs/U32"
+            },
+            "predicate": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "type",
+            "subject",
+            "predicate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "event"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "record"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Profile": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/U32"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/U32"
+          }
+        }
+      },
+      "required": [
+        "value",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/U32"
+        },
+        "source_order": {
+          "$ref": "#/$defs/DecimalU64"
+        },
+        "status": {
+          "enum": [
+            "unspecified",
+            "open",
+            "resolved"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/U32"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source_order",
+        "status",
+        "description",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "$ref": "#/$defs/U32"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Observation"
+          }
+        }
+      },
+      "required": [
+        "topic",
+        "observations"
+      ],
+      "additionalProperties": false
+    },
+    "Record": {
+      "type": "object",
+      "properties": {
+        "gist": {
+          "$ref": "#/$defs/Bytes"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/U32"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/U32"
+          }
+        }
+      },
+      "required": [
+        "gist",
+        "keywords",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "Payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "profile"
+            },
+            "value": {
+              "$ref": "#/$defs/U32"
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/U32"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "value",
+            "sources"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "event"
+            },
+            "topic": {
+              "$ref": "#/$defs/U32"
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Observation"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "topic",
+            "observations"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "record"
+            },
+            "gist": {
+              "$ref": "#/$defs/Bytes"
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/U32"
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/U32"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "gist",
+            "keywords",
+            "sources"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Entry": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/Key"
+        },
+        "payload": {
+          "$ref": "#/$defs/Payload"
+        }
+      },
+      "required": [
+        "key",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/U32"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Entry"
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    "SourceMetadata": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/U32"
+        },
+        "scope": {
+          "$ref": "#/$defs/U32"
+        },
+        "eligible_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/U32"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "Change": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "upsert_profile"
+            },
+            "key": {
+              "$ref": "#/$defs/ProfileKey"
+            },
+            "profile": {
+              "$ref": "#/$defs/Profile"
+            }
+          },
+          "required": [
+            "type",
+            "key",
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "upsert_record"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            },
+            "record": {
+              "$ref": "#/$defs/Record"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "record"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "observe_event"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            },
+            "topic": {
+              "$ref": "#/$defs/U32"
+            },
+            "observation": {
+              "$ref": "#/$defs/Observation"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "topic",
+            "observation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "forget"
+            },
+            "key": {
+              "$ref": "#/$defs/Key"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "TimeRange": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/DecimalU64"
+        },
+        "end": {
+          "$ref": "#/$defs/DecimalU64"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "Filter": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "profile",
+                "event",
+                "record"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/U32"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "predicate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/U32"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/U32"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keyword": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/U32"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limit": {
+          "$ref": "#/$defs/U32"
+        }
+      },
+      "required": [
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "RecallQuery": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "exact"
+            },
+            "key": {
+              "$ref": "#/$defs/Key"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "filter"
+            },
+            "filter": {
+              "$ref": "#/$defs/Filter"
+            }
+          },
+          "required": [
+            "type",
+            "filter"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Fact": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/ProfileKey"
+        },
+        "value": {
+          "$ref": "#/$defs/U32"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Rule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/U32"
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Fact"
+          }
+        },
+        "conclusion": {
+          "$ref": "#/$defs/Fact"
+        }
+      },
+      "required": [
+        "id",
+        "premises",
+        "conclusion"
+      ],
+      "additionalProperties": false
+    },
+    "Reason": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "base"
+            },
+            "key": {
+              "$ref": "#/$defs/ProfileKey"
+            }
+          },
+          "required": [
+            "type",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "by_rule"
+            },
+            "rule_id": {
+              "$ref": "#/$defs/U32"
+            },
+            "premises": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Index"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "rule_id",
+            "premises"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Step": {
+      "type": "object",
+      "properties": {
+        "fact": {
+          "$ref": "#/$defs/Fact"
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        }
+      },
+      "required": [
+        "fact",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Witness": {
+      "type": "object",
+      "properties": {
+        "conclusion": {
+          "$ref": "#/$defs/Fact"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Step"
+          }
+        }
+      },
+      "required": [
+        "conclusion",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "Operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "validate"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "remember"
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Change"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "changes"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "recall"
+            },
+            "query": {
+              "$ref": "#/$defs/RecallQuery"
+            }
+          },
+          "required": [
+            "type",
+            "query"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "forget"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Key"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "infer"
+            },
+            "query": {
+              "$ref": "#/$defs/Fact"
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Rule"
+              }
+            },
+            "effort_limit": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "type",
+            "query",
+            "rules",
+            "effort_limit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "check_witness"
+            },
+            "query": {
+              "$ref": "#/$defs/Fact"
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Rule"
+              }
+            },
+            "witness": {
+              "$ref": "#/$defs/Witness"
+            }
+          },
+          "required": [
+            "type",
+            "query",
+            "rules",
+            "witness"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Request": {
+      "type": "object",
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "expected_scope": {
+          "$ref": "#/$defs/U32"
+        },
+        "capacity": {
+          "$ref": "#/$defs/U32"
+        },
+        "state": {
+          "$ref": "#/$defs/Snapshot"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceMetadata"
+          }
+        },
+        "operation": {
+          "$ref": "#/$defs/Operation"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "expected_scope",
+        "capacity",
+        "state",
+        "evidence",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "InferenceOutcome": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "proven"
+            },
+            "witness": {
+              "$ref": "#/$defs/Witness"
+            }
+          },
+          "required": [
+            "type",
+            "witness"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "limit_exceeded"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "OperationResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "snapshot"
+            },
+            "state": {
+              "$ref": "#/$defs/Snapshot"
+            }
+          },
+          "required": [
+            "type",
+            "state"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "recall"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Entry"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "entries"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "infer"
+            },
+            "outcome": {
+              "$ref": "#/$defs/InferenceOutcome"
+            }
+          },
+          "required": [
+            "type",
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "witness_check"
+            },
+            "accepted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "accepted"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "MemoryCause": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "capacity_exceeded"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "scope_mismatch"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "duplicate_key"
+            },
+            "key": {
+              "$ref": "#/$defs/Key"
+            }
+          },
+          "required": [
+            "code",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "duplicate_source"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "code",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "key_payload_mismatch"
+            },
+            "key": {
+              "$ref": "#/$defs/Key"
+            }
+          },
+          "required": [
+            "code",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "empty_sources"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "missing_source"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "code",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "ineligible_source"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "code",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "empty_timeline"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "duplicate_observation"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "code",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "unordered_timeline"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "empty_record_gist"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "conflicting_observation"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "code",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "event_topic_mismatch"
+            },
+            "id": {
+              "$ref": "#/$defs/U32"
+            }
+          },
+          "required": [
+            "code",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "InferenceCause": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "duplicate_rule_id"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "capacity_exceeded"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "const": "witness_rejected"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ProtocolError": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "invalid_json"
+            },
+            "message": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "column": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "message",
+            "line",
+            "column"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "invalid_request"
+            },
+            "message": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "column": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "message",
+            "line",
+            "column"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "unsupported_protocol_version"
+            },
+            "received": {
+              "$ref": "#/$defs/U32"
+            },
+            "supported": {
+              "const": 1
+            }
+          },
+          "required": [
+            "type",
+            "received",
+            "supported"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "invalid_snapshot"
+            },
+            "cause": {
+              "$ref": "#/$defs/MemoryCause"
+            }
+          },
+          "required": [
+            "type",
+            "cause"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "batch_evidence"
+            },
+            "cause": {
+              "$ref": "#/$defs/MemoryCause"
+            }
+          },
+          "required": [
+            "type",
+            "cause"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "batch_action"
+            },
+            "index": {
+              "$ref": "#/$defs/Index"
+            },
+            "cause": {
+              "$ref": "#/$defs/MemoryCause"
+            }
+          },
+          "required": [
+            "type",
+            "index",
+            "cause"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "inference"
+            },
+            "cause": {
+              "$ref": "#/$defs/InferenceCause"
+            }
+          },
+          "required": [
+            "type",
+            "cause"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "protocol_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "ok"
+            },
+            "result": {
+              "$ref": "#/$defs/OperationResult"
+            }
+          },
+          "required": [
+            "protocol_version",
+            "status",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "protocol_version": {
+              "const": 1
+            },
+            "status": {
+              "const": "error"
+            },
+            "error": {
+              "$ref": "#/$defs/ProtocolError"
+            }
+          },
+          "required": [
+            "protocol_version",
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
