@@ -1,0 +1,3392 @@
+{
+  "arms": {
+    "structured": {
+      "retention": {
+        "cases": 6,
+        "passed": 6,
+        "claims_matched": 73,
+        "claims_expected": 73,
+        "claims_returned": 73,
+        "claim_precision": 1.0,
+        "claim_recall": 1.0,
+        "claim_f1": 1.0,
+        "stale_claim_cases": 0,
+        "order_failure_cases": 0,
+        "sources": {
+          "matched": 73,
+          "expected": 73,
+          "returned": 73,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "evidence": {
+          "matched": 0,
+          "expected": 0,
+          "returned": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "exact_evidence_cases": 0,
+        "evidence_cases": 0
+      },
+      "retrieval": {
+        "cases": 27,
+        "passed": 27,
+        "claims_matched": 59,
+        "claims_expected": 59,
+        "claims_returned": 59,
+        "claim_precision": 1.0,
+        "claim_recall": 1.0,
+        "claim_f1": 1.0,
+        "stale_claim_cases": 0,
+        "order_failure_cases": 0,
+        "sources": {
+          "matched": 57,
+          "expected": 57,
+          "returned": 57,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "evidence": {
+          "matched": 13,
+          "expected": 13,
+          "returned": 13,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "exact_evidence_cases": 7,
+        "evidence_cases": 7
+      },
+      "tokens_and_storage": {
+        "write_input_tokens": 1645,
+        "write_output_tokens": 3219,
+        "commits": 29,
+        "peak_storage_bytes": 3440,
+        "peak_memory_text_tokens": 267,
+        "context_tokens": 1546,
+        "query_input_tokens": 1778,
+        "final_memory_text_tokens": 510,
+        "final_storage_bytes": 6520
+      },
+      "latency": {
+        "cli_write": {
+          "count": 145,
+          "total_ms": 622.166,
+          "p50_ms": 4.041,
+          "p95_ms": 5.437
+        },
+        "write": {
+          "count": 165,
+          "total_ms": 788.913,
+          "p50_ms": 5.093,
+          "p95_ms": 6.64
+        },
+        "cli_query": {
+          "count": 170,
+          "total_ms": 705.162,
+          "p50_ms": 3.975,
+          "p95_ms": 5.535
+        },
+        "query": {
+          "count": 135,
+          "total_ms": 760.932,
+          "p50_ms": 4.433,
+          "p95_ms": 9.993
+        }
+      }
+    },
+    "uniform_summary": {
+      "retention": {
+        "cases": 6,
+        "passed": 5,
+        "claims_matched": 72,
+        "claims_expected": 73,
+        "claims_returned": 72,
+        "claim_precision": 1.0,
+        "claim_recall": 0.9863013698630136,
+        "claim_f1": 0.993103448275862,
+        "stale_claim_cases": 0,
+        "order_failure_cases": 0,
+        "sources": {
+          "matched": 72,
+          "expected": 73,
+          "returned": 72,
+          "precision": 1.0,
+          "recall": 0.9863013698630136,
+          "f1": 0.993103448275862
+        },
+        "evidence": {
+          "matched": 0,
+          "expected": 0,
+          "returned": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "exact_evidence_cases": 0,
+        "evidence_cases": 0
+      },
+      "retrieval": {
+        "cases": 27,
+        "passed": 17,
+        "claims_matched": 55,
+        "claims_expected": 59,
+        "claims_returned": 312,
+        "claim_precision": 0.1762820512820513,
+        "claim_recall": 0.9322033898305084,
+        "claim_f1": 0.29649595687331537,
+        "stale_claim_cases": 0,
+        "order_failure_cases": 5,
+        "sources": {
+          "matched": 56,
+          "expected": 57,
+          "returned": 316,
+          "precision": 0.17721518987341772,
+          "recall": 0.9824561403508771,
+          "f1": 0.3002680965147453
+        },
+        "evidence": {
+          "matched": 13,
+          "expected": 13,
+          "returned": 13,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "exact_evidence_cases": 7,
+        "evidence_cases": 7
+      },
+      "tokens_and_storage": {
+        "write_input_tokens": 6353,
+        "write_output_tokens": 5198,
+        "commits": 29,
+        "peak_storage_bytes": 1048,
+        "peak_memory_text_tokens": 249,
+        "context_tokens": 5518,
+        "query_input_tokens": 5750,
+        "final_memory_text_tokens": 492,
+        "final_storage_bytes": 2072
+      },
+      "latency": {
+        "write": {
+          "count": 165,
+          "total_ms": 76.251,
+          "p50_ms": 0.478,
+          "p95_ms": 0.622
+        },
+        "query": {
+          "count": 135,
+          "total_ms": 63.991,
+          "p50_ms": 0.488,
+          "p95_ms": 0.743
+        }
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "name": "project-rollout",
+      "turns": 16,
+      "messages": 20,
+      "questions": 14,
+      "quality": {
+        "structured": {
+          "retention": {
+            "cases": 3,
+            "passed": 3,
+            "claims_matched": 33,
+            "claims_expected": 33,
+            "claims_returned": 33,
+            "claim_precision": 1.0,
+            "claim_recall": 1.0,
+            "claim_f1": 1.0,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 0,
+            "sources": {
+              "matched": 32,
+              "expected": 32,
+              "returned": 32,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 0,
+            "evidence_cases": 0
+          },
+          "retrieval": {
+            "cases": 14,
+            "passed": 14,
+            "claims_matched": 32,
+            "claims_expected": 32,
+            "claims_returned": 32,
+            "claim_precision": 1.0,
+            "claim_recall": 1.0,
+            "claim_f1": 1.0,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 0,
+            "sources": {
+              "matched": 29,
+              "expected": 29,
+              "returned": 29,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "evidence": {
+              "matched": 6,
+              "expected": 6,
+              "returned": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 3,
+            "evidence_cases": 3
+          }
+        },
+        "uniform_summary": {
+          "retention": {
+            "cases": 3,
+            "passed": 3,
+            "claims_matched": 33,
+            "claims_expected": 33,
+            "claims_returned": 33,
+            "claim_precision": 1.0,
+            "claim_recall": 1.0,
+            "claim_f1": 1.0,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 0,
+            "sources": {
+              "matched": 32,
+              "expected": 32,
+              "returned": 32,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 0,
+            "evidence_cases": 0
+          },
+          "retrieval": {
+            "cases": 14,
+            "passed": 9,
+            "claims_matched": 31,
+            "claims_expected": 32,
+            "claims_returned": 152,
+            "claim_precision": 0.20394736842105263,
+            "claim_recall": 0.96875,
+            "claim_f1": 0.33695652173913043,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 3,
+            "sources": {
+              "matched": 29,
+              "expected": 29,
+              "returned": 153,
+              "precision": 0.1895424836601307,
+              "recall": 1.0,
+              "f1": 0.31868131868131866
+            },
+            "evidence": {
+              "matched": 6,
+              "expected": 6,
+              "returned": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 3,
+            "evidence_cases": 3
+          }
+        }
+      },
+      "tokens_and_storage": {
+        "structured": {
+          "write_input_tokens": 847,
+          "write_output_tokens": 1511,
+          "commits": 14,
+          "peak_storage_bytes": 3080,
+          "peak_memory_text_tokens": 243,
+          "context_tokens": 808,
+          "query_input_tokens": 938,
+          "final_memory_text_tokens": 243,
+          "final_storage_bytes": 3080
+        },
+        "uniform_summary": {
+          "write_input_tokens": 3018,
+          "write_output_tokens": 2413,
+          "commits": 14,
+          "peak_storage_bytes": 1027,
+          "peak_memory_text_tokens": 243,
+          "context_tokens": 2650,
+          "query_input_tokens": 2780,
+          "final_memory_text_tokens": 243,
+          "final_storage_bytes": 1027
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 5,
+          "structured": {
+            "claims_matched": 7,
+            "claims_expected": 7,
+            "claims_returned": 7,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 5,
+              "expected_ids": [
+                1,
+                2,
+                4,
+                5,
+                6
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "entry_count": 5,
+            "expected_entry_count": 5
+          },
+          "uniform_summary": {
+            "claims_matched": 7,
+            "claims_expected": 7,
+            "claims_returned": 7,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 5,
+              "expected_ids": [
+                1,
+                2,
+                4,
+                5,
+                6
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true
+          }
+        },
+        {
+          "turn": 10,
+          "structured": {
+            "claims_matched": 11,
+            "claims_expected": 11,
+            "claims_returned": 11,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 11,
+              "expected": 11,
+              "returned": 11,
+              "expected_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "entry_count": 6,
+            "expected_entry_count": 6
+          },
+          "uniform_summary": {
+            "claims_matched": 11,
+            "claims_expected": 11,
+            "claims_returned": 11,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 11,
+              "expected": 11,
+              "returned": 11,
+              "expected_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true
+          }
+        },
+        {
+          "turn": 16,
+          "structured": {
+            "claims_matched": 15,
+            "claims_expected": 15,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 16,
+              "expected": 16,
+              "returned": 16,
+              "expected_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "entry_count": 8,
+            "expected_entry_count": 8
+          },
+          "uniform_summary": {
+            "claims_matched": 15,
+            "claims_expected": 15,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 16,
+              "expected": 16,
+              "returned": 16,
+              "expected_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true
+          }
+        }
+      ],
+      "queries": [
+        {
+          "turn": 1,
+          "id": "initial-preference",
+          "question": "How should you format replies for Mira?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                1
+              ],
+              "returned_ids": [
+                1
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 11
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 2,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                1
+              ],
+              "returned_ids": [
+                1
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 24
+          }
+        },
+        {
+          "turn": 3,
+          "id": "early-runbook",
+          "question": "What were the exact details in the release runbook?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 113
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 5,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 4,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 166
+          }
+        },
+        {
+          "turn": 5,
+          "id": "two-open-topics",
+          "question": "Which engineering tasks are open?",
+          "structured": {
+            "claims_matched": 2,
+            "claims_expected": 2,
+            "claims_returned": 2,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                2
+              ],
+              "returned_ids": [
+                2
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 29
+          },
+          "uniform_summary": {
+            "claims_matched": 2,
+            "claims_expected": 2,
+            "claims_returned": 7,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 5,
+              "expected_ids": [
+                2
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 97
+          }
+        },
+        {
+          "turn": 6,
+          "id": "descriptive-update",
+          "question": "Is the release checklist still open?",
+          "structured": {
+            "claims_matched": 3,
+            "claims_expected": 3,
+            "claims_returned": 3,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                2,
+                8
+              ],
+              "returned_ids": [
+                2,
+                8
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 50
+          },
+          "uniform_summary": {
+            "claims_matched": 3,
+            "claims_expected": 3,
+            "claims_returned": 8,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 6,
+              "expected_ids": [
+                2,
+                8
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 118
+          }
+        },
+        {
+          "turn": 8,
+          "id": "corrected-preference",
+          "question": "What answer format does Mira now prefer?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                11
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 11
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 9,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 9,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 135
+          }
+        },
+        {
+          "turn": 10,
+          "id": "late-observation",
+          "question": "What happened in the release timeline, in source order?",
+          "structured": {
+            "claims_matched": 5,
+            "claims_expected": 5,
+            "claims_returned": 5,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 4,
+              "expected": 4,
+              "returned": 4,
+              "expected_ids": [
+                2,
+                8,
+                12,
+                13
+              ],
+              "returned_ids": [
+                2,
+                8,
+                12,
+                13
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 93
+          },
+          "uniform_summary": {
+            "claims_matched": 5,
+            "claims_expected": 5,
+            "claims_returned": 11,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": false,
+            "sources": {
+              "matched": 4,
+              "expected": 4,
+              "returned": 11,
+              "expected_ids": [
+                2,
+                8,
+                12,
+                13
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 178
+          }
+        },
+        {
+          "turn": 13,
+          "id": "billing-resolved",
+          "question": "What is the current billing audit state?",
+          "structured": {
+            "claims_matched": 3,
+            "claims_expected": 3,
+            "claims_returned": 3,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                6,
+                17
+              ],
+              "returned_ids": [
+                6,
+                17
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 46
+          },
+          "uniform_summary": {
+            "claims_matched": 3,
+            "claims_expected": 3,
+            "claims_returned": 14,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 15,
+              "expected_ids": [
+                6,
+                17
+              ],
+              "returned_ids": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 223
+          }
+        },
+        {
+          "turn": 16,
+          "id": "durable-preference",
+          "question": "What answer format does Mira prefer after the other work?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                11
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 11
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 16,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 243
+          }
+        },
+        {
+          "turn": 16,
+          "id": "timezone-correction",
+          "question": "What time zone does Mira work in now?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                19
+              ],
+              "returned_ids": [
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 14
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 16,
+              "expected_ids": [
+                19
+              ],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 243
+          }
+        },
+        {
+          "turn": 16,
+          "id": "reopened-task",
+          "question": "Is release still resolved or reopened?",
+          "structured": {
+            "claims_matched": 6,
+            "claims_expected": 6,
+            "claims_returned": 6,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 5,
+              "expected_ids": [
+                2,
+                8,
+                12,
+                13,
+                18
+              ],
+              "returned_ids": [
+                2,
+                8,
+                12,
+                13,
+                18
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 112
+          },
+          "uniform_summary": {
+            "claims_matched": 6,
+            "claims_expected": 6,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": false,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 16,
+              "expected_ids": [
+                2,
+                8,
+                12,
+                13,
+                18
+              ],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 243
+          }
+        },
+        {
+          "turn": 16,
+          "id": "old-runbook",
+          "question": "Recover the exact original release runbook, including the Montréal/Tokyo schedule.",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 113
+          },
+          "uniform_summary": {
+            "claims_matched": 0,
+            "claims_expected": 1,
+            "claims_returned": 10,
+            "missing_claims": [
+              "Release runbook covers Montréal and Tokyo rollout. [sources:4,5]"
+            ],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 11,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 249
+          }
+        },
+        {
+          "turn": 16,
+          "id": "audit-details",
+          "question": "What were the billing audit approval thresholds?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                9,
+                10
+              ],
+              "returned_ids": [
+                9,
+                10
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                9,
+                10
+              ],
+              "returned_ids": [
+                9,
+                10
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 93
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 11,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 11,
+              "expected_ids": [
+                9,
+                10
+              ],
+              "returned_ids": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                9,
+                10
+              ],
+              "returned_ids": [
+                9,
+                10
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 245
+          }
+        },
+        {
+          "turn": 16,
+          "id": "absence",
+          "question": "Was there a security exception record?",
+          "structured": {
+            "claims_matched": 0,
+            "claims_expected": 0,
+            "claims_returned": 0,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 0
+          },
+          "uniform_summary": {
+            "claims_matched": 0,
+            "claims_expected": 0,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": false,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 16,
+              "expected_ids": [],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 243
+          }
+        },
+        {
+          "turn": 16,
+          "id": "time-filter",
+          "question": "What engineering task had observations in the period 2–3?",
+          "structured": {
+            "claims_matched": 6,
+            "claims_expected": 6,
+            "claims_returned": 6,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 5,
+              "expected_ids": [
+                2,
+                8,
+                12,
+                13,
+                18
+              ],
+              "returned_ids": [
+                2,
+                8,
+                12,
+                13,
+                18
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 112
+          },
+          "uniform_summary": {
+            "claims_matched": 6,
+            "claims_expected": 6,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": false,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 16,
+              "expected_ids": [
+                2,
+                8,
+                12,
+                13,
+                18
+              ],
+              "returned_ids": [
+                2,
+                4,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 243
+          }
+        }
+      ]
+    },
+    {
+      "name": "travel-coordination",
+      "turns": 17,
+      "messages": 20,
+      "questions": 13,
+      "quality": {
+        "structured": {
+          "retention": {
+            "cases": 3,
+            "passed": 3,
+            "claims_matched": 40,
+            "claims_expected": 40,
+            "claims_returned": 40,
+            "claim_precision": 1.0,
+            "claim_recall": 1.0,
+            "claim_f1": 1.0,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 0,
+            "sources": {
+              "matched": 41,
+              "expected": 41,
+              "returned": 41,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 0,
+            "evidence_cases": 0
+          },
+          "retrieval": {
+            "cases": 13,
+            "passed": 13,
+            "claims_matched": 27,
+            "claims_expected": 27,
+            "claims_returned": 27,
+            "claim_precision": 1.0,
+            "claim_recall": 1.0,
+            "claim_f1": 1.0,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 0,
+            "sources": {
+              "matched": 28,
+              "expected": 28,
+              "returned": 28,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "evidence": {
+              "matched": 7,
+              "expected": 7,
+              "returned": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 4,
+            "evidence_cases": 4
+          }
+        },
+        "uniform_summary": {
+          "retention": {
+            "cases": 3,
+            "passed": 2,
+            "claims_matched": 39,
+            "claims_expected": 40,
+            "claims_returned": 39,
+            "claim_precision": 1.0,
+            "claim_recall": 0.975,
+            "claim_f1": 0.9873417721518987,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 0,
+            "sources": {
+              "matched": 40,
+              "expected": 41,
+              "returned": 40,
+              "precision": 1.0,
+              "recall": 0.975609756097561,
+              "f1": 0.9876543209876543
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 0,
+            "evidence_cases": 0
+          },
+          "retrieval": {
+            "cases": 13,
+            "passed": 8,
+            "claims_matched": 24,
+            "claims_expected": 27,
+            "claims_returned": 160,
+            "claim_precision": 0.15,
+            "claim_recall": 0.8888888888888888,
+            "claim_f1": 0.25668449197860965,
+            "stale_claim_cases": 0,
+            "order_failure_cases": 2,
+            "sources": {
+              "matched": 27,
+              "expected": 28,
+              "returned": 163,
+              "precision": 0.1656441717791411,
+              "recall": 0.9642857142857143,
+              "f1": 0.2827225130890052
+            },
+            "evidence": {
+              "matched": 7,
+              "expected": 7,
+              "returned": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "exact_evidence_cases": 4,
+            "evidence_cases": 4
+          }
+        }
+      },
+      "tokens_and_storage": {
+        "structured": {
+          "write_input_tokens": 798,
+          "write_output_tokens": 1708,
+          "commits": 15,
+          "peak_storage_bytes": 3440,
+          "peak_memory_text_tokens": 267,
+          "context_tokens": 738,
+          "query_input_tokens": 840,
+          "final_memory_text_tokens": 267,
+          "final_storage_bytes": 3440
+        },
+        "uniform_summary": {
+          "write_input_tokens": 3335,
+          "write_output_tokens": 2785,
+          "commits": 15,
+          "peak_storage_bytes": 1048,
+          "peak_memory_text_tokens": 249,
+          "context_tokens": 2868,
+          "query_input_tokens": 2970,
+          "final_memory_text_tokens": 249,
+          "final_storage_bytes": 1045
+        }
+      },
+      "checkpoints": [
+        {
+          "turn": 8,
+          "structured": {
+            "claims_matched": 10,
+            "claims_expected": 10,
+            "claims_returned": 10,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 9,
+              "expected": 9,
+              "returned": 9,
+              "expected_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "entry_count": 6,
+            "expected_entry_count": 6
+          },
+          "uniform_summary": {
+            "claims_matched": 10,
+            "claims_expected": 10,
+            "claims_returned": 10,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 9,
+              "expected": 9,
+              "returned": 9,
+              "expected_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true
+          }
+        },
+        {
+          "turn": 13,
+          "structured": {
+            "claims_matched": 14,
+            "claims_expected": 14,
+            "claims_returned": 14,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 15,
+              "expected": 15,
+              "returned": 15,
+              "expected_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "entry_count": 7,
+            "expected_entry_count": 7
+          },
+          "uniform_summary": {
+            "claims_matched": 14,
+            "claims_expected": 14,
+            "claims_returned": 14,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 15,
+              "expected": 15,
+              "returned": 15,
+              "expected_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true
+          }
+        },
+        {
+          "turn": 17,
+          "structured": {
+            "claims_matched": 16,
+            "claims_expected": 16,
+            "claims_returned": 16,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 17,
+              "expected": 17,
+              "returned": 17,
+              "expected_ids": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "returned_ids": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "entry_count": 8,
+            "expected_entry_count": 8
+          },
+          "uniform_summary": {
+            "claims_matched": 15,
+            "claims_expected": 16,
+            "claims_returned": 15,
+            "missing_claims": [
+              "Lisbon lodging, observation 1: Waiting for accommodation confirmation. [sources:2]"
+            ],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 16,
+              "expected": 17,
+              "returned": 16,
+              "expected_ids": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "returned_ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false
+          }
+        }
+      ],
+      "queries": [
+        {
+          "turn": 4,
+          "id": "early-lisbon",
+          "question": "Recover the precise Lisbon booking instructions.",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 99
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 7,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 5,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 180
+          }
+        },
+        {
+          "turn": 8,
+          "id": "distinct-bookings",
+          "question": "Recall booking records about lodging.",
+          "structured": {
+            "claims_matched": 2,
+            "claims_expected": 2,
+            "claims_returned": 2,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 4,
+              "expected": 4,
+              "returned": 4,
+              "expected_ids": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "returned_ids": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 39
+          },
+          "uniform_summary": {
+            "claims_matched": 2,
+            "claims_expected": 2,
+            "claims_returned": 10,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 4,
+              "expected": 4,
+              "returned": 9,
+              "expected_ids": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 155
+          }
+        },
+        {
+          "turn": 8,
+          "id": "still-open",
+          "question": "Has the Lisbon transport task been resolved?",
+          "structured": {
+            "claims_matched": 3,
+            "claims_expected": 3,
+            "claims_returned": 3,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                3,
+                9
+              ],
+              "returned_ids": [
+                3,
+                9
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 47
+          },
+          "uniform_summary": {
+            "claims_matched": 3,
+            "claims_expected": 3,
+            "claims_returned": 10,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 9,
+              "expected_ids": [
+                3,
+                9
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 155
+          }
+        },
+        {
+          "turn": 9,
+          "id": "diet-correction",
+          "question": "What meals should we plan for Noah now?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                11
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 13
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 10,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 10,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 157
+          }
+        },
+        {
+          "turn": 13,
+          "id": "late-lodging",
+          "question": "What is the lodging timeline, including the delayed old note?",
+          "structured": {
+            "claims_matched": 5,
+            "claims_expected": 5,
+            "claims_returned": 5,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 4,
+              "expected": 4,
+              "returned": 4,
+              "expected_ids": [
+                2,
+                8,
+                15,
+                16
+              ],
+              "returned_ids": [
+                2,
+                8,
+                15,
+                16
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 88
+          },
+          "uniform_summary": {
+            "claims_matched": 5,
+            "claims_expected": 5,
+            "claims_returned": 14,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": false,
+            "sources": {
+              "matched": 4,
+              "expected": 4,
+              "returned": 15,
+              "expected_ids": [
+                2,
+                8,
+                15,
+                16
+              ],
+              "returned_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 233
+          }
+        },
+        {
+          "turn": 17,
+          "id": "durable-diet",
+          "question": "What lunches should Noah get?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                11
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 13
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 16,
+              "expected_ids": [
+                11
+              ],
+              "returned_ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 249
+          }
+        },
+        {
+          "turn": 17,
+          "id": "receipt-change",
+          "question": "Which currency should receipts use?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                18
+              ],
+              "returned_ids": [
+                18
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 12
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 16,
+              "expected_ids": [
+                18
+              ],
+              "returned_ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 249
+          }
+        },
+        {
+          "turn": 17,
+          "id": "lisbon-details",
+          "question": "What were the original Lisbon hotel instructions, with exact dates and tram?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 99
+          },
+          "uniform_summary": {
+            "claims_matched": 0,
+            "claims_expected": 1,
+            "claims_returned": 11,
+            "missing_claims": [
+              "Lisbon booking details include dates, check-in and tram directions. [sources:4,5]"
+            ],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 12,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                4,
+                5
+              ],
+              "returned_ids": [
+                4,
+                5
+              ]
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 254
+          }
+        },
+        {
+          "turn": 17,
+          "id": "berlin-details",
+          "question": "What were the Berlin hotel instructions?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                6,
+                7
+              ],
+              "returned_ids": [
+                6,
+                7
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                6,
+                7
+              ],
+              "returned_ids": [
+                6,
+                7
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 90
+          },
+          "uniform_summary": {
+            "claims_matched": 0,
+            "claims_expected": 1,
+            "claims_returned": 11,
+            "missing_claims": [
+              "Berlin booking details include check-in, breakfast and train directions. [sources:6,7]"
+            ],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 12,
+              "expected_ids": [
+                6,
+                7
+              ],
+              "returned_ids": [
+                6,
+                7,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 2,
+              "expected": 2,
+              "returned": 2,
+              "expected_ids": [
+                6,
+                7
+              ],
+              "returned_ids": [
+                6,
+                7
+              ]
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 246
+          }
+        },
+        {
+          "turn": 17,
+          "id": "workshop-details",
+          "question": "What is the original workshop agenda?",
+          "structured": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 1,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                17
+              ],
+              "returned_ids": [
+                17
+              ]
+            },
+            "evidence": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                17
+              ],
+              "returned_ids": [
+                17
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 67
+          },
+          "uniform_summary": {
+            "claims_matched": 1,
+            "claims_expected": 1,
+            "claims_returned": 12,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 11,
+              "expected_ids": [
+                17
+              ],
+              "returned_ids": [
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 1,
+              "expected": 1,
+              "returned": 1,
+              "expected_ids": [
+                17
+              ],
+              "returned_ids": [
+                17
+              ]
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 243
+          }
+        },
+        {
+          "turn": 17,
+          "id": "tasks-separated",
+          "question": "Is transport still pending?",
+          "structured": {
+            "claims_matched": 4,
+            "claims_expected": 4,
+            "claims_returned": 4,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 3,
+              "expected": 3,
+              "returned": 3,
+              "expected_ids": [
+                3,
+                9,
+                14
+              ],
+              "returned_ids": [
+                3,
+                9,
+                14
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 65
+          },
+          "uniform_summary": {
+            "claims_matched": 4,
+            "claims_expected": 4,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 3,
+              "expected": 3,
+              "returned": 16,
+              "expected_ids": [
+                3,
+                9,
+                14
+              ],
+              "returned_ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 249
+          }
+        },
+        {
+          "turn": 17,
+          "id": "lodging-current",
+          "question": "What is the latest lodging state?",
+          "structured": {
+            "claims_matched": 6,
+            "claims_expected": 6,
+            "claims_returned": 6,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 5,
+              "expected": 5,
+              "returned": 5,
+              "expected_ids": [
+                2,
+                8,
+                15,
+                16,
+                19
+              ],
+              "returned_ids": [
+                2,
+                8,
+                15,
+                16,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 106
+          },
+          "uniform_summary": {
+            "claims_matched": 5,
+            "claims_expected": 6,
+            "claims_returned": 15,
+            "missing_claims": [
+              "Lisbon lodging, observation 1: Waiting for accommodation confirmation. [sources:2]"
+            ],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": false,
+            "sources": {
+              "matched": 4,
+              "expected": 5,
+              "returned": 16,
+              "expected_ids": [
+                2,
+                8,
+                15,
+                16,
+                19
+              ],
+              "returned_ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 249
+          }
+        },
+        {
+          "turn": 17,
+          "id": "absent-rental",
+          "question": "Did we store a rental car reservation?",
+          "structured": {
+            "claims_matched": 0,
+            "claims_expected": 0,
+            "claims_returned": 0,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": true,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": true,
+            "context_tokens": 0
+          },
+          "uniform_summary": {
+            "claims_matched": 0,
+            "claims_expected": 0,
+            "claims_returned": 15,
+            "missing_claims": [],
+            "forbidden_found": [],
+            "empty_pass": false,
+            "ordered_pass": true,
+            "sources": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 16,
+              "expected_ids": [],
+              "returned_ids": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            "evidence": {
+              "matched": 0,
+              "expected": 0,
+              "returned": 0,
+              "expected_ids": [],
+              "returned_ids": []
+            },
+            "exact_evidence": true,
+            "pass": false,
+            "context_tokens": 249
+          }
+        }
+      ]
+    }
+  ],
+  "configuration": {
+    "tokenizer": "o200k_base",
+    "tiktoken_version": "0.14.0",
+    "summary_tokens": 256,
+    "context_tokens": 256,
+    "repeats": 5,
+    "executable": "memory-cli",
+    "build_directory": "release",
+    "executable_sha256": "6a3e25aebfa6255f48123d51eff99dd9e73985be8ec3e7c1634eba09a536bee3",
+    "fixtures_sha256": {
+      "project-rollout.json": "be94d538799b89e7eccc100a77c48319fa0b96e2151e691a549ec81882104cda",
+      "travel-coordination.json": "88f0cbaab5e4dbe5ac4a925b0470cacbba4debde5651b42e6f664ec03ae53445"
+    },
+    "platform": "Darwin arm64",
+    "python": "3.11.14",
+    "mode": "scripted annotations; no model API calls"
+  }
+}

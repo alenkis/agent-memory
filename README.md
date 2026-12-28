@@ -4,7 +4,7 @@ A small, framework-agnostic Rust memory engine with formal verification in Lean 
 
 ## Current implementation
 
-Milestone 6 exposes the verified memory and inference operations through the native Rust API, a versioned JSON CLI, and an asynchronous Python client with optional Pydantic AI integration. The native API uses an owned validated snapshot. The core has no persistence, serialization or LLM dependencies. The `crates/memory-cli` adapter owns JSON decoding, encoding and structured errors.
+The verified memory and inference operations are exposed through the native Rust API, a versioned JSON CLI, and an asynchronous Python client with optional Pydantic AI integration. Milestone 7 adds reproducible conversation replay and comparative evaluation. The native API uses an owned validated snapshot. The core has no persistence, serialization or LLM dependencies. The `crates/memory-cli` adapter owns JSON decoding, encoding and structured errors.
 
 | Operation | Interface |
 | --- | --- |
@@ -93,7 +93,7 @@ The Python package uses Pydantic v2 for the protocol models and invokes the Rust
 cargo build -p memory-cli --locked
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[ai]'
+python -m pip install -e '.[ai,eval]'
 python -m unittest discover -s python/tests -v
 python examples/pydantic_agent/demo.py target/debug/memory-cli
 ```
@@ -165,6 +165,18 @@ result = await agent.run(
 For background extraction, implement the `Extractor` protocol or use `PydanticAIExtractor(model, instructions=...)`. Pass caller-authorized messages to `retain(memory, extractor, messages)`. It filters blank messages, bounds the recent input window by message count and characters, and validates a typed `RememberProposal` or `IgnoreProposal`. Customize extraction instructions with the application's stable symbol and event identifiers. References outside that window are rejected, and the client resolves source metadata through its trusted adapter. Manual proposals can use `apply_proposal` directly. The application remains responsible for semantic correctness, source-order assignment, permissions, history retention and database persistence.
 
 The [end-to-end Pydantic AI example](examples/pydantic_agent/demo.py) runs a deterministic local function model through the actual agent tools and Rust CLI. It demonstrates writes, ignored interactions, restored snapshots, corrections, chronological event updates, exact record evidence, invalid proposal rejection, and a checked inference that becomes invalid after deleting a supporting premise. It requires no model API credentials.
+
+## Conversation replay and benchmarks
+
+The [evaluation harness](benchmarks/README.md) replays two annotated conversations with 40 original messages, 33 turns, six retention checkpoints and 27 retrieval questions. It compares the actual asynchronous Rust-backed client against a persistent uniform text summary with an explicit token quota. The comparison uses scripted extraction and query planning so that retention, chronological state, provenance, retrieval relevance and local latency can be evaluated independently.
+
+```sh
+cargo build -p memory-cli --release --locked
+python -m pip install -e '.[eval]'
+python -m benchmarks.replay --repeats 5 --output /tmp/agent-memory-report.json
+```
+
+With a shared 256-token retrieval-context cap and 256-token uniform-summary quota, the [reference run](benchmarks/reference-results.json) passed all six structured-memory checkpoints and all 27 structured retrieval questions. Both approaches recovered all seven requested original records. Structured retrieval used 1,546 memory-context tokens versus 5,518 for the uniform summary, while the summary required less local time and persisted fewer bytes. The full report and benchmark documentation describe the token accounting, latency distribution and summary-budget sensitivity. These measurements use a pinned tokenizer and local scripted proposals, with no live model API calls.
 
 ## Verification
 

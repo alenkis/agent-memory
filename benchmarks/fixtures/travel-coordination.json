@@ -1,0 +1,1281 @@
+{
+  "name": "travel-coordination",
+  "scope": 30,
+  "turns": [
+    {
+      "messages": [
+        {
+          "id": 1,
+          "role": "user",
+          "text": "I’m Noah. I normally eat vegetarian lunches and need receipts in USD for my company."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Noah",
+          "predicate": "prefers",
+          "value": "vegetarian lunches",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "kind": "profile",
+          "subject": "Noah",
+          "predicate": "requests receipts in",
+          "value": "USD",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Noah prefers vegetarian lunches.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Noah requests receipts in USD.",
+            "sources": [
+              1
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 2,
+          "role": "user",
+          "text": "Open task for our Lisbon trip: still waiting for accommodation confirmation."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon lodging",
+          "topic": "travel",
+          "observation": 1,
+          "order": "2",
+          "status": "open",
+          "description": "Waiting for accommodation confirmation.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon lodging is open.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+            "sources": [
+              2
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 3,
+          "role": "user",
+          "text": "Separate task for Lisbon: choose the airport transfer. Don’t mix it up with the lodging booking."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon transport",
+          "topic": "travel",
+          "observation": 1,
+          "order": "3",
+          "status": "open",
+          "description": "Choose the airport transfer.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon transport is open.",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 1: Choose the airport transfer.",
+            "sources": [
+              3
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 4,
+          "role": "user",
+          "text": "Lisbon booking note: May 8–12, check-in after 15:30, fictional guesthouse Casa Azul (reservation LSB-482). From Praça do Comércio take tram 28 to Graça. No breakfast included."
+        },
+        {
+          "id": 5,
+          "role": "assistant",
+          "text": "Recorded the dates, 15:30 check-in, tram 28 route and no-breakfast detail."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Lisbon booking details",
+          "gist": "Lisbon booking details include dates, check-in and tram directions.",
+          "keywords": [
+            "lodging",
+            "Lisbon"
+          ],
+          "sources": [
+            4,
+            5
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon booking details include dates, check-in and tram directions.",
+            "sources": [
+              4,
+              5
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "early-lisbon",
+          "question": "Recover the precise Lisbon booking instructions.",
+          "selector": {
+            "kind": "record",
+            "name": "Lisbon booking details"
+          },
+          "required": [
+            {
+              "text": "Lisbon booking details include dates, check-in and tram directions.",
+              "sources": [
+                4,
+                5
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Lisbon booking details",
+          "evidence_hint": "Lisbon booking details",
+          "expected_evidence": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 6,
+          "role": "user",
+          "text": "Unrelated Berlin trip: June 2–5, check-in 14:00, fictional Hotel Linden (BER-619), breakfast 07:00–10:00. Take S9 then U2; no airport shuttle."
+        },
+        {
+          "id": 7,
+          "role": "assistant",
+          "text": "I’ll keep Berlin booking information separate from the Lisbon record."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Berlin booking details",
+          "gist": "Berlin booking details include check-in, breakfast and train directions.",
+          "keywords": [
+            "lodging",
+            "Berlin"
+          ],
+          "sources": [
+            6,
+            7
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Berlin booking details include check-in, breakfast and train directions.",
+            "sources": [
+              6,
+              7
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 8,
+          "role": "user",
+          "text": "Lisbon hotel confirmation arrived just now. Lodging task can be resolved."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon lodging",
+          "topic": "travel",
+          "observation": 2,
+          "order": "6",
+          "status": "resolved",
+          "description": "Hotel confirmation received.",
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon lodging is resolved.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 2: Hotel confirmation received.",
+            "sources": [
+              8
+            ]
+          }
+        ],
+        "drop": [
+          "Lisbon lodging is open."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 9,
+          "role": "user",
+          "text": "For transport we're considering the metro, although no final decision yet."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon transport",
+          "topic": "travel",
+          "observation": 2,
+          "order": "7",
+          "status": "unspecified",
+          "description": "Metro is being considered.",
+          "sources": [
+            9
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon transport, observation 2: Metro is being considered.",
+            "sources": [
+              9
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 10,
+          "role": "user",
+          "text": "Sounds good."
+        }
+      ],
+      "changes": [],
+      "summary": {
+        "append": [],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "distinct-bookings",
+          "question": "Recall booking records about lodging.",
+          "selector": {
+            "kind": "record",
+            "keyword": "lodging",
+            "limit": 2
+          },
+          "required": [
+            {
+              "text": "Lisbon booking details include dates, check-in and tram directions.",
+              "sources": [
+                4,
+                5
+              ]
+            },
+            {
+              "text": "Berlin booking details include check-in, breakfast and train directions.",
+              "sources": [
+                6,
+                7
+              ]
+            }
+          ],
+          "forbidden": []
+        },
+        {
+          "id": "still-open",
+          "question": "Has the Lisbon transport task been resolved?",
+          "selector": {
+            "kind": "event",
+            "name": "Lisbon transport"
+          },
+          "required": [
+            {
+              "text": "Lisbon transport is open.",
+              "sources": [
+                3
+              ]
+            },
+            {
+              "text": "Lisbon transport, observation 1: Choose the airport transfer.",
+              "sources": [
+                3
+              ]
+            },
+            {
+              "text": "Lisbon transport, observation 2: Metro is being considered.",
+              "sources": [
+                9
+              ]
+            }
+          ],
+          "forbidden": [
+            "Lisbon transport is resolved."
+          ]
+        }
+      ],
+      "checkpoint": {
+        "entry_count": 6,
+        "required": [
+          {
+            "text": "Noah prefers vegetarian lunches.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Noah requests receipts in USD.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Lisbon lodging is resolved.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 2: Hotel confirmation received.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Lisbon transport is open.",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 1: Choose the airport transfer.",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 2: Metro is being considered.",
+            "sources": [
+              9
+            ]
+          },
+          {
+            "text": "Lisbon booking details include dates, check-in and tram directions.",
+            "sources": [
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Berlin booking details include check-in, breakfast and train directions.",
+            "sources": [
+              6,
+              7
+            ]
+          }
+        ],
+        "forbidden": [
+          "Lisbon lodging is open."
+        ]
+      }
+    },
+    {
+      "messages": [
+        {
+          "id": 11,
+          "role": "user",
+          "text": "Diet correction: I eat fish now, so pescatarian lunches are my lasting preference."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Noah",
+          "predicate": "prefers",
+          "value": "pescatarian lunches",
+          "sources": [
+            11
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Noah prefers pescatarian lunches.",
+            "sources": [
+              11
+            ]
+          }
+        ],
+        "drop": [
+          "Noah prefers vegetarian lunches."
+        ]
+      },
+      "questions": [
+        {
+          "id": "diet-correction",
+          "question": "What meals should we plan for Noah now?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Noah",
+            "predicate": "prefers"
+          },
+          "required": [
+            {
+              "text": "Noah prefers pescatarian lunches.",
+              "sources": [
+                11
+              ]
+            }
+          ],
+          "forbidden": [
+            "Noah prefers vegetarian lunches."
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 12,
+          "role": "user",
+          "text": "Packing checklist for both trips: Type C adapter, medication in original packaging, passport, two printed workshop tickets, spare USB-C cable, and a 500 mL empty water bottle."
+        },
+        {
+          "id": 13,
+          "role": "assistant",
+          "text": "Confirmed the six packing items, especially original packaging and the two tickets."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Packing checklist",
+          "gist": "Packing checklist includes adapter, medication and documents.",
+          "keywords": [
+            "packing",
+            "travel"
+          ],
+          "sources": [
+            12,
+            13
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Packing checklist includes adapter, medication and documents.",
+            "sources": [
+              12,
+              13
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 14,
+          "role": "user",
+          "text": "Decision made: reserved the airport shuttle in Lisbon. Transport task is resolved."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon transport",
+          "topic": "travel",
+          "observation": 3,
+          "order": "11",
+          "status": "resolved",
+          "description": "Reserved the airport shuttle.",
+          "sources": [
+            14
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon transport is resolved.",
+            "sources": [
+              14
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 3: Reserved the airport shuttle.",
+            "sources": [
+              14
+            ]
+          }
+        ],
+        "drop": [
+          "Lisbon transport is open."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 15,
+          "role": "user",
+          "text": "Bad news: Lisbon hotel cancelled. Reopen lodging; the shuttle is still booked."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon lodging",
+          "topic": "travel",
+          "observation": 3,
+          "order": "12",
+          "status": "open",
+          "description": "Hotel cancelled; find a replacement.",
+          "sources": [
+            15
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon lodging is open.",
+            "sources": [
+              15
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
+            "sources": [
+              15
+            ]
+          }
+        ],
+        "drop": [
+          "Lisbon lodging is resolved."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 16,
+          "role": "user",
+          "text": "Found an older message from May 1: the first hotel expected to confirm Friday. That predates the confirmation, cancellation and reopened task."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon lodging",
+          "topic": "travel",
+          "observation": 4,
+          "order": "4",
+          "status": "open",
+          "description": "Earlier note: hotel expected to confirm Friday.",
+          "sources": [
+            16
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+            "sources": [
+              16
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "late-lodging",
+          "question": "What is the lodging timeline, including the delayed old note?",
+          "selector": {
+            "kind": "event",
+            "name": "Lisbon lodging"
+          },
+          "required": [
+            {
+              "text": "Lisbon lodging is open.",
+              "sources": [
+                15
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+              "sources": [
+                16
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 2: Hotel confirmation received.",
+              "sources": [
+                8
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
+              "sources": [
+                15
+              ]
+            }
+          ],
+          "forbidden": [
+            "Lisbon lodging is resolved."
+          ],
+          "ordered": [
+            "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+            "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+            "Lisbon lodging, observation 2: Hotel confirmation received.",
+            "Lisbon lodging, observation 3: Hotel cancelled; find a replacement."
+          ]
+        }
+      ],
+      "checkpoint": {
+        "entry_count": 7,
+        "required": [
+          {
+            "text": "Noah prefers pescatarian lunches.",
+            "sources": [
+              11
+            ]
+          },
+          {
+            "text": "Noah requests receipts in USD.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Lisbon lodging is open.",
+            "sources": [
+              15
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+            "sources": [
+              16
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 2: Hotel confirmation received.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
+            "sources": [
+              15
+            ]
+          },
+          {
+            "text": "Lisbon transport is resolved.",
+            "sources": [
+              14
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 1: Choose the airport transfer.",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 2: Metro is being considered.",
+            "sources": [
+              9
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 3: Reserved the airport shuttle.",
+            "sources": [
+              14
+            ]
+          },
+          {
+            "text": "Lisbon booking details include dates, check-in and tram directions.",
+            "sources": [
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Berlin booking details include check-in, breakfast and train directions.",
+            "sources": [
+              6,
+              7
+            ]
+          },
+          {
+            "text": "Packing checklist includes adapter, medication and documents.",
+            "sources": [
+              12,
+              13
+            ]
+          }
+        ],
+        "forbidden": [
+          "Noah prefers vegetarian lunches.",
+          "Lisbon lodging is resolved.",
+          "Lisbon transport is open."
+        ]
+      }
+    },
+    {
+      "messages": [
+        {
+          "id": 17,
+          "role": "user",
+          "text": "Workshop agenda: room B-204, 08:45 accessible entry, demo exactly 11:20–11:37, Q&A 11:37–11:50. Bring HDMI adapter; live captions required."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Workshop agenda",
+          "gist": "Workshop agenda includes room, demo timing and accessibility notes.",
+          "keywords": [
+            "workshop"
+          ],
+          "sources": [
+            17
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Workshop agenda includes room, demo timing and accessibility notes.",
+            "sources": [
+              17
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 18,
+          "role": "user",
+          "text": "Finance changed its reporting policy. Please request all receipts in EUR instead of USD."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Noah",
+          "predicate": "requests receipts in",
+          "value": "EUR",
+          "sources": [
+            18
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Noah requests receipts in EUR.",
+            "sources": [
+              18
+            ]
+          }
+        ],
+        "drop": [
+          "Noah requests receipts in USD."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 19,
+          "role": "user",
+          "text": "Replacement Lisbon hotel is confirmed and payment settled. Close the lodging task again."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Lisbon lodging",
+          "topic": "travel",
+          "observation": 5,
+          "order": "16",
+          "status": "resolved",
+          "description": "Replacement hotel is confirmed.",
+          "sources": [
+            19
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Lisbon lodging is resolved.",
+            "sources": [
+              19
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 5: Replacement hotel is confirmed.",
+            "sources": [
+              19
+            ]
+          }
+        ],
+        "drop": [
+          "Lisbon lodging is open."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 20,
+          "role": "user",
+          "text": "Can you remind me of the Lisbon and Berlin details, workshop timing, diet and receipts? Did we ever discuss a rental car reservation?"
+        }
+      ],
+      "changes": [],
+      "summary": {
+        "append": [],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "durable-diet",
+          "question": "What lunches should Noah get?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Noah",
+            "predicate": "prefers"
+          },
+          "required": [
+            {
+              "text": "Noah prefers pescatarian lunches.",
+              "sources": [
+                11
+              ]
+            }
+          ],
+          "forbidden": [
+            "Noah prefers vegetarian lunches."
+          ]
+        },
+        {
+          "id": "receipt-change",
+          "question": "Which currency should receipts use?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Noah",
+            "predicate": "requests receipts in"
+          },
+          "required": [
+            {
+              "text": "Noah requests receipts in EUR.",
+              "sources": [
+                18
+              ]
+            }
+          ],
+          "forbidden": [
+            "Noah requests receipts in USD."
+          ]
+        },
+        {
+          "id": "lisbon-details",
+          "question": "What were the original Lisbon hotel instructions, with exact dates and tram?",
+          "selector": {
+            "kind": "record",
+            "name": "Lisbon booking details"
+          },
+          "required": [
+            {
+              "text": "Lisbon booking details include dates, check-in and tram directions.",
+              "sources": [
+                4,
+                5
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Lisbon booking details",
+          "evidence_hint": "Lisbon booking details",
+          "expected_evidence": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "berlin-details",
+          "question": "What were the Berlin hotel instructions?",
+          "selector": {
+            "kind": "record",
+            "name": "Berlin booking details"
+          },
+          "required": [
+            {
+              "text": "Berlin booking details include check-in, breakfast and train directions.",
+              "sources": [
+                6,
+                7
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Berlin booking details",
+          "evidence_hint": "Berlin booking details",
+          "expected_evidence": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "workshop-details",
+          "question": "What is the original workshop agenda?",
+          "selector": {
+            "kind": "record",
+            "keyword": "workshop"
+          },
+          "required": [
+            {
+              "text": "Workshop agenda includes room, demo timing and accessibility notes.",
+              "sources": [
+                17
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Workshop agenda",
+          "evidence_hint": "workshop agenda",
+          "expected_evidence": [
+            17
+          ]
+        },
+        {
+          "id": "tasks-separated",
+          "question": "Is transport still pending?",
+          "selector": {
+            "kind": "event",
+            "name": "Lisbon transport"
+          },
+          "required": [
+            {
+              "text": "Lisbon transport is resolved.",
+              "sources": [
+                14
+              ]
+            },
+            {
+              "text": "Lisbon transport, observation 1: Choose the airport transfer.",
+              "sources": [
+                3
+              ]
+            },
+            {
+              "text": "Lisbon transport, observation 2: Metro is being considered.",
+              "sources": [
+                9
+              ]
+            },
+            {
+              "text": "Lisbon transport, observation 3: Reserved the airport shuttle.",
+              "sources": [
+                14
+              ]
+            }
+          ],
+          "forbidden": [
+            "Lisbon transport is open."
+          ]
+        },
+        {
+          "id": "lodging-current",
+          "question": "What is the latest lodging state?",
+          "selector": {
+            "kind": "event",
+            "name": "Lisbon lodging"
+          },
+          "required": [
+            {
+              "text": "Lisbon lodging is resolved.",
+              "sources": [
+                19
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+              "sources": [
+                16
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 2: Hotel confirmation received.",
+              "sources": [
+                8
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
+              "sources": [
+                15
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 5: Replacement hotel is confirmed.",
+              "sources": [
+                19
+              ]
+            }
+          ],
+          "forbidden": [
+            "Lisbon lodging is open."
+          ],
+          "ordered": [
+            "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+            "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+            "Lisbon lodging, observation 2: Hotel confirmation received.",
+            "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
+            "Lisbon lodging, observation 5: Replacement hotel is confirmed."
+          ]
+        },
+        {
+          "id": "absent-rental",
+          "question": "Did we store a rental car reservation?",
+          "selector": {
+            "kind": "record",
+            "name": "Rental car reservation"
+          },
+          "required": [],
+          "forbidden": [],
+          "empty": true
+        }
+      ],
+      "checkpoint": {
+        "entry_count": 8,
+        "required": [
+          {
+            "text": "Noah prefers pescatarian lunches.",
+            "sources": [
+              11
+            ]
+          },
+          {
+            "text": "Noah requests receipts in EUR.",
+            "sources": [
+              18
+            ]
+          },
+          {
+            "text": "Lisbon lodging is resolved.",
+            "sources": [
+              19
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 1: Waiting for accommodation confirmation.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
+            "sources": [
+              16
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 2: Hotel confirmation received.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
+            "sources": [
+              15
+            ]
+          },
+          {
+            "text": "Lisbon lodging, observation 5: Replacement hotel is confirmed.",
+            "sources": [
+              19
+            ]
+          },
+          {
+            "text": "Lisbon transport is resolved.",
+            "sources": [
+              14
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 1: Choose the airport transfer.",
+            "sources": [
+              3
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 2: Metro is being considered.",
+            "sources": [
+              9
+            ]
+          },
+          {
+            "text": "Lisbon transport, observation 3: Reserved the airport shuttle.",
+            "sources": [
+              14
+            ]
+          },
+          {
+            "text": "Lisbon booking details include dates, check-in and tram directions.",
+            "sources": [
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Berlin booking details include check-in, breakfast and train directions.",
+            "sources": [
+              6,
+              7
+            ]
+          },
+          {
+            "text": "Packing checklist includes adapter, medication and documents.",
+            "sources": [
+              12,
+              13
+            ]
+          },
+          {
+            "text": "Workshop agenda includes room, demo timing and accessibility notes.",
+            "sources": [
+              17
+            ]
+          }
+        ],
+        "forbidden": [
+          "Noah prefers vegetarian lunches.",
+          "Noah requests receipts in USD.",
+          "Lisbon lodging is open.",
+          "Lisbon transport is open."
+        ]
+      }
+    }
+  ]
+}

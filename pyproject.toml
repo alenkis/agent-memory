@@ -11,6 +11,7 @@ dependencies = ["pydantic>=2.10,<3"]
 
 [project.optional-dependencies]
 ai = ["pydantic-ai-slim>=2.84,<3"]
+eval = ["tiktoken==0.14.0"]
 
 [tool.setuptools.packages.find]
 where = ["python"]

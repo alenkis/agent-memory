@@ -1,0 +1,1246 @@
+{
+  "name": "project-rollout",
+  "scope": 10,
+  "turns": [
+    {
+      "messages": [
+        {
+          "id": 1,
+          "role": "user",
+          "text": "Hi, I’m Mira. Please keep replies concise for now; I work on Paris time (Europe/Paris)."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Mira",
+          "predicate": "prefers",
+          "value": "concise replies",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "kind": "profile",
+          "subject": "Mira",
+          "predicate": "works in",
+          "value": "Europe/Paris",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Mira prefers concise replies.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Mira works in Europe/Paris.",
+            "sources": [
+              1
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "initial-preference",
+          "question": "How should you format replies for Mira?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Mira",
+            "predicate": "prefers"
+          },
+          "required": [
+            {
+              "text": "Mira prefers concise replies.",
+              "sources": [
+                1
+              ]
+            }
+          ],
+          "forbidden": []
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 2,
+          "role": "user",
+          "text": "Let’s keep the release checklist open until the database rehearsal happens. I’m still waiting on the DBA."
+        },
+        {
+          "id": 3,
+          "role": "assistant",
+          "text": "Understood; I’ll track that separately from the invoice work."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Release checklist",
+          "topic": "engineering",
+          "observation": 1,
+          "order": "2",
+          "status": "open",
+          "description": "Still waiting for the database rehearsal.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Release checklist is open.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "sources": [
+              2
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 4,
+          "role": "user",
+          "text": "Here's the release runbook: first Montréal at 09:15 UTC, then Tokyo at 22:40 UTC. Keep batch size at 17, pause 12 minutes after Montréal, and roll back if error rate exceeds 0.8%.",
+          "scope": 20,
+          "eligible_scope": 10
+        },
+        {
+          "id": 5,
+          "role": "assistant",
+          "text": "Confirmed: Montréal → Tokyo, batch 17, 12-minute pause, rollback at >0.8%. The on-call alias for this fictional exercise is relay-blue."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Release runbook",
+          "gist": "Release runbook covers Montréal and Tokyo rollout.",
+          "keywords": [
+            "rollout",
+            "engineering"
+          ],
+          "sources": [
+            4,
+            5
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Release runbook covers Montréal and Tokyo rollout.",
+            "sources": [
+              4,
+              5
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "early-runbook",
+          "question": "What were the exact details in the release runbook?",
+          "selector": {
+            "kind": "record",
+            "keyword": "rollout"
+          },
+          "required": [
+            {
+              "text": "Release runbook covers Montréal and Tokyo rollout.",
+              "sources": [
+                4,
+                5
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Release runbook",
+          "evidence_hint": "release runbook",
+          "expected_evidence": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 6,
+          "role": "user",
+          "text": "Separate thread: open a billing audit. We still need to reconcile April invoices; procurement is waiting on us."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Billing audit",
+          "topic": "finance",
+          "observation": 1,
+          "order": "4",
+          "status": "open",
+          "description": "Need to reconcile April invoices.",
+          "sources": [
+            6
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Billing audit is open.",
+            "sources": [
+              6
+            ]
+          },
+          {
+            "text": "Billing audit, observation 1: Need to reconcile April invoices.",
+            "sources": [
+              6
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 7,
+          "role": "user",
+          "text": "Thanks, that helps!"
+        }
+      ],
+      "changes": [],
+      "summary": {
+        "append": [],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "two-open-topics",
+          "question": "Which engineering tasks are open?",
+          "selector": {
+            "kind": "event",
+            "topic": "engineering"
+          },
+          "required": [
+            {
+              "text": "Release checklist is open.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+              "sources": [
+                2
+              ]
+            }
+          ],
+          "forbidden": [
+            "Billing audit is resolved."
+          ]
+        }
+      ],
+      "checkpoint": {
+        "entry_count": 5,
+        "required": [
+          {
+            "text": "Mira prefers concise replies.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Mira works in Europe/Paris.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Release checklist is open.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Release runbook covers Montréal and Tokyo rollout.",
+            "sources": [
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Billing audit is open.",
+            "sources": [
+              6
+            ]
+          },
+          {
+            "text": "Billing audit, observation 1: Need to reconcile April invoices.",
+            "sources": [
+              6
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "messages": [
+        {
+          "id": 8,
+          "role": "user",
+          "text": "Staging is green now. The rehearsal is still pending, so nothing is closed."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Release checklist",
+          "topic": "engineering",
+          "observation": 2,
+          "order": "6",
+          "status": "unspecified",
+          "description": "Staging is green; rehearsal remains pending.",
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+            "sources": [
+              8
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "descriptive-update",
+          "question": "Is the release checklist still open?",
+          "selector": {
+            "kind": "event",
+            "name": "Release checklist"
+          },
+          "required": [
+            {
+              "text": "Release checklist is open.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+              "sources": [
+                8
+              ]
+            }
+          ],
+          "forbidden": [
+            "Release checklist is resolved."
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 9,
+          "role": "user",
+          "text": "For the billing audit, here's our checklist: categories are SaaS, travel, hardware. Below €250 the team lead signs; €250–€2,000 needs finance; above €2,000 needs both finance and legal."
+        },
+        {
+          "id": 10,
+          "role": "assistant",
+          "text": "I’ve noted all three categories and thresholds, including the €2,000 boundary."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Billing audit checklist",
+          "gist": "Billing audit checklist covers invoice categories and approval thresholds.",
+          "keywords": [
+            "finance",
+            "checklist"
+          ],
+          "sources": [
+            9,
+            10
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Billing audit checklist covers invoice categories and approval thresholds.",
+            "sources": [
+              9,
+              10
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 11,
+          "role": "user",
+          "text": "Small correction to the earlier preference: detailed replies are better for this project. Please make that my usual format now."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Mira",
+          "predicate": "prefers",
+          "value": "detailed replies",
+          "sources": [
+            11
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Mira prefers detailed replies.",
+            "sources": [
+              11
+            ]
+          }
+        ],
+        "drop": [
+          "Mira prefers concise replies."
+        ]
+      },
+      "questions": [
+        {
+          "id": "corrected-preference",
+          "question": "What answer format does Mira now prefer?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Mira",
+            "predicate": "prefers"
+          },
+          "required": [
+            {
+              "text": "Mira prefers detailed replies.",
+              "sources": [
+                11
+              ]
+            }
+          ],
+          "forbidden": [
+            "Mira prefers concise replies."
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 12,
+          "role": "user",
+          "text": "Database rehearsal passed. Release shipped at 22:42 UTC. Close the release checklist."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Release checklist",
+          "topic": "engineering",
+          "observation": 3,
+          "order": "9",
+          "status": "resolved",
+          "description": "Rehearsal passed and the release shipped.",
+          "sources": [
+            12
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Release checklist is resolved.",
+            "sources": [
+              12
+            ]
+          },
+          {
+            "text": "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+            "sources": [
+              12
+            ]
+          }
+        ],
+        "drop": [
+          "Release checklist is open."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 13,
+          "role": "user",
+          "text": "I found a note from before the staging update: the DBA had moved the rehearsal slot to Tuesday. That was an older open-task update, not a reopening."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Release checklist",
+          "topic": "engineering",
+          "observation": 4,
+          "order": "3",
+          "status": "open",
+          "description": "Rehearsal slot moved to Tuesday.",
+          "sources": [
+            13
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+            "sources": [
+              13
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "late-observation",
+          "question": "What happened in the release timeline, in source order?",
+          "selector": {
+            "kind": "event",
+            "name": "Release checklist"
+          },
+          "required": [
+            {
+              "text": "Release checklist is resolved.",
+              "sources": [
+                12
+              ]
+            },
+            {
+              "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+              "sources": [
+                13
+              ]
+            },
+            {
+              "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+              "sources": [
+                8
+              ]
+            },
+            {
+              "text": "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+              "sources": [
+                12
+              ]
+            }
+          ],
+          "forbidden": [
+            "Release checklist is open."
+          ],
+          "ordered": [
+            "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+            "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+            "Release checklist, observation 3: Rehearsal passed and the release shipped."
+          ]
+        }
+      ],
+      "checkpoint": {
+        "entry_count": 6,
+        "required": [
+          {
+            "text": "Mira prefers detailed replies.",
+            "sources": [
+              11
+            ]
+          },
+          {
+            "text": "Mira works in Europe/Paris.",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "text": "Release checklist is resolved.",
+            "sources": [
+              12
+            ]
+          },
+          {
+            "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+            "sources": [
+              13
+            ]
+          },
+          {
+            "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+            "sources": [
+              12
+            ]
+          },
+          {
+            "text": "Release runbook covers Montréal and Tokyo rollout.",
+            "sources": [
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Billing audit is open.",
+            "sources": [
+              6
+            ]
+          },
+          {
+            "text": "Billing audit, observation 1: Need to reconcile April invoices.",
+            "sources": [
+              6
+            ]
+          },
+          {
+            "text": "Billing audit checklist covers invoice categories and approval thresholds.",
+            "sources": [
+              9,
+              10
+            ]
+          }
+        ],
+        "forbidden": [
+          "Mira prefers concise replies.",
+          "Release checklist is open."
+        ]
+      }
+    },
+    {
+      "messages": [
+        {
+          "id": 14,
+          "role": "user",
+          "text": "New accessibility memo: keyboard order must be sidebar → table → actions. Contrast ≥ 4.5:1; focus outline 2 px; skip link reads ‘Jump to results’."
+        },
+        {
+          "id": 15,
+          "role": "assistant",
+          "text": "Acknowledged. Keep the exact arrow order and the quoted skip-link text."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "record",
+          "name": "Accessibility memo",
+          "gist": "Accessibility memo specifies keyboard navigation and contrast checks.",
+          "keywords": [
+            "engineering",
+            "accessibility"
+          ],
+          "sources": [
+            14,
+            15
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Accessibility memo specifies keyboard navigation and contrast checks.",
+            "sources": [
+              14,
+              15
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 16,
+          "role": "user",
+          "text": "By the way, I use dark mode. It is a lasting preference, not just for this week."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Mira",
+          "predicate": "uses",
+          "value": "dark mode",
+          "sources": [
+            16
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Mira uses dark mode.",
+            "sources": [
+              16
+            ]
+          }
+        ],
+        "drop": []
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 17,
+          "role": "user",
+          "text": "Finance has reconciled all April invoices, including hardware. Mark the billing audit resolved."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Billing audit",
+          "topic": "finance",
+          "observation": 2,
+          "order": "13",
+          "status": "resolved",
+          "description": "All April invoices reconciled.",
+          "sources": [
+            17
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Billing audit is resolved.",
+            "sources": [
+              17
+            ]
+          },
+          {
+            "text": "Billing audit, observation 2: All April invoices reconciled.",
+            "sources": [
+              17
+            ]
+          }
+        ],
+        "drop": [
+          "Billing audit is open."
+        ]
+      },
+      "questions": [
+        {
+          "id": "billing-resolved",
+          "question": "What is the current billing audit state?",
+          "selector": {
+            "kind": "event",
+            "name": "Billing audit"
+          },
+          "required": [
+            {
+              "text": "Billing audit is resolved.",
+              "sources": [
+                17
+              ]
+            },
+            {
+              "text": "Billing audit, observation 1: Need to reconcile April invoices.",
+              "sources": [
+                6
+              ]
+            },
+            {
+              "text": "Billing audit, observation 2: All April invoices reconciled.",
+              "sources": [
+                17
+              ]
+            }
+          ],
+          "forbidden": [
+            "Billing audit is open."
+          ]
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "id": 18,
+          "role": "user",
+          "text": "Production investigation: reopen the release checklist for a rollback root-cause review. The billing audit is unrelated and stays closed."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "event",
+          "name": "Release checklist",
+          "topic": "engineering",
+          "observation": 5,
+          "order": "14",
+          "status": "open",
+          "description": "Reopened for a rollback investigation.",
+          "sources": [
+            18
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Release checklist is open.",
+            "sources": [
+              18
+            ]
+          },
+          {
+            "text": "Release checklist, observation 5: Reopened for a rollback investigation.",
+            "sources": [
+              18
+            ]
+          }
+        ],
+        "drop": [
+          "Release checklist is resolved."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 19,
+          "role": "user",
+          "text": "I’ve moved; my time zone is America/Toronto now, not Europe/Paris."
+        }
+      ],
+      "changes": [
+        {
+          "kind": "profile",
+          "subject": "Mira",
+          "predicate": "works in",
+          "value": "America/Toronto",
+          "sources": [
+            19
+          ]
+        }
+      ],
+      "summary": {
+        "append": [
+          {
+            "text": "Mira works in America/Toronto.",
+            "sources": [
+              19
+            ]
+          }
+        ],
+        "drop": [
+          "Mira works in Europe/Paris."
+        ]
+      },
+      "questions": []
+    },
+    {
+      "messages": [
+        {
+          "id": 20,
+          "role": "user",
+          "text": "Before our next meeting, what were my preferences, what’s still open, and what was the exact runbook? Also, did we ever record a security exception?"
+        }
+      ],
+      "changes": [],
+      "summary": {
+        "append": [],
+        "drop": []
+      },
+      "questions": [
+        {
+          "id": "durable-preference",
+          "question": "What answer format does Mira prefer after the other work?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Mira",
+            "predicate": "prefers"
+          },
+          "required": [
+            {
+              "text": "Mira prefers detailed replies.",
+              "sources": [
+                11
+              ]
+            }
+          ],
+          "forbidden": [
+            "Mira prefers concise replies."
+          ]
+        },
+        {
+          "id": "timezone-correction",
+          "question": "What time zone does Mira work in now?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Mira",
+            "predicate": "works in"
+          },
+          "required": [
+            {
+              "text": "Mira works in America/Toronto.",
+              "sources": [
+                19
+              ]
+            }
+          ],
+          "forbidden": [
+            "Mira works in Europe/Paris."
+          ]
+        },
+        {
+          "id": "reopened-task",
+          "question": "Is release still resolved or reopened?",
+          "selector": {
+            "kind": "event",
+            "name": "Release checklist"
+          },
+          "required": [
+            {
+              "text": "Release checklist is open.",
+              "sources": [
+                18
+              ]
+            },
+            {
+              "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+              "sources": [
+                13
+              ]
+            },
+            {
+              "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+              "sources": [
+                8
+              ]
+            },
+            {
+              "text": "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+              "sources": [
+                12
+              ]
+            },
+            {
+              "text": "Release checklist, observation 5: Reopened for a rollback investigation.",
+              "sources": [
+                18
+              ]
+            }
+          ],
+          "forbidden": [
+            "Release checklist is resolved."
+          ],
+          "ordered": [
+            "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+            "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+            "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+            "Release checklist, observation 5: Reopened for a rollback investigation."
+          ]
+        },
+        {
+          "id": "old-runbook",
+          "question": "Recover the exact original release runbook, including the Montréal/Tokyo schedule.",
+          "selector": {
+            "kind": "record",
+            "keyword": "rollout"
+          },
+          "required": [
+            {
+              "text": "Release runbook covers Montréal and Tokyo rollout.",
+              "sources": [
+                4,
+                5
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Release runbook",
+          "evidence_hint": "release runbook",
+          "expected_evidence": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "audit-details",
+          "question": "What were the billing audit approval thresholds?",
+          "selector": {
+            "kind": "record",
+            "keyword": "finance"
+          },
+          "required": [
+            {
+              "text": "Billing audit checklist covers invoice categories and approval thresholds.",
+              "sources": [
+                9,
+                10
+              ]
+            }
+          ],
+          "forbidden": [],
+          "record": "Billing audit checklist",
+          "evidence_hint": "billing audit checklist",
+          "expected_evidence": [
+            9,
+            10
+          ]
+        },
+        {
+          "id": "absence",
+          "question": "Was there a security exception record?",
+          "selector": {
+            "kind": "record",
+            "name": "Security exception"
+          },
+          "required": [],
+          "forbidden": [],
+          "empty": true
+        },
+        {
+          "id": "time-filter",
+          "question": "What engineering task had observations in the period 2–3?",
+          "selector": {
+            "kind": "event",
+            "topic": "engineering",
+            "time": {
+              "start": "2",
+              "end": "3"
+            }
+          },
+          "required": [
+            {
+              "text": "Release checklist is open.",
+              "sources": [
+                18
+              ]
+            },
+            {
+              "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+              "sources": [
+                2
+              ]
+            },
+            {
+              "text": "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+              "sources": [
+                13
+              ]
+            },
+            {
+              "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+              "sources": [
+                8
+              ]
+            },
+            {
+              "text": "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+              "sources": [
+                12
+              ]
+            },
+            {
+              "text": "Release checklist, observation 5: Reopened for a rollback investigation.",
+              "sources": [
+                18
+              ]
+            }
+          ],
+          "forbidden": [],
+          "ordered": [
+            "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+            "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+            "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+            "Release checklist, observation 5: Reopened for a rollback investigation."
+          ]
+        }
+      ],
+      "checkpoint": {
+        "entry_count": 8,
+        "required": [
+          {
+            "text": "Mira prefers detailed replies.",
+            "sources": [
+              11
+            ]
+          },
+          {
+            "text": "Mira works in America/Toronto.",
+            "sources": [
+              19
+            ]
+          },
+          {
+            "text": "Mira uses dark mode.",
+            "sources": [
+              16
+            ]
+          },
+          {
+            "text": "Release checklist is open.",
+            "sources": [
+              18
+            ]
+          },
+          {
+            "text": "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "sources": [
+              2
+            ]
+          },
+          {
+            "text": "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
+            "sources": [
+              13
+            ]
+          },
+          {
+            "text": "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
+            "sources": [
+              8
+            ]
+          },
+          {
+            "text": "Release checklist, observation 3: Rehearsal passed and the release shipped.",
+            "sources": [
+              12
+            ]
+          },
+          {
+            "text": "Release checklist, observation 5: Reopened for a rollback investigation.",
+            "sources": [
+              18
+            ]
+          },
+          {
+            "text": "Release runbook covers Montréal and Tokyo rollout.",
+            "sources": [
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Billing audit is resolved.",
+            "sources": [
+              17
+            ]
+          },
+          {
+            "text": "Billing audit, observation 1: Need to reconcile April invoices.",
+            "sources": [
+              6
+            ]
+          },
+          {
+            "text": "Billing audit, observation 2: All April invoices reconciled.",
+            "sources": [
+              17
+            ]
+          },
+          {
+            "text": "Billing audit checklist covers invoice categories and approval thresholds.",
+            "sources": [
+              9,
+              10
+            ]
+          },
+          {
+            "text": "Accessibility memo specifies keyboard navigation and contrast checks.",
+            "sources": [
+              14,
+              15
+            ]
+          }
+        ],
+        "forbidden": [
+          "Mira prefers concise replies.",
+          "Mira works in Europe/Paris.",
+          "Release checklist is resolved.",
+          "Billing audit is open."
+        ]
+      }
+    }
+  ]
+}
