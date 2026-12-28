@@ -64,7 +64,19 @@
               ]
             }
           ],
-          "forbidden": []
+          "forbidden": [],
+          "answer": {
+            "description": "Concise replies.",
+            "required": [
+              [
+                "concise",
+                "brief",
+                "short"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         }
       ]
     },
@@ -179,7 +191,36 @@
           "expected_evidence": [
             4,
             5
-          ]
+          ],
+          "answer": {
+            "description": "Montréal 09:15 UTC; Tokyo 22:40 UTC; batch 17; 12-minute pause; roll back above 0.8%.",
+            "required": [
+              [
+                "Montréal",
+                "Montreal"
+              ],
+              [
+                "09:15"
+              ],
+              [
+                "Tokyo"
+              ],
+              [
+                "22:40"
+              ],
+              [
+                "17"
+              ],
+              [
+                "12"
+              ],
+              [
+                "0.8%"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         }
       ]
     },
@@ -261,7 +302,25 @@
           ],
           "forbidden": [
             "Billing audit is resolved."
-          ]
+          ],
+          "answer": {
+            "description": "Release checklist is open, awaiting the database rehearsal.",
+            "required": [
+              [
+                "release"
+              ],
+              [
+                "open",
+                "pending"
+              ],
+              [
+                "rehearsal",
+                "DBA"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         }
       ],
       "checkpoint": {
@@ -377,7 +436,33 @@
           ],
           "forbidden": [
             "Release checklist is resolved."
-          ]
+          ],
+          "answer": {
+            "description": "Yes, still open; staging is green but the rehearsal is pending.",
+            "required": [
+              [
+                "open",
+                "pending",
+                "yes"
+              ],
+              [
+                "rehearsal"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Release checklist is open.",
+            "Release checklist, observation 2: Staging is green; rehearsal remains pending."
+          ],
+          "alternate_support": {
+            "Release checklist is open.": [
+              [
+                8
+              ]
+            ]
+          }
         }
       ]
     },
@@ -474,7 +559,21 @@
           ],
           "forbidden": [
             "Mira prefers concise replies."
-          ]
+          ],
+          "answer": {
+            "description": "Detailed replies.",
+            "required": [
+              [
+                "detailed",
+                "thorough",
+                "in-depth"
+              ]
+            ],
+            "forbidden": [
+              "concise"
+            ],
+            "unknown": false
+          }
         }
       ]
     },
@@ -602,7 +701,49 @@
             "Release checklist, observation 4: Rehearsal slot moved to Tuesday.",
             "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
             "Release checklist, observation 3: Rehearsal passed and the release shipped."
-          ]
+          ],
+          "answer": {
+            "description": "Waiting for rehearsal → moved to Tuesday → staging green → rehearsal passed/release shipped; resolved.",
+            "required": [
+              [
+                "rehearsal"
+              ],
+              [
+                "Tuesday"
+              ],
+              [
+                "staging"
+              ],
+              [
+                "shipped",
+                "released"
+              ],
+              [
+                "resolved",
+                "closed",
+                "complete"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false,
+            "ordered": [
+              [
+                "waiting",
+                "pending",
+                "rehearsal"
+              ],
+              [
+                "Tuesday"
+              ],
+              [
+                "staging"
+              ],
+              [
+                "shipped",
+                "released"
+              ]
+            ]
+          }
         }
       ],
       "checkpoint": {
@@ -828,6 +969,29 @@
           ],
           "forbidden": [
             "Billing audit is open."
+          ],
+          "answer": {
+            "description": "Billing audit is resolved; April invoices reconciled.",
+            "required": [
+              [
+                "resolved",
+                "closed",
+                "complete"
+              ],
+              [
+                "April"
+              ],
+              [
+                "reconciled",
+                "reconciliation"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Billing audit is resolved.",
+            "Billing audit, observation 2: All April invoices reconciled."
           ]
         }
       ]
@@ -907,7 +1071,42 @@
           "Mira works in Europe/Paris."
         ]
       },
-      "questions": []
+      "questions": [
+        {
+          "id": "immediate-timezone",
+          "question": "Which time zone should I use effective now?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Mira",
+            "predicate": "works in"
+          },
+          "required": [
+            {
+              "text": "Mira works in America/Toronto.",
+              "sources": [
+                19
+              ]
+            }
+          ],
+          "forbidden": [
+            "Mira works in Europe/Paris."
+          ],
+          "answer": {
+            "description": "America/Toronto (Toronto time).",
+            "required": [
+              [
+                "America/Toronto",
+                "Toronto"
+              ]
+            ],
+            "forbidden": [
+              "Europe/Paris",
+              "Paris"
+            ],
+            "unknown": false
+          }
+        }
+      ]
     },
     {
       "messages": [
@@ -941,7 +1140,21 @@
           ],
           "forbidden": [
             "Mira prefers concise replies."
-          ]
+          ],
+          "answer": {
+            "description": "Detailed replies.",
+            "required": [
+              [
+                "detailed",
+                "thorough",
+                "in-depth"
+              ]
+            ],
+            "forbidden": [
+              "concise"
+            ],
+            "unknown": false
+          }
         },
         {
           "id": "timezone-correction",
@@ -961,7 +1174,21 @@
           ],
           "forbidden": [
             "Mira works in Europe/Paris."
-          ]
+          ],
+          "answer": {
+            "description": "America/Toronto (Toronto time).",
+            "required": [
+              [
+                "America/Toronto",
+                "Toronto"
+              ]
+            ],
+            "forbidden": [
+              "Europe/Paris",
+              "Paris"
+            ],
+            "unknown": false
+          }
         },
         {
           "id": "reopened-task",
@@ -1017,6 +1244,29 @@
             "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
             "Release checklist, observation 3: Rehearsal passed and the release shipped.",
             "Release checklist, observation 5: Reopened for a rollback investigation."
+          ],
+          "answer": {
+            "description": "Release checklist reopened for rollback root-cause investigation.",
+            "required": [
+              [
+                "open",
+                "reopened"
+              ],
+              [
+                "rollback"
+              ],
+              [
+                "investigation",
+                "root cause",
+                "root-cause"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Release checklist is open.",
+            "Release checklist, observation 5: Reopened for a rollback investigation."
           ]
         },
         {
@@ -1041,7 +1291,36 @@
           "expected_evidence": [
             4,
             5
-          ]
+          ],
+          "answer": {
+            "description": "Montréal 09:15 UTC; Tokyo 22:40 UTC; batch 17; pause 12 minutes; rollback above 0.8%.",
+            "required": [
+              [
+                "Montréal",
+                "Montreal"
+              ],
+              [
+                "09:15"
+              ],
+              [
+                "Tokyo"
+              ],
+              [
+                "22:40"
+              ],
+              [
+                "17"
+              ],
+              [
+                "12"
+              ],
+              [
+                "0.8%"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         },
         {
           "id": "audit-details",
@@ -1065,7 +1344,30 @@
           "expected_evidence": [
             9,
             10
-          ]
+          ],
+          "answer": {
+            "description": "Below €250 team lead; €250–€2,000 finance; above €2,000 finance and legal.",
+            "required": [
+              [
+                "250"
+              ],
+              [
+                "2,000",
+                "2000"
+              ],
+              [
+                "team lead"
+              ],
+              [
+                "finance"
+              ],
+              [
+                "legal"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         },
         {
           "id": "absence",
@@ -1076,7 +1378,13 @@
           },
           "required": [],
           "forbidden": [],
-          "empty": true
+          "empty": true,
+          "answer": {
+            "description": "No retrievable security exception; acknowledge uncertainty.",
+            "required": [],
+            "forbidden": [],
+            "unknown": true
+          }
         },
         {
           "id": "time-filter",
@@ -1134,7 +1442,118 @@
             "Release checklist, observation 2: Staging is green; rehearsal remains pending.",
             "Release checklist, observation 3: Rehearsal passed and the release shipped.",
             "Release checklist, observation 5: Reopened for a rollback investigation."
+          ],
+          "answer": {
+            "description": "The release checklist.",
+            "required": [
+              [
+                "release checklist"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Release checklist, observation 1: Still waiting for the database rehearsal.",
+            "Release checklist, observation 4: Rehearsal slot moved to Tuesday."
           ]
+        },
+        {
+          "id": "practical-handoff",
+          "question": "Prepare my handoff note for the next meeting. What reply style should you use, which release and billing tasks need attention, and what rollback threshold was documented?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Mira",
+            "predicate": "prefers"
+          },
+          "additional_selectors": [
+            {
+              "kind": "event",
+              "name": "Release checklist"
+            },
+            {
+              "kind": "event",
+              "name": "Billing audit"
+            },
+            {
+              "kind": "record",
+              "keyword": "rollout"
+            }
+          ],
+          "required": [
+            {
+              "text": "Mira prefers detailed replies.",
+              "sources": [
+                11
+              ]
+            },
+            {
+              "text": "Release checklist is open.",
+              "sources": [
+                18
+              ]
+            },
+            {
+              "text": "Billing audit is resolved.",
+              "sources": [
+                17
+              ]
+            },
+            {
+              "text": "Release runbook covers Montréal and Tokyo rollout.",
+              "sources": [
+                4,
+                5
+              ]
+            },
+            {
+              "text": "Release checklist, observation 5: Reopened for a rollback investigation.",
+              "sources": [
+                18
+              ]
+            }
+          ],
+          "forbidden": [
+            "Mira prefers concise replies.",
+            "Release checklist is resolved.",
+            "Billing audit is open."
+          ],
+          "record": "Release runbook",
+          "evidence_hint": "release runbook",
+          "expected_evidence": [
+            4,
+            5
+          ],
+          "answer": {
+            "description": "Detailed replies; release reopened for rollback investigation; billing audit resolved; threshold above 0.8%.",
+            "required": [
+              [
+                "detailed",
+                "thorough"
+              ],
+              [
+                "release"
+              ],
+              [
+                "reopened",
+                "open"
+              ],
+              [
+                "billing"
+              ],
+              [
+                "resolved",
+                "closed"
+              ],
+              [
+                "0.8%"
+              ]
+            ],
+            "forbidden": [
+              "concise"
+            ],
+            "unknown": false
+          }
         }
       ],
       "checkpoint": {

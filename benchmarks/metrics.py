@@ -5,13 +5,14 @@ from dataclasses import dataclass
 from agent_memory.history import SourceMessage
 from agent_memory.models import Entry, EventPayload, ProfileMemoryKey, ProfilePayload, RecordPayload, decode_text
 
-from .fixture import Catalog, Gold, Line
+from .fixture import Catalog, Gold, Line, Question
 
 TokenCount = Callable[[str], int]
 
 
-def render_entries(entries: Sequence[Entry], catalog: Catalog) -> list[Line]:
+def render_entries(entries: Sequence[Entry], catalog: Catalog, *, prioritize_current: bool = False) -> list[Line]:
     lines = []
+    history = []
     for entry in entries:
         payload = entry.payload
         if isinstance(payload, ProfilePayload) and isinstance(entry.key, ProfileMemoryKey):
@@ -25,12 +26,13 @@ def render_entries(entries: Sequence[Entry], catalog: Catalog) -> list[Line]:
                 lines.append(Line(text=f"{name} is {latest_status.status}.", sources=latest_status.sources))
             for obs in payload.observations:
                 description = decode_text(obs.description)
-                lines.append(Line(text=f"{name}, observation {obs.id}: {description}", sources=obs.sources))
+                target = history if prioritize_current else lines
+                target.append(Line(text=f"{name}, observation {obs.id}: {description}", sources=obs.sources))
         elif isinstance(payload, RecordPayload):
             lines.append(Line(text=decode_text(payload.gist), sources=payload.sources))
         else:
             raise ValueError("inconsistent entry")
-    return lines
+    return lines + history
 
 
 def render_message(message: SourceMessage) -> str:
@@ -137,3 +139,47 @@ def aggregate(cases: Sequence[dict]) -> dict:
     result["exact_evidence_cases"] = sum(case["exact_evidence"] for case in detailed)
     result["evidence_cases"] = len(detailed)
     return result
+
+
+def context_support(gold: Gold, current: Sequence[SourceMessage], context: Context,
+                    expected_evidence: Sequence[SourceMessage]) -> dict:
+    """Measure gold answer information available from memory claims or raw messages."""
+    claims = gold.answer_claims() if isinstance(gold, Question) else gold.required
+    alternatives = gold.alternate_support if isinstance(gold, Question) else {}
+    present = {(line.text, frozenset(line.sources)) for line in context.lines}
+    raw = {message.metadata.id: message for message in [*current, *context.evidence]}
+    supported = [
+        line for line in claims
+        if (line.text, frozenset(line.sources)) in present
+        or any(set(ids) <= raw.keys() for ids in [line.sources, *alternatives.get(line.text, [])])
+    ]
+    missing = [line.render() for line in claims if line not in supported]
+    unavailable_evidence = [message.metadata.id for message in expected_evidence
+                            if raw.get(message.metadata.id) != message]
+    stale = sorted({line.text for line in context.lines} & set(gold.forbidden))
+    return {
+        "supported_claims": len(supported),
+        "expected_claims": len(claims),
+        "missing_claims": missing,
+        "missing_evidence_ids": unavailable_evidence,
+        "evidence_expected": len(expected_evidence),
+        "evidence_available": len(expected_evidence) - len(unavailable_evidence),
+        "stale_claims": stale,
+        "pass": not missing and not unavailable_evidence and not stale
+                and (not gold.empty or not (context.lines or context.evidence)),
+    }
+
+
+def aggregate_support(cases: Sequence[dict]) -> dict:
+    claims = sum(case["expected_claims"] for case in cases)
+    supported = sum(case["supported_claims"] for case in cases)
+    evidence = [case for case in cases if case["evidence_expected"]]
+    return {
+        "cases": len(cases),
+        "passed": sum(case["pass"] for case in cases),
+        "claims_supported": supported,
+        "claims_expected": claims,
+        "claim_coverage": supported / claims if claims else 1.0,
+        "evidence_cases": len(evidence),
+        "evidence_cases_complete": sum(not case["missing_evidence_ids"] for case in evidence),
+    }

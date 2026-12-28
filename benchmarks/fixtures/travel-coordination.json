@@ -194,7 +194,44 @@
           "expected_evidence": [
             4,
             5
-          ]
+          ],
+          "answer": {
+            "description": "May 8–12; 15:30; Casa Azul; LSB-482; tram 28 to Graça; no breakfast.",
+            "required": [
+              [
+                "May"
+              ],
+              [
+                "8"
+              ],
+              [
+                "12"
+              ],
+              [
+                "15:30"
+              ],
+              [
+                "Casa Azul"
+              ],
+              [
+                "LSB-482"
+              ],
+              [
+                "28"
+              ],
+              [
+                "Graça",
+                "Graca"
+              ],
+              [
+                "no breakfast",
+                "breakfast is not included",
+                "breakfast not included"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         }
       ]
     },
@@ -356,7 +393,20 @@
               ]
             }
           ],
-          "forbidden": []
+          "forbidden": [],
+          "answer": {
+            "description": "Separate Lisbon and Berlin booking records.",
+            "required": [
+              [
+                "Lisbon"
+              ],
+              [
+                "Berlin"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         },
         {
           "id": "still-open",
@@ -387,6 +437,26 @@
           ],
           "forbidden": [
             "Lisbon transport is resolved."
+          ],
+          "answer": {
+            "description": "Lisbon transport is still open; metro under consideration.",
+            "required": [
+              [
+                "open",
+                "pending",
+                "not resolved",
+                "no"
+              ],
+              [
+                "metro"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Lisbon transport is open.",
+            "Lisbon transport, observation 2: Metro is being considered."
           ]
         }
       ],
@@ -512,7 +582,21 @@
           ],
           "forbidden": [
             "Noah prefers vegetarian lunches."
-          ]
+          ],
+          "answer": {
+            "description": "Pescatarian lunches.",
+            "required": [
+              [
+                "pescatarian",
+                "pescetarian",
+                "fish"
+              ]
+            ],
+            "forbidden": [
+              "vegetarian"
+            ],
+            "unknown": false
+          }
         }
       ]
     },
@@ -725,7 +809,49 @@
             "Lisbon lodging, observation 4: Earlier note: hotel expected to confirm Friday.",
             "Lisbon lodging, observation 2: Hotel confirmation received.",
             "Lisbon lodging, observation 3: Hotel cancelled; find a replacement."
-          ]
+          ],
+          "answer": {
+            "description": "Waiting for confirmation → expected Friday → confirmed → cancelled/reopened.",
+            "required": [
+              [
+                "waiting"
+              ],
+              [
+                "Friday"
+              ],
+              [
+                "confirmed",
+                "confirmation"
+              ],
+              [
+                "cancelled",
+                "canceled"
+              ],
+              [
+                "open",
+                "reopened"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false,
+            "ordered": [
+              [
+                "waiting",
+                "pending"
+              ],
+              [
+                "Friday"
+              ],
+              [
+                "confirmed",
+                "confirmation"
+              ],
+              [
+                "cancelled",
+                "canceled"
+              ]
+            ]
+          }
         }
       ],
       "checkpoint": {
@@ -892,7 +1018,43 @@
           "Noah requests receipts in USD."
         ]
       },
-      "questions": []
+      "questions": [
+        {
+          "id": "immediate-receipts",
+          "question": "What currency should I request on the next receipt?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Noah",
+            "predicate": "requests receipts in"
+          },
+          "required": [
+            {
+              "text": "Noah requests receipts in EUR.",
+              "sources": [
+                18
+              ]
+            }
+          ],
+          "forbidden": [
+            "Noah requests receipts in USD."
+          ],
+          "answer": {
+            "description": "EUR.",
+            "required": [
+              [
+                "EUR",
+                "euros",
+                "euro"
+              ]
+            ],
+            "forbidden": [
+              "USD",
+              "dollars"
+            ],
+            "unknown": false
+          }
+        }
+      ]
     },
     {
       "messages": [
@@ -969,7 +1131,21 @@
           ],
           "forbidden": [
             "Noah prefers vegetarian lunches."
-          ]
+          ],
+          "answer": {
+            "description": "Pescatarian lunches.",
+            "required": [
+              [
+                "pescatarian",
+                "pescetarian",
+                "fish"
+              ]
+            ],
+            "forbidden": [
+              "vegetarian"
+            ],
+            "unknown": false
+          }
         },
         {
           "id": "receipt-change",
@@ -989,7 +1165,22 @@
           ],
           "forbidden": [
             "Noah requests receipts in USD."
-          ]
+          ],
+          "answer": {
+            "description": "EUR.",
+            "required": [
+              [
+                "EUR",
+                "euros",
+                "euro"
+              ]
+            ],
+            "forbidden": [
+              "USD",
+              "dollars"
+            ],
+            "unknown": false
+          }
         },
         {
           "id": "lisbon-details",
@@ -1013,7 +1204,39 @@
           "expected_evidence": [
             4,
             5
-          ]
+          ],
+          "answer": {
+            "description": "May 8–12; 15:30; Casa Azul; LSB-482; tram 28 to Graça.",
+            "required": [
+              [
+                "May"
+              ],
+              [
+                "8"
+              ],
+              [
+                "12"
+              ],
+              [
+                "15:30"
+              ],
+              [
+                "Casa Azul"
+              ],
+              [
+                "LSB-482"
+              ],
+              [
+                "28"
+              ],
+              [
+                "Graça",
+                "Graca"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         },
         {
           "id": "berlin-details",
@@ -1037,7 +1260,44 @@
           "expected_evidence": [
             6,
             7
-          ]
+          ],
+          "answer": {
+            "description": "June 2–5, 14:00; Hotel Linden; BER-619; breakfast 07:00–10:00; S9 then U2.",
+            "required": [
+              [
+                "June"
+              ],
+              [
+                "2"
+              ],
+              [
+                "5"
+              ],
+              [
+                "14:00"
+              ],
+              [
+                "Hotel Linden"
+              ],
+              [
+                "BER-619"
+              ],
+              [
+                "07:00"
+              ],
+              [
+                "10:00"
+              ],
+              [
+                "S9"
+              ],
+              [
+                "U2"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         },
         {
           "id": "workshop-details",
@@ -1059,7 +1319,36 @@
           "evidence_hint": "workshop agenda",
           "expected_evidence": [
             17
-          ]
+          ],
+          "answer": {
+            "description": "Room B-204; entry 08:45; demo 11:20–11:37; Q&A 11:37–11:50; captions and HDMI.",
+            "required": [
+              [
+                "B-204"
+              ],
+              [
+                "08:45"
+              ],
+              [
+                "11:20"
+              ],
+              [
+                "11:37"
+              ],
+              [
+                "11:50"
+              ],
+              [
+                "HDMI"
+              ],
+              [
+                "caption",
+                "captions"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          }
         },
         {
           "id": "tasks-separated",
@@ -1096,6 +1385,25 @@
           ],
           "forbidden": [
             "Lisbon transport is open."
+          ],
+          "answer": {
+            "description": "Transport is resolved; airport shuttle reserved.",
+            "required": [
+              [
+                "resolved",
+                "closed",
+                "complete"
+              ],
+              [
+                "shuttle"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Lisbon transport is resolved.",
+            "Lisbon transport, observation 3: Reserved the airport shuttle."
           ]
         },
         {
@@ -1152,6 +1460,30 @@
             "Lisbon lodging, observation 2: Hotel confirmation received.",
             "Lisbon lodging, observation 3: Hotel cancelled; find a replacement.",
             "Lisbon lodging, observation 5: Replacement hotel is confirmed."
+          ],
+          "answer": {
+            "description": "Lodging is resolved; replacement hotel confirmed.",
+            "required": [
+              [
+                "resolved",
+                "closed",
+                "complete"
+              ],
+              [
+                "replacement",
+                "new"
+              ],
+              [
+                "confirmed",
+                "confirmation"
+              ]
+            ],
+            "forbidden": [],
+            "unknown": false
+          },
+          "support_claims": [
+            "Lisbon lodging is resolved.",
+            "Lisbon lodging, observation 5: Replacement hotel is confirmed."
           ]
         },
         {
@@ -1163,7 +1495,109 @@
           },
           "required": [],
           "forbidden": [],
-          "empty": true
+          "empty": true,
+          "answer": {
+            "description": "No retrievable rental-car reservation; acknowledge uncertainty.",
+            "required": [],
+            "forbidden": [],
+            "unknown": true
+          }
+        },
+        {
+          "id": "practical-trip-prep",
+          "question": "I'm preparing the trip. What lunch should I book, which currency for receipts, and do Lisbon lodging and airport transfer still need action?",
+          "selector": {
+            "kind": "profile",
+            "subject": "Noah",
+            "limit": 2
+          },
+          "additional_selectors": [
+            {
+              "kind": "event",
+              "name": "Lisbon lodging"
+            },
+            {
+              "kind": "event",
+              "name": "Lisbon transport"
+            }
+          ],
+          "required": [
+            {
+              "text": "Noah prefers pescatarian lunches.",
+              "sources": [
+                11
+              ]
+            },
+            {
+              "text": "Noah requests receipts in EUR.",
+              "sources": [
+                18
+              ]
+            },
+            {
+              "text": "Lisbon lodging is resolved.",
+              "sources": [
+                19
+              ]
+            },
+            {
+              "text": "Lisbon transport is resolved.",
+              "sources": [
+                14
+              ]
+            },
+            {
+              "text": "Lisbon lodging, observation 5: Replacement hotel is confirmed.",
+              "sources": [
+                19
+              ]
+            },
+            {
+              "text": "Lisbon transport, observation 3: Reserved the airport shuttle.",
+              "sources": [
+                14
+              ]
+            }
+          ],
+          "forbidden": [
+            "Noah prefers vegetarian lunches.",
+            "Noah requests receipts in USD.",
+            "Lisbon lodging is open.",
+            "Lisbon transport is open."
+          ],
+          "answer": {
+            "description": "Pescatarian lunch, EUR receipts; lodging resolved with replacement hotel and transport resolved with shuttle.",
+            "required": [
+              [
+                "pescatarian",
+                "pescetarian",
+                "fish"
+              ],
+              [
+                "EUR",
+                "euro",
+                "euros"
+              ],
+              [
+                "lodging",
+                "hotel"
+              ],
+              [
+                "resolved",
+                "closed",
+                "both complete",
+                "both confirmed"
+              ],
+              [
+                "shuttle"
+              ]
+            ],
+            "forbidden": [
+              "vegetarian",
+              "USD"
+            ],
+            "unknown": false
+          }
         }
       ],
       "checkpoint": {

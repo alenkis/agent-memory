@@ -109,16 +109,58 @@ class Checkpoint(Gold):
     entry_count: UInt32
 
 
+class AnswerRubric(WireModel):
+    description: Annotated[str, Field(min_length=1)]
+    required: list[list[str]] = Field(default_factory=list)
+    forbidden: list[str] = Field(default_factory=list)
+    ordered: list[list[str]] = Field(default_factory=list)
+    unknown: bool = False
+
+    @model_validator(mode="after")
+    def valid_rubric(self):
+        if self.unknown and (self.required or self.ordered):
+            raise ValueError("an unknown-answer rubric cannot require positive facts")
+        if not self.unknown and not self.required:
+            raise ValueError("an answer rubric needs at least one required fact")
+        if any(not alternatives or any(not term.strip() for term in alternatives)
+               for alternatives in [*self.required, *self.ordered]) or any(not term.strip() for term in self.forbidden):
+            raise ValueError("answer alternatives must be nonempty")
+        return self
+
+
 class Question(Gold):
     id: str
     question: str
     selector: Selector
+    additional_selectors: list[Selector] = Field(default_factory=list)
+    answer: AnswerRubric | None = None
+    support_claims: list[str] | None = None
+    alternate_support: dict[str, list[list[UInt32]]] = Field(default_factory=dict)
+
+    def answer_claims(self) -> list[Line]:
+        if self.support_claims is None:
+            return self.required
+        return [line for line in self.required if line.text in self.support_claims]
     record: str | None = None
     evidence_hint: str | None = None
     expected_evidence: list[UInt32] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def evidence_selector(self):
+        required_texts = [line.text for line in self.required]
+        if self.support_claims is not None and (
+            len(set(self.support_claims)) != len(self.support_claims)
+            or any(required_texts.count(text) != 1 for text in self.support_claims)
+        ):
+            raise ValueError("answer-support claims must be unique required claims")
+        answer_texts = {line.text for line in self.answer_claims()}
+        if not set(self.alternate_support) <= answer_texts or any(
+            not alternatives or any(not ids for ids in alternatives)
+            for alternatives in self.alternate_support.values()
+        ):
+            raise ValueError("alternate source sets must support an answer claim")
+        if self.answer is not None and self.answer.unknown != self.empty:
+            raise ValueError("unknown answer rubric must match the absence control")
         if self.record is None:
             if self.evidence_hint is not None or self.expected_evidence:
                 raise ValueError("evidence questions require a record")
@@ -174,7 +216,9 @@ class Conversation(WireModel):
             if any(not set(line.sources) <= seen for line in lines):
                 raise ValueError("summary or gold claim references an unseen message")
             for question in turn.questions:
-                if question.id in question_ids or not set(question.expected_evidence) <= seen:
+                alternate_ids = {id_ for groups in question.alternate_support.values()
+                                 for group in groups for id_ in group}
+                if question.id in question_ids or not (set(question.expected_evidence) | alternate_ids) <= seen:
                     raise ValueError("duplicate question ID or unseen evidence")
                 question_ids.add(question.id)
         return self

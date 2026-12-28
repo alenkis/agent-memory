@@ -168,15 +168,17 @@ The [end-to-end Pydantic AI example](examples/pydantic_agent/demo.py) runs a det
 
 ## Conversation replay and benchmarks
 
-The [evaluation harness](benchmarks/README.md) replays two annotated conversations with 40 original messages, 33 turns, six retention checkpoints and 27 retrieval questions. It compares the actual asynchronous Rust-backed client against a persistent uniform text summary with an explicit token quota. The comparison uses scripted extraction and query planning so that retention, chronological state, provenance, retrieval relevance and local latency can be evaluated independently.
+Run the benchmark from the repository root with one command.
 
 ```sh
-cargo build -p memory-cli --release --locked
-python -m pip install -e '.[eval]'
-python -m benchmarks.replay --repeats 5 --output /tmp/agent-memory-report.json
+make benchmark
 ```
 
-With a shared 256-token retrieval-context cap and 256-token uniform-summary quota, the [reference run](benchmarks/reference-results.json) passed all six structured-memory checkpoints and all 27 structured retrieval questions. Both approaches recovered all seven requested original records. Structured retrieval used 1,546 memory-context tokens versus 5,518 for the uniform summary, while the summary required less local time and persisted fewer bytes. The full report and benchmark documentation describe the token accounting, latency distribution and summary-budget sensitivity. These measurements use a pinned tokenizer and local scripted proposals, with no live model API calls.
+The [evaluation harness](benchmarks/README.md) compares persistent verified memory with a stateless baseline on two realistic conversations, 40 original messages and 31 questions. Both arms receive the same current interaction. The engine also retrieves relevant past preferences, tasks, decisions and detailed records through the actual Rust CLI.
+
+The [reference report](benchmarks/reference-report.md) shows full answer support on 31/31 questions with verified memory and 11/31 without memory. The repository includes the complete [JSON results](benchmarks/reference-results.json). Each run writes its own readable and JSON reports under `target/benchmark/`. The optional uniform-summary comparison remains available using `make benchmark BENCHMARK_ARGS='--include-summary'`.
+
+The default mode is offline with scripted extraction and query planning. A shared live-model answer benchmark can be run with `BENCHMARK_MODEL` and configured provider dependencies and credentials. See the benchmark documentation for the methodology, provider setup, and token and latency measurements.
 
 ## Verification
 
