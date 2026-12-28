@@ -78,9 +78,32 @@ After the initial `make benchmark`, install the provider dependencies for your c
 make benchmark BENCHMARK_MODEL=openai:gpt-4o-mini BENCHMARK_ARGS='--repeats 1'
 ```
 
-Use your configured provider credentials and select a model available to your account. Selecting a model enables external requests for the synthetic fixture contents, with 62 agent runs for the two-arm suite (one per question per arm, even when local replays are repeated). Replace the model identifier and provider extra as appropriate. The output includes the actual answer, cited sources, scoring diagnostics and provider-reported usage. No live model was used for the checked-in reference results.
+Use your configured provider credentials and select a model available to your account. Selecting a model enables external requests for the synthetic fixture contents, with 62 agent runs for the two-arm suite (one per question per arm, even when local replays are repeated). Replace the model identifier and provider extra as appropriate. The output includes the actual answer, cited sources, scoring diagnostics and provider-reported usage. The offline reference report has no model-generated answers. See the separate live reference below for measured answer quality.
 
 The live mode keeps extraction and query planning scripted in both the offline and model-backed experiments. This isolates the effect of supplying the engine's context to the answering model. The lexical rubrics are designed for these constrained factual questions; open-ended semantic answer assessment and model extraction quality need separate evaluations.
+
+## Live reference results
+
+A live run on December 28, 2026 (UTC) used the same `openai:gpt-4o-mini` model and answer instructions for both arms. Each of the 31 questions was evaluated independently for each arm, producing 62 actual model requests. The two absence controls with identical inputs were separately submitted to each arm. The memory extraction and query selectors remained scripted.
+
+| Metric | No memory | Verified memory |
+| --- | ---: | ---: |
+| Strict rubric accuracy | 8/31 (25.8%) | 19/31 (61.3%) |
+| Correct history-dependent answers | 0/20 | 12/20 |
+| Correct current-turn answers | 6/9 | 5/9 |
+| Correct absence answers | 2/2 | 2/2 |
+| Model input tokens | 6,672 | 8,686 |
+| Model output tokens | 1,161 | 1,659 |
+| Total model tokens | 7,833 | 10,345 |
+| Median model latency | 1.54 s | 1.79 s |
+| Model latency p95 | 4.27 s | 3.52 s |
+| Total model request latency, 31 requests | 63.86 s | 64.04 s |
+
+The verified-memory arm improved strict answer accuracy by 35.5 percentage points and answered 12 historical questions correctly. It used 32.1% more total model tokens, with closely comparable cumulative model-request time in this run. On the practical handoff question, the stateless model invented a 15% rollback threshold. Memory recovered the original 0.8% threshold, corrected the reply-format preference and supplied the resolved billing state. The memory answer still mixed an older rehearsal state into the current task.
+
+The lexical grading rubric is intentionally fixed before the run. It penalized some correct paraphrases, such as “Breakfast: Not included,” “EUR instead of USD,” and “no further action is needed.” The retrieved context also supported several questions that the model answered incompletely or incorrectly, including an open transport task. These outcomes show the distinction between availability of verified memory and the answering model's reasoning. The table uses the original automated score for every response.
+
+See the [live readable report](live-reference-report.md) for the actual answers and [full live JSON data](live-reference-results.json) for the rubric diagnostics, cited sources, actual provider token usage and per-answer latency.
 
 ## Methodology
 

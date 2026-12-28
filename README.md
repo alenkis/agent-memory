@@ -178,7 +178,7 @@ The [evaluation harness](benchmarks/README.md) compares persistent verified memo
 
 The [reference report](benchmarks/reference-report.md) shows full answer support on 31/31 questions with verified memory and 11/31 without memory. The repository includes the complete [JSON results](benchmarks/reference-results.json). Each run writes its own readable and JSON reports under `target/benchmark/`. The optional uniform-summary comparison remains available using `make benchmark BENCHMARK_ARGS='--include-summary'`.
 
-The default mode is offline with scripted extraction and query planning. A shared live-model answer benchmark can be run with `BENCHMARK_MODEL` and configured provider dependencies and credentials. See the benchmark documentation for the methodology, provider setup, and token and latency measurements.
+The default mode is offline with scripted extraction and query planning. The [live gpt-4o-mini benchmark](benchmarks/live-reference-report.md) scored 19/31 answers with verified memory and 8/31 without memory under the predefined factual rubrics, with 32.1% more model tokens and comparable cumulative model-request latency. Run a shared live-model answer benchmark with `BENCHMARK_MODEL` and configured provider dependencies and credentials. See the benchmark documentation for methodology and detailed measurements.
 
 ## Verification
 
