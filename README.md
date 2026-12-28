@@ -4,7 +4,7 @@ A small, framework-agnostic Rust memory engine with formal verification in Lean 
 
 ## Current implementation
 
-The verified memory and inference operations are exposed through the native Rust API, a versioned JSON CLI, and an asynchronous Python client with optional Pydantic AI integration. Milestone 7 adds reproducible conversation replay and comparative evaluation. The native API uses an owned validated snapshot. The core has no persistence, serialization or LLM dependencies. The `crates/memory-cli` adapter owns JSON decoding, encoding and structured errors.
+The verified memory and inference operations are exposed through the native Rust API, a versioned JSON CLI, and an asynchronous Python client with optional Pydantic AI integration. The repository includes reproducible conversation replay and comparative evaluation. The native API uses an owned validated snapshot. The core has no persistence, serialization or LLM dependencies. The `crates/memory-cli` adapter owns JSON decoding, encoding and structured errors.
 
 | Operation | Interface |
 | --- | --- |
