@@ -4,7 +4,7 @@ A small, framework-agnostic Rust memory engine with formal verification in Lean 
 
 ## Current implementation
 
-Milestone 5 exposes the verified memory and inference operations through a versioned JSON CLI as well as the native Rust API. The native API uses an owned validated snapshot. The core has no persistence, serialization or LLM dependencies. The `crates/memory-cli` adapter owns JSON decoding, encoding and structured errors.
+Milestone 6 exposes the verified memory and inference operations through the native Rust API, a versioned JSON CLI, and an asynchronous Python client with optional Pydantic AI integration. The native API uses an owned validated snapshot. The core has no persistence, serialization or LLM dependencies. The `crates/memory-cli` adapter owns JSON decoding, encoding and structured errors.
 
 | Operation | Interface |
 | --- | --- |
@@ -85,6 +85,87 @@ The [restart demonstration](examples/snapshot_restart.py) persists a snapshot, a
 
 The example remembers all three kinds in one batch, recalls a profile and event, retrieves three entries and derives a checked ground consequence. The tests also cover cyclic rules, duplicate conclusions, malformed witnesses, round limits, zero-premise rules, premise retraction and alternative derivations.
 
+## Python client and Pydantic AI
+
+The Python package uses Pydantic v2 for the protocol models and invokes the Rust executable asynchronously. It can be used with Python 3.11 or newer, independently of an agent framework. Install the optional `ai` extra for Pydantic AI.
+
+```sh
+cargo build -p memory-cli --locked
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[ai]'
+python -m unittest discover -s python/tests -v
+python examples/pydantic_agent/demo.py target/debug/memory-cli
+```
+
+Use an authorized scope and a source-history adapter to create a client. The application assigns stable numeric IDs for subjects, predicates, values, sources, events and records. The example uses a small fixed catalog.
+
+```python
+from agent_memory import (
+    AsyncCliTransport, InMemorySourceHistory, JsonFileSnapshotStorage,
+    MemoryClient, SourceMessage,
+)
+from agent_memory.models import (
+    FilterQuery, Profile, ProfileKey, RecallFilter, SourceMetadata, UpsertProfile,
+)
+
+history = InMemorySourceHistory([
+    SourceMessage(
+        metadata=SourceMetadata(id=42, scope=10),
+        role="user",
+        content="I prefer concise answers.",
+    )
+])
+
+memory = MemoryClient(
+    scope=10,
+    capacity=100,
+    storage=JsonFileSnapshotStorage("./snapshots"),
+    history=history,
+    transport=AsyncCliTransport("target/debug/memory-cli"),
+)
+
+# Inside an async function. IDs 1, 2 and 3 represent user, answer format and concise.
+await memory.remember([
+    UpsertProfile(
+        key=ProfileKey(subject=1, predicate=2),
+        profile=Profile(value=3, sources=[42]),
+    )
+])
+entries = await memory.recall(FilterQuery(
+    filter=RecallFilter(kind="profile", subject=1, limit=5)
+))
+```
+
+`MemoryClient` also provides `validate`, `forget`, `infer`, `check_witness`, `recall_plan` (multiple retrieval budgets over one loaded snapshot) and `record_evidence` (exact original messages in source-reference order). Use `encode_text` and `decode_text` from `agent_memory.models` for lossless UTF-8 encoding of record gists and event descriptions. Each operation gathers metadata for all relevant existing and proposed references from the trusted history adapter. The engine performs snapshot validation, provenance checks and transitions.
+
+The `SnapshotStorage` interface supplies asynchronous `load(scope)` and `commit(scope, expected_revision, state)` methods. `JsonFileSnapshotStorage` uses one atomically replaced JSON file per scope and process-wide revision checks. Every successful write, including an idempotent retry, advances the revision; the underlying snapshot is unchanged for an identical retry. An ignored proposal performs no write. A stale commit raises `StaleSnapshotError`, allowing the caller to reload and decide whether to retry. The file backend is for a single-process application. Multiple processes need a storage implementation with transactional compare-and-swap. If cancellation occurs during the final commit, reload the revision to determine its outcome.
+
+An `EngineError` exposes the typed protocol error via `error`. Transport-level failures raise `TransportError`; invalid application storage or unavailable record evidence raise storage/history errors. A failed engine operation leaves the prior stored snapshot intact.
+
+### Agent tools and extraction
+
+`agent_memory.pydantic_ai.create_memory_toolset()` exposes recall, remember, forget, inference and original-record retrieval. Supply a `MemoryDependencies` instance with the client. Remember and forget are disabled by default. The caller can enable either, and supplies the set of source IDs available to memory proposals for that run. Inference uses the client's trusted rules.
+
+```python
+from pydantic_ai import Agent
+from agent_memory.pydantic_ai import MemoryDependencies, create_memory_toolset
+
+agent = Agent(
+    model,
+    deps_type=MemoryDependencies,
+    toolsets=[create_memory_toolset()],
+)
+result = await agent.run(
+    "Recall my answer format preference.",
+    deps=MemoryDependencies(client=memory),
+)
+```
+
+For background extraction, implement the `Extractor` protocol or use `PydanticAIExtractor(model, instructions=...)`. Pass caller-authorized messages to `retain(memory, extractor, messages)`. It filters blank messages, bounds the recent input window by message count and characters, and validates a typed `RememberProposal` or `IgnoreProposal`. Customize extraction instructions with the application's stable symbol and event identifiers. References outside that window are rejected, and the client resolves source metadata through its trusted adapter. Manual proposals can use `apply_proposal` directly. The application remains responsible for semantic correctness, source-order assignment, permissions, history retention and database persistence.
+
+The [end-to-end Pydantic AI example](examples/pydantic_agent/demo.py) runs a deterministic local function model through the actual agent tools and Rust CLI. It demonstrates writes, ignored interactions, restored snapshots, corrections, chronological event updates, exact record evidence, invalid proposal rejection, and a checked inference that becomes invalid after deleting a supporting premise. It requires no model API credentials.
+
 ## Verification
 
 Install Rust via rustup and Lean via [elan](https://github.com/leanprover/elan). Then run:
@@ -125,5 +206,3 @@ make verify
 The abstract predicates are in `Proofs/Spec/`; correspondence and invariant preservation proofs are in `Proofs/Properties/`. The snapshot validator establishes both that acceptance implies the independent predicate and that rejection implies its negation. The batch theorem relates successful execution to a sequence of accepted abstract changes and rejection to the exact failed action following a successful prefix. The preservation theorem assumes every supplied source row belongs to a consistent authoritative catalog against which the initial snapshot is valid. The batch result contains an updated state only on success. Inference specifications use an independent inductive `Derivable` relation with base facts and declared rule applications. The checker theorem proves soundness for validated snapshots with unique canonical keys. The search theorem proves duplicate suppression, exact round-budget exhaustion, and non-derivability upon obtaining a closed set containing all base facts.
 
 `Proofs.lean` reports principal theorem dependencies on every build. The verification relies on the Aeneas translation and backend vector/integer models, normal allocation behavior, and Lean's standard `propext`, `Classical.choice` and `Quot.sound` axioms. Source availability, authorization, natural-language truth, and database transactions remain application responsibilities.
-
-Milestone 6 introduces the asynchronous Pydantic client, storage and source-history interfaces, typed proposals and Pydantic AI integration.

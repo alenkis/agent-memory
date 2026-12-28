@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-memory"
+version = "0.1.0"
+description = "Async Pydantic client for the verified agent memory engine"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+ai = ["pydantic-ai-slim>=2.84,<3"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
